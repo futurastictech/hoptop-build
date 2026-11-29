@@ -361,13 +361,21 @@ const $ = id => document.getElementById(id);
 const game = $('game'), cv = $('c'), ctx = cv.getContext('2d');
 const W = 360;
 let H = 640, scale = 1, dpr = 1;
+// iOS WebView sayfayı 0x0 iken yükleyebilir ve sonra resize vermeyebilir: boş ölçüyü atla,
+// kutunun boyunu ResizeObserver ve kare başına ucuz bir denetimle de izle.
+let lastW = 0, lastH = 0;
 function resize() {
   const r = game.getBoundingClientRect();
+  if (r.width < 1 || r.height < 1) return;
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   scale = r.width / W; H = r.height / scale;
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  lastW = game.clientWidth; lastH = game.clientHeight;
 }
+function checkSize() { if (game.clientWidth !== lastW || game.clientHeight !== lastH) resize(); }
 addEventListener('resize', resize); resize();
+if (window.ResizeObserver) new ResizeObserver(resize).observe(game);
+if (window.visualViewport) visualViewport.addEventListener('resize', resize);
 
 /* =====================================================================
    4. GÖRSELLER: eşya ikonları (icons/*.png) + zirve kartı (art/goal.jpg)
@@ -1497,7 +1505,7 @@ let last = performance.now(), acc = 0; const DT = 1 / 120;
 function frame(now) {
   const real = Math.min(0.1, (now - last) / 1000); last = now; acc += real;
   while (acc >= DT) { step(DT); acc -= DT; }
-  draw(); hud(real);
+  checkSize(); draw(); hud(real);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
