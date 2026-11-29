@@ -1,5 +1,5 @@
 # iOS → App Store Connect, GitHub Actions (Codemagic'in yedek yolu; açık depoda macOS dakikası ücretsiz).
-# Elle tetiklenir: gh workflow run "iOS TestFlight" --repo anilgedikoglu/hoptop-build --ref main
+# Elle tetiklenir: gh workflow run "iOS TestFlight" --repo futurastictech/hoptop-build --ref main
 # Yalnız YÜKLER; incelemeye gönderme asc CLI ile ayrıca yapılır.
 # Build numarası Unix zaman damgası (Codemagic ile aynı kural, asla çakışmaz); sürüm adı pubspec.yaml'dan.
 #
