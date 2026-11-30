@@ -57,6 +57,15 @@
   #banner.on { opacity: 1; transform: scale(1); }
   #count { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none;
     font-size: 110px; font-weight: 900; text-shadow: 0 6px 24px rgba(0,0,0,.5); }
+  /* 3-2-1 (1.2.0): ChatGPT rozetleri count/c3|c2|c1|go.png; her rakam yaylanarak gelir, sonda yukarı ok büyüyüp söner */
+  #count img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+  #count.n img { animation: cPop .95s cubic-bezier(.25,1.4,.45,1) both; }
+  #count.go img { animation: cGo .6s cubic-bezier(.2,.8,.3,1) both; }
+  @keyframes cPop { 0% { opacity: 0; transform: scale(.3) rotate(-14deg); } 30% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+    45% { transform: scale(1) rotate(0); } 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.82); } }
+  @keyframes cGo { 0% { opacity: 0; transform: scale(.4) translateY(30px); } 30% { opacity: 1; transform: scale(1.12) translateY(0); }
+    100% { opacity: 0; transform: scale(1.5) translateY(-40px); } }
+  body.reduced #count img { animation: none !important; }
   .hint { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 86px); left: 0; right: 0; text-align: center;
     font-size: 13px; opacity: .75; pointer-events: none; padding: 0 20px; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
 
@@ -96,6 +105,9 @@
   .upg { width: 100%; max-width: 320px; text-align: left; padding: 14px 16px; border-radius: 16px; border: 0;
     background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.5); }
   .upg small { display: block; font-weight: 400; opacity: .7; font-size: 13px; margin-top: 3px; }
+  .upg { display: flex; align-items: center; gap: 12px; }
+  .upg img { width: 52px; height: 52px; flex: none; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+  .upg span { min-width: 0; }
 
   /* ---------- Cila 1.1: ortak ekran dili ---------- */
   :root { --gold: #ffd34d; --ink: #1b1433; --card: rgba(34,24,78,.9); --line: rgba(255,255,255,.14); }
@@ -120,6 +132,101 @@
   .chk label { display: flex; align-items: center; gap: 6px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 700; }
   .chk img { width: 30px; height: 30px; }
   .coins { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 900; }
+
+  /* ---------- Bitiş ekranı (1.2.0): tek sütun, her şey aynı 320 px ızgarada ---------- */
+  #over { background: radial-gradient(120% 55% at 50% 16%, rgba(98,58,190,.78), rgba(14,9,36,.93) 62%, rgba(7,5,20,.97));
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  #over.dead { background: radial-gradient(120% 55% at 50% 16%, rgba(140,48,112,.72), rgba(20,8,32,.93) 62%, rgba(9,5,20,.97)); }
+  .ov { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; margin: auto 0; }
+  .screen.on .ov > * { animation: rise .42s cubic-bezier(.2,.8,.2,1) both; }
+  .screen.on .ov > :nth-child(2) { animation-delay: .05s; } .screen.on .ov > :nth-child(3) { animation-delay: .1s; }
+  .screen.on .ov > :nth-child(4) { animation-delay: .15s; } .screen.on .ov > :nth-child(5) { animation-delay: .2s; }
+  .screen.on .ov > :nth-child(6) { animation-delay: .25s; } .screen.on .ov > :nth-child(n+7) { animation-delay: .3s; }
+  .screen.on #ovFace { animation: ovPop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes ovPop { from { opacity: 0; transform: scale(.4) translateY(20px); } to { opacity: 1; transform: none; } }
+  body.reduced .screen.on .ov > * { animation: none !important; }
+  #ovFace { position: static; inset: auto; flex: none; width: 88px; height: 88px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+  #over h2 { margin: 6px 0 0; font-size: 22px; font-weight: 800; letter-spacing: .2px; opacity: .92; }
+  .ovBig { margin-top: 2px; font-size: 64px; line-height: 1; font-weight: 900; color: var(--gold); letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums; text-shadow: 0 6px 24px rgba(255,170,40,.35); }
+  .ovBig small { font-size: .45em; letter-spacing: 0; margin-left: 4px; opacity: .85; }
+  .ovBadge { margin-top: 10px; padding: 5px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; color: var(--ink);
+    background: linear-gradient(180deg,#ffe27a,#ffc23d); box-shadow: 0 3px 10px rgba(255,190,50,.35); }
+  .ovBadge:empty { display: none; }
+  .ovProg { width: 100%; margin-top: 18px; }
+  .ovProg[hidden] { display: none; }
+  .ovBar { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px var(--line); }
+  .ovBar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; width: 0; background: linear-gradient(90deg,#ff9a4d,#ffd34d);
+    box-shadow: 0 0 12px rgba(255,190,60,.5); transition: width .9s cubic-bezier(.2,.8,.2,1) .25s; }
+  .ovBar b { position: absolute; top: -4px; width: 3px; height: 18px; margin-left: -1.5px; border-radius: 2px; background: #fff; opacity: .85; }
+  .ovBar b[hidden] { display: none; }
+  .ovCap { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12px; font-weight: 700; opacity: .7;
+    font-variant-numeric: tabular-nums; }
+  .ovTiles { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .ovTiles div { background: rgba(255,255,255,.06); border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--line);
+    display: flex; flex-direction: column; gap: 2px; text-align: left; }
+  .ovTiles small { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; opacity: .6; }
+  .ovTiles b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  #over .list { margin-top: 10px; max-width: none; }
+  #over .list:empty { display: none; }
+  .ovAct { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  .ovAct .btn { min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .ovAct svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ovMain { height: 58px; font-size: 20px; }
+  .ovMain svg { width: 22px; height: 22px; stroke-width: 2.8; }
+  .ovRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ovRow .btn { height: 48px; padding: 0 8px; font-size: 15px; white-space: nowrap; }
+  .ovLink { display: flex; align-items: center; justify-content: center; gap: 7px; height: 44px; border: 0; background: none;
+    color: rgba(255,255,255,.72); font: inherit; font-size: 15px; font-weight: 700; }
+  .ovLink:active { color: #fff; transform: scale(.97); }
+  #over.win .ovTiles div, #over.win .list, #over.win .ovRow .btn { background: rgba(18,12,46,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  @media (max-width: 340px) { .ovBig { font-size: 54px; } .ovRow .btn { font-size: 14px; gap: 6px; } .ovRow svg { width: 17px; height: 17px; } }
+  @media (max-height: 640px) { #ovFace { width: 62px; height: 62px; } .ovBig { font-size: 52px; } .ovProg, .ovTiles { margin-top: 12px; }
+    .ovTiles div { padding: 7px 12px; } .ovTiles b { font-size: 18px; } .ovAct { margin-top: 14px; gap: 8px; } .ovMain { height: 52px; } .ovRow .btn { height: 44px; } .ovLink { height: 38px; } }
+  /* ---------- İstatistik (1.2.0) ---------- */
+  .stx { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; margin: auto 0; }
+  .stHead { display: flex; align-items: center; gap: 10px; }
+  .stHead img { width: 44px; height: 44px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+  .stHead h2 { margin: 0; }
+  .stHero { width: 100%; margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; text-align: left;
+    background: linear-gradient(135deg, rgba(255,211,77,.22), rgba(255,138,92,.12)); box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.45); }
+  .stHero svg { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stHero small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; opacity: .7; }
+  .stHero b { display: block; font-size: 30px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stGrid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .stGrid div { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 16px; text-align: left; min-width: 0;
+    background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); }
+  .stGrid img { width: 34px; height: 34px; flex: none; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+  .stGrid img.pl { width: 38px; height: 14px; }
+  .stGrid span { min-width: 0; }
+  .stGrid b { display: block; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stGrid small { display: block; font-size: 11px; opacity: .65; line-height: 1.2; }
+  .stTitles { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+  .stTitles:empty { display: none; }
+  .stTitles span { padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--gold); background: rgba(255,211,77,.12);
+    box-shadow: inset 0 0 0 1px rgba(255,211,77,.35); }
+  #stats .ovAct { margin-top: 16px; }
+  /* ---------- Diğer oyunlar (1.2.0, Aura Goaler'daki gibi tam ekran 2 sütun) ---------- */
+  #gamesScr { background: #090f29; justify-content: flex-start; padding-left: 14px; padding-right: 14px; }
+  #gamesScr > :first-child, #gamesScr > :last-child { margin: 0; }
+  .gsTop { width: 100%; max-width: 420px; position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; flex: none; }
+  .gsTop h2 { margin: 0; font-size: 24px; color: var(--gold); letter-spacing: .5px; }
+  .gsX { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line); color: #fff; display: grid; place-items: center; }
+  .gsX svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .gsGrid { width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .gsCard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px 12px; border-radius: 20px; border: 0; color: #fff;
+    background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); font: inherit; transition: transform .1s ease-out; }
+  .gsCard:active { transform: scale(.96); }
+  .gsCard img { width: 78%; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 6px 16px rgba(0,0,0,.45); margin-bottom: 6px; }
+  .gsCard b { font-size: 16px; font-weight: 800; }
+  .gsCard small { font-size: 12px; opacity: .62; line-height: 1.25; min-height: 2.5em; }
+  .gsCard i { display: flex; gap: 8px; margin-top: 2px; opacity: .7; }
+  .gsCard i svg, .gsStores svg { width: 16px; height: 16px; fill: currentColor; }
+  .gsStores { width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
+  .gsStores .btn { min-width: 0; height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; }
+  .gsStores svg { width: 20px; height: 20px; }
+  body.bigui .ovRow .btn { font-size: 16px; } body.bigui .ovTiles b { font-size: 22px; }
   .coins img { width: 20px; height: 20px; }
   .sk img { width: 38px; height: 38px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
   .sk { background: rgba(20,14,48,.62); }
@@ -319,30 +426,34 @@
 
   <div class="screen" id="upgrade">
     <h2 id="upgTitle"></h2>
-    <div class="note" data-t="upgNote"></div>
     <div class="goods" id="upgList"></div>
   </div>
 
   <div class="screen" id="retireScr">
     <h2 data-t="pocketQ"></h2>
-    <div class="note" data-t="pocketNote2"></div>
     <div class="chk" id="pocketChk"></div>
     <button class="btn" data-go="doretire" data-t="retireOk"></button>
     <button class="btn ghost" data-go="retireback" data-t="never"></button>
   </div>
 
   <div class="screen" id="over">
-    <h2 id="overTitle"></h2>
-    <div class="big" id="overBig"></div>
-    <div class="sub" id="overSub"></div>
-    <div class="list" id="overStats"></div>
-    <div class="list" id="overList"></div>
-    <button class="btn" data-go="restart" data-t="again"></button>
-    <div class="row">
-      <button class="btn ghost small" data-go="share" id="shareBtn" data-t="share"></button>
-      <button class="btn ghost small" data-go="saveimg" data-t="saveImg"></button>
+    <div class="ov">
+      <canvas id="ovFace" width="192" height="192" aria-hidden="true"></canvas>
+      <h2 id="overTitle"></h2>
+      <div class="ovBig" id="overBig"></div>
+      <div class="ovBadge" id="overSub"></div>
+      <div class="ovProg" id="overProg"><div class="ovBar"><i></i><b></b></div><div class="ovCap"><span></span><span></span></div></div>
+      <div class="ovTiles" id="overStats"></div>
+      <div class="list" id="overList"></div>
+      <div class="ovAct">
+        <button class="btn ovMain" data-go="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span data-t="again"></span></button>
+        <div class="ovRow">
+          <button class="btn ghost" data-go="share" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share"></span></button>
+          <button class="btn ghost" data-go="saveimg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg><span data-t="saveImg"></span></button>
+        </div>
+        <button class="ovLink" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span data-t="toMenu"></span></button>
+      </div>
     </div>
-    <button class="btn ghost" data-go="home" data-t="toMenu"></button>
   </div>
 
   <div class="screen" id="records">
@@ -352,9 +463,25 @@
   </div>
 
   <div class="screen" id="stats">
-    <h2 data-t="stats"></h2>
-    <div class="list" id="statList"></div>
-    <button class="btn ghost" data-go="home" data-t="back"></button>
+    <div class="stx">
+      <div class="stHead"><img src="icons/m_stats.png" alt=""><h2 data-t="stats"></h2></div>
+      <div class="stHero"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg><div><small data-t="st_time"></small><b id="stTime"></b></div></div>
+      <div class="stGrid" id="statList"></div>
+      <div class="stTitles" id="stTitles"></div>
+      <div class="ovAct">
+        <button class="btn ovMain" data-go="sharestats" id="shareStatsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share"></span></button>
+        <button class="ovLink" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="gamesScr">
+    <div class="gsTop"><h2 data-t="gTitle"></h2><button class="gsX" data-go="gamesback" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="gsGrid" id="gsGrid"></div>
+    <div class="gsStores">
+      <button class="btn ghost" data-go="devios"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span>App Store</span></button>
+      <button class="btn ghost" data-go="devplay"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4l8.9-9.2-8.9-9.2zM14.6 13.2l2.9 3-11 6.3c-.5.3-1 .3-1.4.1l9.5-9.4zM14.6 10.8L5.1 1.4c.4-.2.9-.2 1.4.1l11 6.3-2.9 3zM18.9 8.6l3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-3.2-2.9 3.2-2.8z"/></svg><span>Google Play</span></button>
+    </div>
   </div>
 
   <div class="screen" id="settings">
@@ -438,11 +565,13 @@ const TX = {
     hint: 'Sağa-sola kaydır · inmeden hemen önce dokun: mükemmel zıplama · havada dokun: çift zıplama · aşağı fırlat: dalış',
     fell: 'Düştün!', dead: 'Can bitti!', summit: 'Zirve! 🎉', retired: 'Bıraktın',
     newRec: 'Yeni rekor!', rankN: '{n}. sıradasın', left: '{m} m kalmıştı',
+    ovCombo: 'Kombo', ovPerfect: 'Mükemmel', ovRec: 'Rekor {v}', ovGoal: 'Hedef {m} m',
     stHeight: 'Yükseklik', stBest: 'En iyi', stScore: 'Skor', stTime: 'Süre', stCombo: 'En uzun kombo', stPerfect: 'Mükemmel zıplama',
     combo: 'Kombo ×{n}', mult: ' · skor ×{m}', milestone: '{m} m!', comboMs: 'Kombo {n}!', hurt: '-{n}',
     perfect: 'Mükemmel!', perfectN: 'Mükemmel ×{n}', near: 'Kıl payı! +15', blocked: 'Engellendi',
     pocketMenu: 'Cebinde: {s}', pocketShieldMenu: 'Kalkanla başlayacaksın', shareText: 'Hoptop\'ta {v}! Sen de dene:',
     ghost: 'hayalet', newSkin: 'Yeni görünüm: {s}', newTitle: 'Unvan: {s}',
+    st_time: 'Toplam oyun süresi', gTitle: 'Diğer Oyunlarımız', statsShare: 'Hoptop istatistiklerim: {t} oyun, {m} m tırmanış!',
     st_dist: 'Toplam tırmanış', st_bounces: 'Toplam zıplama', st_maxCombo: 'En uzun kombo', st_runs: 'Oynanan tur',
     st_coins: 'Toplanan altın', st_pickups: 'Toplanan eşya', st_perfects: 'Mükemmel zıplama', st_fav: 'En sevdiğin platform', st_titles: 'Unvanlar',
     sk_dj: 'Çift zıplama', sk_dj_d: 'Havadayken dokun, bir kez daha zıpla (3 hak)',
@@ -466,7 +595,7 @@ const TX = {
     skin_classic: 'Klasik', skin_mint: 'Nane', skin_rose: 'Gül', skin_nebula: 'Nebula', skin_gold: 'Altın',
     title1: 'Çatı Katı Kaşifi', title2: 'Bulut Avcısı', title3: 'Yörünge Gezgini', title4: 'Yıldız Tozu', title5: 'Gezegen Atlayan',
     pt_n: 'Taş', pt_b: 'Hızlandırıcı', pt_c: 'Kırılgan', pt_m: 'Hareketli', pt_p: 'Yay', pt_i: 'Buz', pt_a: 'Mıknatıs',
-    pt_x: 'Dikenli', pt_d: 'Kaybolan', pt_v: 'Yürüyen bant', pt_s: 'Dükkân', pt_g: 'Zemin'
+    pt_x: 'Dikenli', pt_d: 'Kaybolan', pt_v: 'Yürüyen bant', pt_s: 'Dükkân', pt_g: 'Zemin', pt_j: 'Bal', pt_u: 'Bulut', pt_q: 'Su birikintisi'
   },
   en: {
     race1000: '1000 m Race', race2000: '2000 m', endless: 'Endless Climb', daily: 'Daily Run · {d}',
@@ -493,11 +622,13 @@ const TX = {
     hint: 'Slide left-right · tap just before landing: perfect bounce · tap in mid-air: double jump · flick down: dive',
     fell: 'You fell!', dead: 'Out of HP!', summit: 'Summit! 🎉', retired: 'Retired',
     newRec: 'New record!', rankN: 'You are #{n}', left: '{m} m to go',
+    ovCombo: 'Combo', ovPerfect: 'Perfect', ovRec: 'Best {v}', ovGoal: 'Goal {m} m',
     stHeight: 'Height', stBest: 'Best', stScore: 'Score', stTime: 'Time', stCombo: 'Longest combo', stPerfect: 'Perfect bounces',
     combo: 'Combo ×{n}', mult: ' · score ×{m}', milestone: '{m} m!', comboMs: 'Combo {n}!', hurt: '-{n}',
     perfect: 'Perfect!', perfectN: 'Perfect ×{n}', near: 'Close call! +15', blocked: 'Blocked',
     pocketMenu: 'In your pocket: {s}', pocketShieldMenu: 'You start with a shield', shareText: 'I got {v} in Hoptop! Try it:',
     ghost: 'ghost', newSkin: 'New look: {s}', newTitle: 'Title: {s}',
+    st_time: 'Total play time', gTitle: 'Our Other Games', statsShare: 'My Hoptop stats: {t} played, {m} m climbed!',
     st_dist: 'Total climbed', st_bounces: 'Total bounces', st_maxCombo: 'Longest combo', st_runs: 'Runs played',
     st_coins: 'Coins collected', st_pickups: 'Items collected', st_perfects: 'Perfect bounces', st_fav: 'Favourite platform', st_titles: 'Titles',
     sk_dj: 'Double jump', sk_dj_d: 'Tap in mid-air to jump again (3 uses)',
@@ -521,7 +652,7 @@ const TX = {
     skin_classic: 'Classic', skin_mint: 'Mint', skin_rose: 'Rose', skin_nebula: 'Nebula', skin_gold: 'Gold',
     title1: 'Rooftop Explorer', title2: 'Cloud Hunter', title3: 'Orbit Wanderer', title4: 'Stardust', title5: 'Planet Hopper',
     pt_n: 'Stone', pt_b: 'Booster', pt_c: 'Fragile', pt_m: 'Moving', pt_p: 'Spring', pt_i: 'Ice', pt_a: 'Magnet',
-    pt_x: 'Spiked', pt_d: 'Vanishing', pt_v: 'Conveyor', pt_s: 'Shop', pt_g: 'Ground'
+    pt_x: 'Spiked', pt_d: 'Vanishing', pt_v: 'Conveyor', pt_s: 'Shop', pt_g: 'Ground', pt_j: 'Honey', pt_u: 'Cloud', pt_q: 'Puddle'
   }
 };
 const t = (k, v = {}) => (TX[S.lang][k] || TX.tr[k] || k).replace(/\{(\w+)\}/g, (_, n) => v[n]);
@@ -606,7 +737,7 @@ function windLevel(h) {
   wind.g.gain.setTargetAtTime(0.012 + Math.min(0.05, h / 20000), ac.currentTime, 0.5);
   wind.f.frequency.setTargetAtTime(380 + Math.min(500, h / 3), ac.currentTime, 0.5);
 }
-const BOUNCE_F = { n: 300, b: 420, c: 220, m: 340, p: 460, i: 620, a: 260, x: 180, d: 520, v: 300, s: 380, g: 280 };
+const BOUNCE_F = { n: 300, b: 420, c: 220, m: 340, p: 460, i: 620, a: 260, x: 180, d: 520, v: 300, s: 380, g: 280, j: 190, u: 540, q: 250 };
 const SFX = {
   bounce: (type, chain) => tone((BOUNCE_F[type] || 300) * (1 + Math.min(0.6, chain * 0.08)), 0.06, type === 'i' ? 'triangle' : 'sine'),
   perfect: n => tone(660 * (1 + Math.min(0.8, n * 0.1)), 0.12, 'triangle', 0.14, 1400),
@@ -619,6 +750,10 @@ const SFX = {
   skill: () => tone(600, 0.12, 'triangle', 0.14, 1100),
   crack: () => tone(140, 0.1, 'square', 0.06, 90),
   wave: () => tone(200, 0.3, 'sine', 0.16, 60),
+  splash: () => { tone(900, 0.09, 'sine', 0.08, 300); tone(1500, 0.06, 'triangle', 0.05, 700, 0.03); },
+  goo: () => tone(160, 0.22, 'sine', 0.13, 110),
+  unstick: () => tone(260, 0.12, 'triangle', 0.1, 620),
+  puff: () => tone(700, 0.14, 'sine', 0.07, 1100),
   click: () => tone(900, 0.03, 'square', 0.04, 700)
 };
 // Titreşim: uygulamada Flutter'ın dokunsal geri bildirimi (iOS + Android), tarayıcıda navigator.vibrate.
@@ -637,13 +772,40 @@ const LINKS = {
   privacy: 'https://futurastictech.github.io/hoptop/privacy-policy.html',
   support: 'mailto:futuristicapps1@gmail.com?subject=Hoptop'
 };
-function openLink(k) {
-  const u = LINKS[k]; if (!u) return;
+// Diğer oyunlarımız (Aura Goaler'daki liste, ikonlar game/games/<anahtar>.jpg). iOS kimliği yoksa Play açılır.
+const OTHER_APPS = [
+  ['hooop', 'Hooop!', 'Zıpla, adaları keşfet', 'Hop and explore islands', '6827739095', 'com.futurastic.hooop'],
+  ['kixstix', 'KixStix', 'Çöp adamlarla tekme tokat', 'Stickman brawling', '6825799555', 'com.futurastic.kixstix'],
+  ['yalanci', 'Yalancı', 'Doğru mu, yalan mı?', 'Truth or lie?', '6448210215', 'com.futurastic.magnusjet'],
+  ['gamesomnia', 'Gamesomnia', "80'den fazla mini oyun", '80+ mini games', null, 'com.beles.beles'],
+  ['acemisef', 'Acemi Şef', 'Tezgâhını kur, mutfağını büyüt', 'Build your kitchen', '6810176972', 'com.acemisef.acemisef'],
+  ['gogola', 'Go Go La', 'Tek parmakla zindan nişancısı', 'One-thumb dungeon shooter', null, 'com.gogola.gogola'],
+  ['oyuncudukkani', 'Oyuncu Dükkanı', 'Al, sat, pazarlık et', 'Buy, sell, haggle', '6778437262', 'com.oyuncudukkani.app'],
+  ['snapiq', 'SnapIQ', 'Reflekslerini mini oyunlarla sına', 'Test your reflexes', '6780837725', 'com.snapiq.app'],
+  ['matematikcik', 'Matematikçik', 'Oynarken hesap yapmayı öğren', 'Learn maths by playing', '6779563082', 'com.matematikcik.app'],
+  ['magnus', 'Magnus', 'Kahve falı, tarot, astroloji', 'Coffee reading, tarot, astrology', '1612979368', 'com.futurastic.Magnus'],
+  ['perfumella', 'Perfumella', 'Kendi kokunu keşfet', 'Find your scent', '6783397859', 'com.perfumator.app'],
+  ['amin', 'Amin', 'Dualar, tesbihler, zikirmatik', 'Prayers and dhikr counter', '6779628851', 'com.amin.amin'],
+];
+const DEV_IOS = 'https://apps.apple.com/developer/id1612979370';
+const DEV_PLAY = 'https://play.google.com/store/apps/developer?id=Futurastic+Teknoloji+Limited+%C5%9Eirketi';
+const appUrl = a => (IS_IOS && a[4]) || !a[5] ? 'https://apps.apple.com/app/id' + a[4] : 'https://play.google.com/store/apps/details?id=' + a[5];
+let gamesFrom = 'menu';
+function openGames(from) {
+  gamesFrom = from;
+  const ap = '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>', pl = '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4l8.9-9.2-8.9-9.2zM14.6 13.2l2.9 3-11 6.3c-.5.3-1 .3-1.4.1l9.5-9.4zM14.6 10.8L5.1 1.4c.4-.2.9-.2 1.4.1l11 6.3-2.9 3zM18.9 8.6l3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-3.2-2.9 3.2-2.8z"/></svg>';
+  $('gsGrid').innerHTML = OTHER_APPS.map((a, i) => `<button class="gsCard" data-app="${i}"><img src="games/${a[0]}.jpg" alt="" loading="lazy"><b>${a[1]}</b><small>${S.lang === 'tr' ? a[2] : a[3]}</small><i>${a[4] ? ap : ''}${a[5] ? pl : ''}</i></button>`).join('');
+  show('gamesScr'); $('gamesScr').scrollTop = 0;
+}
+function openUrl(u) {
   if (window.HoptopApp) { try { window.HoptopApp.postMessage(JSON.stringify({ open: u })); } catch {} }
   else if (u.startsWith('mailto:')) location.href = u;
   else window.open(u, '_blank', 'noopener');
 }
-const VERSION = '1.1.0';
+function openLink(k) {
+  const u = LINKS[k]; if (!u) return; return openUrl(u);
+}
+const VERSION = '1.2.0';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
@@ -666,7 +828,8 @@ const PT = {
   n: { col: '#a9b8c9', f: 1 },     b: { col: '#5dff9a', f: 1.32 }, c: { col: '#c08a5a', f: 1 },
   m: { col: '#c9a7ff', f: 1 },     p: { col: '#ffd34d', f: 1.7 },  i: { col: '#9fe8ff', f: 1 },
   a: { col: '#b06bff', f: 1 },     x: { col: '#ff5a6a', f: 1 },    d: { col: '#e8e8e8', f: 1.05 },
-  v: { col: '#ffa94d', f: 1 },     s: { col: '#ffd34d', f: 1 },    g: { col: '#6fd3a8', f: 1 }
+  v: { col: '#ffa94d', f: 1 },     s: { col: '#ffd34d', f: 1 },    g: { col: '#6fd3a8', f: 1 },
+  j: { col: '#ffc23d', f: 1.04 },  u: { col: '#f4f8ff', f: 1.24 }, q: { col: '#5ab8ff', f: 0.93 }
 };
 const SKILLS = {
   dj:     { icon: '⤒', cd: 0,  charges: 3, price: 6 },
@@ -701,7 +864,8 @@ function diffAt(h) {
    8. KOŞU DURUMU
    ===================================================================== */
 let mode = 'race', GOALM = 1000, startKey = 'race1000', state = 'menu';
-let P, plats, items, parts, popups, waves, trail, camY, maxY, topGen, elapsed, gt, countT;
+let P, plats, items, parts, popups, waves, trail, camY, maxY, topGen, elapsed, gt, countT, playT = 0;
+function flushTime() { if (playT > 0) { S.st.time = (S.st.time || 0) + playT; playT = 0; save(); } }   // toplam oyun süresi (sn)
 let hp, maxHp, combo, comboT, bestCombo, score, coins, buffs, skills, iframes, hurtT, lastLandY;
 let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapBuf, lastLandT, lastLandV, landedPerfect;
 let upg, shakeA, freezeT, extendN, ghostRec, ghostPlay, runTypes;
@@ -709,12 +873,13 @@ let upg, shakeA, freezeT, extendN, ghostRec, ghostPlay, runTypes;
 function makeSkill(id) { return { id, cd: 0, ch: SKILLS[id].charges || 0 }; }
 
 function reset() {
+  flushTime();
   if (mode === 'daily') {
     const seed = +todayStr().replace(/-/g, '');
     rngP = mulberry32(seed); rngI = mulberry32(seed * 7 + 13);
   } else { rngP = Math.random; rngI = Math.random; }
   P = { x: W / 2, y: -R, vy: -JUMP, tx: W / 2, mx: 0, px: W / 2, vxm: 0, sq: 0, look: 0, peakY: -R,
-        cling: 0, clingDir: 0, pound: false, charge: null, face: 1, onIce: false };
+        cling: 0, clingDir: 0, pound: false, charge: null, face: 1, onIce: false, stick: 0, stickV: 0, stickY: 0, stickP: null, wet: 0 };
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
   items = []; parts = []; popups = []; waves = []; trail = [];
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
@@ -743,6 +908,9 @@ function pickType(h) {
   if (h > 250) tb.d = 2;
   if (h > 300) tb.a = 1.5;
   if (h > 350) tb.v = 2;
+  if (h > 100) tb.q = 2;
+  if (h > 120) tb.u = 2;
+  if (h > 180) tb.j = 2;
   return wpick(tb, rngP);
 }
 function makePlat(y, h, safe) {
@@ -755,6 +923,7 @@ function makePlat(y, h, safe) {
   if (p.type === 'm') p.vx = rnd(50, 90 + D.k * 70) * (rngP() < .5 ? -1 : 1);
   if (p.type === 'c') p.hp = rngP() < .5 ? 1 : 2;
   if (p.type === 'v') p.dir = rngP() < .5 ? -1 : 1;
+  if (p.type === 'u') p.uses = 2;
   return p;
 }
 function addBackup(p, y, h) {
@@ -763,7 +932,7 @@ function addBackup(p, y, h) {
   plats.push(s);
 }
 function maybeItem(p) {
-  if (!'nmb'.includes(p.type)) return;
+  if (!'nmbq'.includes(p.type)) return;
   const luck = hasBuff('luck') ? 1 : 0;
   const r = rngI();
   if (r < 0.34 + luck * 0.15) items.push({ type: 'coin', x: p.x + p.w / 2, y: p.y - 24, on: p, bob: fx(0, 6) });
@@ -805,9 +974,9 @@ function addBuff(type, dur, extra) {
 }
 function takeDamage(n, fall) {
   if (iframes > 0 && !fall) return;
-  if (hasBuff('shield')) { popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); iframes = 0.5; return; }
+  if (hasBuff('shield')) { popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); iframes = 0.5; mood('wow', 0.6); return; }
   n = Math.round(n * upg.armor);
-  hp = Math.max(0, hp - n); hurtT = 0.35; iframes = 1; combo = 0; comboT = 0; chain = 0;
+  hp = Math.max(0, hp - n); hurtT = 0.35; iframes = 1; mood('sad', 1.5); combo = 0; comboT = 0; chain = 0;
   popup(P.x, P.y - 22, t('hurt', { n }), '#ff6b7a'); SFX.hurt(); buzz(60); shake(Math.min(10, 3 + n / 40));
   if (hp <= 0) endRun('hp');
 }
@@ -928,7 +1097,7 @@ function makePerfect(late) {
   if (late) P.vy = -lastLandV * boost; else P.vy *= boost;
   popup(P.x, P.y - 24, chain > 1 ? t('perfectN', { n: chain }) : t('perfect'), '#7fe8ff');
   burst(P.x, P.y + R, '#7fe8ff', 12);
-  SFX.perfect(chain); hitStop(0.045); buzz(12);
+  SFX.perfect(chain); hitStop(0.045); buzz(12); mood(chain > 2 ? 'joy' : 'happy', 0.7);
   score += 5 * chain;
 }
 
@@ -944,7 +1113,7 @@ function menuStep(dt) {
   P.px = P.x; P.x += (P.tx - P.x) * Math.min(1, dt * 2.2);
   P.look += ((P.x - P.px) / dt / 300 - P.look) * Math.min(1, dt * 10);
   if (P.y > -R && P.vy > 0) {
-    const v = P.vy; P.y = -R; P.vy = -JUMP * fx(0.66, 0.8); P.sq = Math.min(0.6, 0.25 + v / 2600);
+    const v = P.vy; P.y = -R; P.vy = -JUMP * fx(0.66, 0.8); landImpact(P.look * 300, v);
     burst(P.x, 0, '#ffd34d', v > 900 ? 12 : 5);
     if (v > 900) { SFX.bounce('g', 0); haptic('light'); }
     P.tx = fx(W * 0.25, W * 0.75);
@@ -952,13 +1121,41 @@ function menuStep(dt) {
   for (const q of parts) { q.vy += (q.g ?? 900) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt; }
   parts = parts.filter(q => q.l > 0);
 }
+/* ---- topun canlılığı: çarpma yönünden ezilme (yaylı jöle titreşimi), bakış, göz kırpma, ifadeler ----
+   dq > 0: temas ekseninde basık, < 0: aynı eksende uzamış (geri sekme). da: merkezden temas noktasına açı. */
+const BODY = { dq: 0, dqv: 0, da: Math.PI / 2, gx: 0, gy: 0, blinkT: 2.5, blink: 0, mood: '', moodT: 0, idleT: 1, ix: 0, iy: 0 };
+const frnd = (a, b) => a + Math.random() * (b - a);   // yalnız görsel; günlük parkur RNG'sine dokunmaz
+function impact(nx, ny, power) {                    // (nx, ny): temas yönü, power 0..1
+  if (S.reduced) power *= 0.4;
+  BODY.da = Math.atan2(ny, nx); BODY.dqv = Math.min(13, Math.max(0, BODY.dqv) + power * 13);
+}
+function landImpact(vx, vy) {                       // inişte eksen, çarpma açısıyla yana yatar
+  const tilt = Math.max(-0.6, Math.min(0.6, Math.atan2(vx, Math.max(1, vy))));
+  impact(Math.sin(tilt), Math.cos(tilt), Math.min(1, 0.3 + vy / 1700));
+}
+function mood(m, t) { if (BODY.mood === 'sad' && BODY.moodT > 0.4 && m !== 'sad') return; BODY.mood = m; BODY.moodT = t; }
+function faceStep(dt) {
+  const b = BODY;
+  b.dqv += (-900 * b.dq - 15 * b.dqv) * dt; b.dq = Math.max(-0.22, Math.min(0.38, b.dq + b.dqv * dt));
+  // bakış: yükselirken yukarı, düşerken aşağı; yatayda gidişin tersine bakar. Yavaşken ara sıra etrafa göz gezdirir.
+  const mx = Math.max(-1, Math.min(1, -P.look * 0.9)), my = Math.max(-1, Math.min(1, P.vy / 700));
+  b.idleT -= dt; if (b.idleT <= 0) { b.ix = frnd(-0.9, 0.9); b.iy = frnd(-0.7, 0.4); b.idleT = frnd(0.9, 2.6); }
+  const idle = Math.max(0, 1 - Math.abs(P.look) * 2.5) * (state === 'play' ? 0.45 : 0.9);
+  const tx = mx * (1 - idle) + b.ix * idle, ty = my * (1 - idle) + b.iy * idle;
+  b.gx += (tx - b.gx) * Math.min(1, dt * 14); b.gy += (ty - b.gy) * Math.min(1, dt * 14);
+  b.blinkT -= dt; b.blink = Math.max(0, b.blink - dt);
+  if (b.blinkT <= 0) { b.blink = 0.13; b.blinkT = Math.random() < 0.2 ? 0.28 : frnd(2, 5); }
+  if (b.moodT > 0 && (state === 'play' || state === 'menu')) { b.moodT -= dt; if (b.moodT <= 0) b.mood = ''; } // dükkân/geri sayımda ifade bekler
+}
 function step(dt) {
+  faceStep(dt);
   if (state === 'menu') return menuStep(dt);
   if (state === 'count') { countT -= dt; showCount(); if (countT <= 0) { state = 'play'; windOn(true); } }
   if (state !== 'play') return;
   if (freezeT > 0) { freezeT -= dt; return; }              // vuruş duraksaması
   gt += dt;
   if (!hasBuff('freeze')) elapsed += dt;
+  playT += dt;
   iframes = Math.max(0, iframes - dt); hurtT = Math.max(0, hurtT - dt);
   shakeA *= Math.exp(-dt * 10);
 
@@ -981,8 +1178,17 @@ function step(dt) {
   if (P.x > W + R) { P.x -= W + 2 * R; P.tx -= W + 2 * R; }
 
   // dikey
+  if (P.stick > 0) {
+    const sp = P.stickP;
+    if (P.vy !== 0) {                                      // beceri, geç dokunuş ya da dalış baldan kopardı
+      P.stick = 0; if (P.vy > 0) P.y = P.stickY + 3;       // aşağı inişte aynı bala yeniden yapışmasın
+    } else if (sp.broken || P.x < sp.x - R * 0.7 || P.x > sp.x + sp.w + R * 0.7) { P.stick = 0; P.vy = 1; }   // kenardan kaydı: düşer
+  }
   const prevY = P.y;
-  if (P.cling > 0) {
+  if (P.stick > 0) {                                        // bal: top kısa süre yapışır, sonra kopar
+    P.stick -= dt; P.y = P.stickY; P.tx += (P.x - P.tx) * Math.min(1, dt * 14); P.sq = Math.max(P.sq, 0.45);
+    if (P.stick <= 0) { P.vy = P.stickV; SFX.unstick(); honeyStrings(P.x, P.y + R); }
+  } else if (P.cling > 0) {
     P.cling -= dt; P.vy = 30;
     if (P.cling <= 0) { P.vy = -JUMP * 0.95 * upg.bounce; P.mx += P.clingDir * 260; burst(P.x, P.y, '#fff', 6); }
   } else {
@@ -993,13 +1199,17 @@ function step(dt) {
   P.peakY = Math.min(P.peakY, P.y);
   P.sq += (0 - P.sq) * Math.min(1, dt * 12);
 
+  if (P.wet > 0) { P.wet -= dt; if (!S.reduced && Math.random() < dt * 14) pfx(P.x + fx(-8, 8), P.y + 4, { k: 'drop', vx: fx(-20, 20), vy: fx(0, 60), l: .5, s: 1.6, c: '#8fd4ff' }); }
   for (const p of plats) {
+    if (p.squish > 0) p.squish = Math.max(0, p.squish - dt * 5);
+    if (p.type === 'j' && !p.broken && !S.reduced && Math.random() < dt * 0.9 && p.y > camY && p.y < camY + H) pfx(p.x + fx(6, p.w - 6), p.y + 9, { k: 'drop', vx: 0, vy: 10, g: 420, l: .9, s: 1.8, c: '#ffb21f' });
     if (p.type === 'm') { p.x += p.vx * dt; if (p.x < 4 || p.x + p.w > W - 4) { p.vx *= -1; p.x = Math.max(4, Math.min(W - 4 - p.w, p.x)); } }
     if (p.broken) { p.t += dt; p.y += 1200 * dt * p.t; continue; }
     if (p.fade > 0) { p.fade += dt; if (p.fade > 0.35) { p.broken = true; p.t = 1; } continue; }
     if (p.type === 'w') {
       if (P.y + R > p.y && P.y - R < p.y + p.h && P.x + R > p.x && P.x - R < p.x + p.w) {
         const side = P.x < p.x + p.w / 2 ? -1 : 1;
+        if (BODY.dq < 0.05 && BODY.dqv < 1) impact(-side, 0, Math.min(1, 0.35 + Math.abs(P.vxm) / 700));
         P.x = side < 0 ? p.x - R : p.x + p.w + R; P.tx = P.x; P.mx = 0;
         if (skillIndex('cling') >= 0 && P.cling <= 0 && P.vy > -200) { P.cling = 0.6; P.clingDir = side; }
       }
@@ -1027,7 +1237,7 @@ function step(dt) {
   maxY = Math.min(maxY, P.y + R);
   const m = Math.floor(-maxY / PX_PER_M);
   if (m > oldM) { score += Math.round((m - oldM) * scoreMult()); S.st.dist += m - oldM; }
-  if (m >= nextMilestone) { banner(t('milestone', { m: nextMilestone })); SFX.combo(); hitStop(0.06); nextMilestone += 100; }
+  if (m >= nextMilestone) { banner(t('milestone', { m: nextMilestone })); SFX.combo(); mood('joy', 1.2); hitStop(0.06); nextMilestone += 100; }
   if (m >= nextCosM) { unlockCosmetic(nextCosM / 1000); nextCosM += 1000; }
   if (mode !== 'endless' && m >= GOALM) return endRun('goal');
   if (m >= nextUpgM) { nextUpgM += UPG_EVERY; return openUpgrade(nextUpgM - UPG_EVERY); }
@@ -1041,7 +1251,7 @@ function step(dt) {
   // iz, parçacık, yazı, dalga, hayalet kaydı
   const tl = 12 + Math.min(16, chain * 3);
   trail.push({ x: P.x, y: P.y }); while (trail.length > tl) trail.shift();
-  for (const q of parts) { q.vy += (q.g ?? 900) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt; if (q.rot != null) q.rot += q.vr * dt; }
+  for (const q of parts) { q.vy += (q.g ?? 900) * dt; if (q.dr) { const e = Math.exp(-dt * q.dr); q.vx *= e; q.vy *= e; } q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt; if (q.rot != null) q.rot += q.vr * dt; }
   parts = parts.filter(q => q.l > 0);
   for (const q of popups) { q.y -= 40 * dt; q.l -= dt; }
   popups = popups.filter(q => q.l > 0);
@@ -1054,12 +1264,12 @@ function step(dt) {
     const fallM = Math.max(0, (P.y - P.peakY) / PX_PER_M);
     const dmg = Math.round((150 + Math.min(250, fallM * 3)) * diffAt(m).dmg);
     takeDamage(dmg, true); iframes = Math.max(iframes, 0.4);
-    if (state === 'play') { P.y = camY + H - 4; P.vy = -JUMP * 1.65; P.sq = 0.4; P.peakY = P.y; burst(P.x, P.y, '#ff6b7a', 10); }
+    if (state === 'play') { P.y = camY + H - 4; P.vy = -JUMP * 1.65; impact(0, 1, 0.9); P.peakY = P.y; burst(P.x, P.y, '#ff6b7a', 10); }
   }
 }
 
 function land(p) {
-  const impact = P.vy;
+  const impact = P.vy, ft = p.type;
   P.y = p.y - R;
   // zıplama gücü: platform türü × yükseltme + çarpma hızından küçük katkı
   let v = JUMP * PT[p.type].f * upg.bounce + Math.min(80, impact * 0.05);
@@ -1068,20 +1278,26 @@ function land(p) {
   if (p.type === 'i') P.mx = P.vxm * 0.9 + (P.face || 1) * 70;
   else if (p.type === 'v') P.mx += p.dir * 280;
   else P.mx *= 0.5;
-  if (p.type === 'p') { v = JUMP * 1.7 * upg.bounce; p.uses--; SFX.spring(); buzz(20); burst(P.x, p.y, '#ffd34d', 14); shake(3); if (p.uses <= 0) p.type = 'n'; }
-  else if (p.type === 'b') { burst(P.x, p.y, '#5dff9a', 12); SFX.spring(); }
+  if (p.type === 'q') { P.mx = 0; P.wet = 1.4; }
+  landFx(p, impact);
+  p.squish = 1;
+  if (p.type === 'p') { v = JUMP * 1.7 * upg.bounce; p.uses--; SFX.spring(); mood('wow', 0.7); buzz(20); shake(3); if (p.uses <= 0) p.type = 'n'; }
+  else if (p.type === 'b') SFX.spring();
+  else if (p.type === 'q') SFX.splash();
+  else if (p.type === 'j') { SFX.goo(); buzz(12); }
+  else if (p.type === 'u') { SFX.puff(); mood('wow', 0.5); p.uses--; if (p.uses <= 0) p.fade = 0.001; }
   else SFX.bounce(p.type, chain);
-  burst(P.x, p.y, '#e8f6ff', 5);
-  P.vy = -v; P.sq = Math.min(0.6, 0.25 + impact / 2600);
+  P.vy = -v; landImpact(P.vxm, impact);
   P.peakY = P.y;
   lastLandT = gt; lastLandV = v; landedPerfect = false;
 
   // mükemmel zıplama (tampon)
   if (gt - tapBuf < PERFECT_BUF) { tapBuf = -9; makePerfect(false); }
   else if (gt - tapBuf > 0.6) chain = 0;
+  if (ft === 'j') { P.stick = 0.34; P.stickV = P.vy; P.stickY = P.y; P.stickP = p; P.vy = 0; P.mx = 0; }
 
   if (p.type === 'c') { p.hp--; SFX.crack(); if (p.hp <= 0) p.broken = true; }
-  if (p.type === 'd') p.fade = 0.001;
+  if (p.type === 'd') { p.fade = 0.001; glassBreak(p); }
   if (p.type === 'x') takeDamage(Math.round(SPIKE_DMG * diffAt(-p.y / PX_PER_M).dmg));
 
   // kıl payı
@@ -1102,8 +1318,8 @@ function land(p) {
 function collect(it) {
   if (it.taken) return;
   it.taken = true;
-  if (it.type === 'coin') { coins += upg.coin; S.st.coins += upg.coin; score += 10; SFX.coin(); burst(it.x, it.y, '#ffd34d', 4); return; }
-  S.st.pickups++; score += 25; SFX.pickup(); buzz(15); burst(it.x, it.y, ITEM_COL[it.type], 14);
+  if (it.type === 'coin') { if (!BODY.mood) mood('happy', 0.35); coins += upg.coin; S.st.coins += upg.coin; score += 10; SFX.coin(); burst(it.x, it.y, '#ffd34d', 4); return; }
+  S.st.pickups++; score += 25; SFX.pickup(); mood('happy', 1); buzz(15); burst(it.x, it.y, ITEM_COL[it.type], 14);
   let label = t('i_' + it.type);
   switch (it.type) {
     case 'heart': { const n = Math.round(fx(150, 300) / 10) * 10; heal(n); label = t('i_heart', { n }); break; }
@@ -1115,7 +1331,7 @@ function collect(it) {
     case 'freeze': addBuff('freeze', 3); break;
     case 'extender': {
       let n = 0;
-      const above = plats.filter(p => 'nmbcvi'.includes(p.type) && p.y < P.y && !p.broken).sort((a, b) => b.y - a.y);
+      const above = plats.filter(p => 'nmbcvijuq'.includes(p.type) && p.y < P.y && !p.broken).sort((a, b) => b.y - a.y);
       for (const p of above) { if (n >= 3) break; const nw = Math.min(W - 20, p.w * 1.6); p.x = Math.max(6, p.x - (nw - p.w) / 2); p.w = nw; if (p.x + p.w > W - 6) p.x = W - 6 - p.w; n++; }
       extendN += 3 - n;
       break;
@@ -1130,6 +1346,110 @@ function collect(it) {
 }
 
 function burst(x, y, c, n) { if (S.reduced) n = Math.ceil(n * 0.35); for (let i = 0; i < n; i++) parts.push({ x, y, vx: fx(-120, 120), vy: fx(-260, -60), l: fx(.25, .5), c }); }
+// Türe özel iniş efektleri. k: puff (büyüyen toz/bulut), chip (dönen kırıntı), spark (kıvılcım çizgisi),
+// drop (damla), star (yıldız), snow (kar). Az cihazda/azaltılmış harekette sayılar düşer.
+const pk = a => a[Math.floor(Math.random() * a.length)];
+function pfx(x, y, o) { const q = Object.assign({ x, y, vx: 0, vy: 0, l: .4, c: '#fff' }, o); q.l0 = q.l; if (q.k === 'chip' || q.k === 'star') { q.rot = fx(0, 6); q.vr = q.vr ?? fx(-12, 12); } parts.push(q); }
+function ring(x, y, r, c) { waves.push({ x, y, r, t: 0, c, flat: true }); }
+function landFx(p, imp) {
+  const x = P.x, y = p.y, k = Math.min(1.5, 0.6 + imp / 1400), red = S.reduced ? 0.35 : 1;
+  const sp = (n, o) => { n = Math.max(1, Math.round(n * k * red)); for (let i = 0; i < n; i++) pfx(x + fx(-9, 9), y - 1, o()); };
+  const dust = (n, c) => sp(n, () => ({ k: 'puff', vx: fx(-80, 80), vy: fx(-40, -8), g: 0, dr: 3, l: fx(.35, .6), s: fx(3, 6), c }));
+  switch (p.type) {
+    case 'n': dust(4, 'rgba(205,210,220,.75)');
+      sp(5, () => ({ k: 'chip', vx: fx(-120, 120), vy: fx(-230, -80), l: fx(.35, .55), s: fx(1.4, 2.6), c: pk(['#8d97a6', '#6f7a8a', '#9aa6b4', '#7fcf5a']) })); break;
+    case 'b': ring(x, y + 3, 52, '93,255,154'); ring(x, y + 3, 30, '200,255,220');
+      sp(8, () => ({ k: 'spark', vx: fx(-50, 50), vy: fx(-520, -300), g: 300, l: fx(.3, .5), c: pk(['#5dff9a', '#c8ffd8', '#2fe07a']) })); break;
+    case 'c': dust(3, 'rgba(200,150,100,.6)');
+      sp(7, () => ({ k: 'chip', vx: fx(-140, 140), vy: fx(-260, -90), l: fx(.4, .65), s: fx(1.5, 3), c: pk(['#c08a5a', '#8a5a2b', '#e3b07a']) })); break;
+    case 'm': sp(10, () => ({ k: 'spark', vx: fx(-240, 240), vy: fx(-260, -60), g: 800, l: fx(.2, .4), c: pk(['#ffd36b', '#ff9a3c', '#fff2c0']) })); break;
+    case 'p': ring(x, y + 2, 44, '255,90,106');
+      sp(7, () => ({ k: 'star', vx: fx(-160, 160), vy: fx(-380, -160), g: 520, l: fx(.5, .8), s: fx(2.6, 4.2), c: pk(['#ffd34d', '#ff5a6a', '#ffffff']) })); break;
+    case 'i': sp(9, () => ({ k: 'snow', vx: fx(-110, 110), vy: fx(-170, -40), g: 140, dr: 1.5, l: fx(.6, 1), s: fx(1, 2.2), c: '#ffffff' }));
+      sp(4, () => ({ k: 'chip', vx: fx(-120, 120), vy: fx(-200, -80), l: fx(.3, .5), s: fx(1.2, 2.2), c: pk(['#bdf2ff', '#7fd9ff']) })); break;
+    case 'a': ring(x, y + 3, 40, '176,107,255');
+      sp(7, () => ({ k: 'spark', vx: fx(-200, 200), vy: fx(-200, -40), g: 200, l: fx(.25, .45), c: pk(['#d7a8ff', '#ffe066', '#b06bff']) })); break;
+    case 'x': sp(9, () => ({ k: 'spark', vx: fx(-220, 220), vy: fx(-300, -80), g: 700, l: fx(.2, .4), c: pk(['#ff5a6a', '#ffb0b0', '#ff2a3a']) })); break;
+    case 'd': sp(5, () => ({ k: 'chip', vx: fx(-120, 120), vy: fx(-200, -60), l: fx(.35, .55), s: fx(1.2, 2.4), c: pk(['#b8f4ff', '#ffffff', '#e0b8ff']) })); break;
+    case 'v': sp(8, () => ({ k: 'spark', vx: p.dir * fx(80, 260), vy: fx(-180, -40), g: 700, l: fx(.2, .4), c: pk(['#ffd34d', '#ffa94d']) })); break;
+    case 'j': sp(8, () => ({ k: 'drop', vx: fx(-110, 110), vy: fx(-200, -60), g: 900, l: fx(.45, .7), s: fx(2, 3.4), c: pk(['#ffc23d', '#ffab1a', '#ffe08a']) })); break;
+    case 'u': sp(7, () => ({ k: 'puff', vx: fx(-110, 110), vy: fx(-50, 20), g: 0, dr: 2.5, l: fx(.5, .8), s: fx(6, 11), c: 'rgba(255,255,255,.85)' })); break;
+    case 'q': ring(x, y + 2, 34, '130,210,255'); ring(x, y + 2, 20, '220,245,255');
+      sp(13, () => ({ k: 'drop', vx: fx(-150, 150), vy: fx(-340, -120), g: 1000, l: fx(.4, .65), s: fx(1.6, 3), c: pk(['#7fd0ff', '#bfe9ff', '#4aa8ff']) })); break;
+    case 's': sp(8, () => ({ k: 'star', vx: fx(-120, 120), vy: fx(-260, -100), g: 400, l: fx(.5, .8), s: fx(2, 3.2), c: pk(['#ffd34d', '#fff3a8']) })); break;
+    default: burst(x, y, '#e8f6ff', 5);
+  }
+}
+function glassBreak(p) {
+  const n = S.reduced ? 6 : 16;
+  for (let i = 0; i < n; i++) pfx(p.x + fx(0, p.w), p.y + fx(0, 6), { k: 'chip', vx: fx(-90, 90), vy: fx(-120, 40), l: fx(.6, .9), s: fx(1.5, 3.2), c: pk(['#b8f4ff', '#ffffff', '#e0b8ff', '#8fe6ff']) });
+}
+function honeyStrings(x, y) {
+  const n = S.reduced ? 3 : 8;
+  for (let i = 0; i < n; i++) pfx(x + fx(-8, 8), y, { k: 'drop', vx: fx(-60, 60), vy: fx(-80, 40), g: 700, l: fx(.4, .6), s: fx(1.6, 2.6), c: pk(['#ffc23d', '#ffe08a']) });
+}
+function drawPart(q) {
+  const a = Math.min(1, q.l * 3);
+  ctx.globalAlpha = a; ctx.fillStyle = q.c;
+  switch (q.k) {
+    case 'puff': { const r = q.s * (1 + (1 - q.l / q.l0) * 0.9); ctx.globalAlpha = Math.min(1, q.l / q.l0 * 1.4); ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7); ctx.fill(); break; }
+    case 'chip': ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-q.s, -q.s * 0.6, q.s * 2, q.s * 1.2); ctx.restore(); break;
+    case 'spark': ctx.strokeStyle = q.c; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * 0.03, q.y - q.vy * 0.03); ctx.stroke(); break;
+    case 'drop': ctx.beginPath(); ctx.ellipse(q.x, q.y, q.s * 0.8, q.s * (1 + Math.min(0.9, Math.abs(q.vy) / 500)), 0, 0, 7); ctx.fill(); break;
+    case 'star': { const s = q.s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.beginPath();
+      for (let i = 0; i < 8; i++) { const r = i % 2 ? s * 0.42 : s, an = i * Math.PI / 4; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); }
+      ctx.fill(); ctx.restore(); break; }
+    case 'snow': ctx.beginPath(); ctx.arc(q.x + Math.sin(q.l * 9) * 2, q.y, q.s, 0, 7); ctx.fill(); break;
+    default:
+      if (q.conf) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); }
+      else { ctx.beginPath(); ctx.arc(q.x, q.y, 2.2, 0, 7); ctx.fill(); }
+  }
+}
+
+// Platform görselleri (ChatGPT, game/plat/*.png): üç parçalı çizim (iki uç sabit, orta esner).
+// surf: görseldeki basılan yüzeyin satırı (saydamlıktan ölçülür) — top tam o çizgiye konar.
+const PLAT = {}, PLAT_K = 0.28;
+for (const k of 'nbcmpiaxdvjuqs') {
+  const im = new Image();
+  im.onload = () => {
+    let surf = Math.round(im.height * 0.2);
+    try {
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      for (let y = 0; y < c.height; y++) { let n = 0; for (let i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 128) n++; if (n > c.width * 0.55) { surf = y; break; } }
+    } catch {}
+    PLAT[k] = { im, surf };
+  };
+  im.src = `plat/${k}.png`;
+}
+// dikey duvar: ChatGPT tuğla sütunu (plat/w.png, tools/make_wall.py). Başlık + taban sabit, tuğla gövde kırpılarak uzar.
+const WALL = new Image(); WALL.src = 'plat/w.png';
+const WALL_CAP = 22, WALL_BASE = 16, WALL_BODY = 54;   // kaynak pikseli (64 px genişlik)
+function drawWall(p) {
+  const im = WALL, sw = im.width, sh = im.height, k = (p.w + 4) / WALL_BODY;   // gövde çarpışma kutusundan 2'şer px taşar
+  const dw = sw * k, x0 = p.x + p.w / 2 - dw / 2, capD = WALL_CAP * k, baseD = WALL_BASE * k;
+  const top = p.y - capD * 0.5, bot = p.y + p.h + baseD * 0.4, mid = bot - baseD - (top + capD);
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(x0 + dw * 0.55, top + capD, dw * 0.45, mid);   // sağda hafif gölge
+  ctx.drawImage(im, 0, WALL_CAP, sw, Math.min(sh - WALL_CAP - WALL_BASE, mid / k), x0, top + capD - 0.5, dw, mid + 1);
+  ctx.drawImage(im, 0, sh - WALL_BASE, sw, WALL_BASE, x0, bot - baseD, dw, baseD);
+  ctx.drawImage(im, 0, 0, sw, WALL_CAP, x0, top, dw, capD);
+}
+function drawPlatSprite(p, sp, now, flip) {
+  const im = sp.im, sw = im.width, sh = im.height, k = PLAT_K;
+  const w = Math.round(p.w + 6), x0 = Math.round(p.x - 3), dh = sh * k;
+  const cap = Math.min(sw * 0.24, w / 2 / k), capD = Math.round(cap * k);
+  let top = p.y - sp.surf * k + (p.squish || 0) * 2.5;
+  if (p.type === 'u') top += Math.sin(now * 1.6 + p.x * 0.05) * 1.2;
+  if (p.type === 'c' && p.hp === 1) top += Math.sin(now * 40) * 0.4;
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(x0 + w / 2, top + dh + 1.5, w * 0.46, 3, 0, 0, 7); ctx.fill();
+  if (flip) { ctx.save(); ctx.translate(x0 * 2 + w, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(im, 0, 0, cap, sh, x0, top, capD + 0.5, dh);
+  ctx.drawImage(im, cap, 0, sw - 2 * cap, sh, x0 + capD, top, w - 2 * capD + 0.5, dh);
+  ctx.drawImage(im, sw - cap, 0, cap, sh, x0 + w - capD, top, capD, dh);
+  if (flip) ctx.restore();
+  return { top, dh, x0, w };
+}
 function confetti() {
   const cols = ['#ffd34d', '#ff6b9a', '#7fe0d0', '#b98aff', '#7fd0ff', '#5dff9a'];
   const n = S.reduced ? 30 : 140;
@@ -1150,12 +1470,14 @@ function unlockCosmetic(k) {
 /* =====================================================================
    13. ÇİZİM
    ===================================================================== */
-// Yığın (alttan üste): zemin, 9 sabit gövde (düz/aynalı dönüşümlü), 4 daralan gövde, üst gövde, tepe,
+// Yığın (alttan üste), her parça farklı: sürekli yükselme hissi (1.2.0, tools/arkaplan/rise_series.py):
+// sokak → müstakil ev çatıları → apartman çatıları → yüksek bina çatıları (kule başlar) → gökdelenler arası →
+// komşu kuleler altta (gök bahçesi) → açık şehir manzarası (seyir terası) → akşam (neon kat) →
+// 4 kuş bakışı şehir (kule daralır, şehir küçülür, bulutlar altta kalır) → üst gövde → tepe (1000 m),
 // 6 gök (bulut→uzay→gezegen), 6 derin uzay (UFO, kara delik, yabancı gezegenler, kızıl → koyu kızıl → karanlık);
 // 5000 m sonrası görsel yok: kodla çizilen lacivert evren + ışıltılar.
-// Aynı gövde dosyası birçok katta yeniden kullanılır: 28 kat ama yalnız 21 görsel (bellek).
-const BG_ORDER = ['zemin', ...Array.from({ length: 9 }, (_, i) => i % 2 ? 'govde-ayna' : 'govde'),
-  'darala1', 'darala2', 'darala3', 'darala4', 'ust', 'tepe', 'gok1', 'gok2', 'gok3', 'gok4', 'gok5', 'gok6',
+const BG_ORDER = ['sokak', 'evler', 'apartman', 'yuksek', 'gokdelen', 'bahce', 'teras', 'neon',
+  'kus1', 'kus2', 'kus3', 'kus4', 'ust', 'tepe', 'gok1', 'gok2', 'gok3', 'gok4', 'gok5', 'gok6',
   'uzay1', 'uzay2', 'uzay3', 'uzay4', 'uzay5', 'uzay6'];
 // Kuleden sonraki her parçanın ekranın ortasına geldiği yükseklik (m)
 const BG_ALT = { gok1: 1150, gok2: 1400, gok3: 1700, gok4: 2000, gok5: 2250, gok6: 2450,
@@ -1172,7 +1494,7 @@ for (const name of new Set(BG_ORDER)) {
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'destination-in';
-    if (name !== 'zemin') {               // alt şeridi erit (alttaki parçaya karışsın)
+    if (name !== BG_ORDER[0]) {           // alt şeridi erit (alttaki parçaya karışsın)
       const f = c.height * BG.overlap;
       const g = x.createLinearGradient(0, c.height - f, 0, c.height);
       g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1186,7 +1508,7 @@ for (const name of new Set(BG_ORDER)) {
     }
     BG.imgs[name] = c;
   };
-  img.src = `bg/${name}.jpg?v=4`;
+  img.src = `bg/${name}.jpg?v=6`;
 }
 // yakın katman: hızlı kayan toz/yıldız zerreleri (paralaks)
 const MOTES = Array.from({ length: 36 }, () => ({ x: Math.random() * W, y: Math.random() * 1400, r: Math.random() * 1.6 + .4, a: Math.random() * .35 + .15 }));
@@ -1196,6 +1518,177 @@ const DEEP = (() => { const r = mulberry32(90210), a = [];
     c: r() < 0.15 ? '#ffd9a8' : r() < 0.3 ? '#a8c8ff' : '#ffffff' });
   return a; })();
 
+/* ---- 2.5D arka plan katmanları: bulutlar, uçanlar, kule süsleri, ışık (şehir artık ChatGPT sahnelerinde) ----
+   Derinlik z: 1 = oyun dünyası, küçüldükçe uzak (yavaş kayar). Görseller game/decor/*.png (ChatGPT). */
+const DECOR = {};
+for (const k of ['heli', 'plane', 'balloon', 'blimp', 'gull', 'birds', 'gondola', 'crane', 'billboard', 'antenna', 'sat', 'comet', 'rocket', 'astro', 'planet', 'moon']) {
+  const im = new Image(); im.onload = () => DECOR[k] = im; im.src = `decor/${k}.png`;
+}
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerpN = (a, b, t) => a + (b - a) * t;
+const depthY = (wy, z) => H / 2 + (wy - camY - H / 2) * z;          // z derinliğindeki dünya noktasının ekran y'si
+const bell = (m, a, b, e) => clamp01((m - a) / e) * clamp01((b - m) / e);
+
+
+// Bulutlar: oyunun boyalı gök görselinden ayıklanmış parçalar (decor/cloud1..4.png, tools/arkaplan/clouds_from_sky.py);
+// yükseklik bandına göre yoğunluk (1000-1700 m bulut denizi, uzayda yok), her biri kendi derinliğinde kayar.
+for (const k of ['cloud1', 'cloud2', 'cloud3', 'cloud4']) { const im = new Image(); im.onload = () => DECOR[k] = im; im.src = `decor/${k}.png`; }
+const CLOUD_W = [330, 210, 200, 150];
+const CLOUDS = (() => {
+  const r = mulberry32(31337), a = [];
+  for (let m = 30; m < 2700; m += 13) {
+    const d = m < 900 ? 0.08 + m / 900 * 0.3 : m < 1700 ? 0.6 : Math.max(0, 0.6 - (m - 1700) / 800);
+    if (r() < d) a.push({ m, z: 0.18 + r() * 0.72, x: r() * 900, sp: (4 + r() * 12) * (r() < 0.5 ? -1 : 1), i: r() < 0.18 ? 0 : 1 + Math.floor(r() * 3), s: 0.7 + r() * 0.5, a: 0.6 + r() * 0.35, fl: r() < 0.5 });
+  }
+  return a;
+})();
+function drawClouds(now, z0, z1) {
+  const t = S.reduced ? 0 : now;
+  for (const c of CLOUDS) {
+    if (c.z < z0 || c.z >= z1) continue;
+    const im = DECOR['cloud' + (c.i + 1)]; if (!im) continue;
+    const w = CLOUD_W[c.i] * c.s * (0.55 + c.z * 0.6), h = w * im.height / im.width, y = depthY(-c.m * PX_PER_M, c.z);
+    if (y - h > H || y + h < 0) continue;
+    const span = W + w + 60, x = ((c.x + t * c.sp * (0.4 + c.z)) % span + span) % span - w - 30;
+    ctx.globalAlpha = Math.min(1, c.a * (0.7 + c.z * 0.4));
+    if (c.fl) { ctx.save(); ctx.translate(x * 2 + w, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(im, x, y - h / 2, w, h);
+    if (c.fl) ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// Uçanlar: bölgeye göre (şehir: martı, helikopter, balon; gök: uçak, zeplin; uzay: uydu, kuyruklu yıldız, roket, astronot)
+const FLY = { heli: [46, 40, 70], plane: [54, 70, 110], balloon: [40, 7, 14], blimp: [72, 12, 22], gull: [34, 35, 55], birds: [42, 28, 44],
+  sat: [48, 9, 16], comet: [58, 150, 230], rocket: [34, 25, 45], astro: [40, 6, 12] };
+const flyZone = m => m < 350 ? ['gull', 'birds', 'heli', 'balloon', 'gull', 'plane'] : m < 1100 ? ['heli', 'plane', 'blimp', 'balloon', 'birds', 'gull']
+  : m < 2500 ? ['plane', 'balloon', 'blimp', 'plane', 'birds'] : ['sat', 'comet', 'rocket', 'astro', 'sat', 'comet'];
+let flyers = [], flyT = 1.5, bgT = 0, stars = [];
+function stepFlyers(dt, camM) {
+  if (S.reduced) { flyers.length = 0; return; }
+  flyT -= dt;
+  if (flyT <= 0 && flyers.length < 3) {
+    flyT = fx(3, 7);
+    const kind = pk(flyZone(camM)), [bw, s0, s1] = FLY[kind], z = fx(0.35, 0.8), dir = Math.random() < 0.5 ? -1 : 1;
+    const sy = H * fx(0.08, 0.5), f = { kind, z, x: dir > 0 ? -bw : W + bw, vx: dir * fx(s0, s1), vy: 0, t: fx(0, 9), w: bw * (0.6 + z * 0.6) };
+    if (kind === 'comet') { f.x = W + bw; f.vx = -fx(s0, s1); f.vy = fx(40, 90); }
+    if (kind === 'rocket') { f.x = fx(30, W * 0.6); f.vx = fx(s0, s1); f.vy = -fx(70, 110); }
+    f.wy = (kind === 'rocket' ? H * 1.05 - H / 2 : sy - H / 2) / z + camY + H / 2;
+    flyers.push(f);
+  }
+  for (const f of flyers) { f.t += dt; f.x += f.vx * dt; f.wy += f.vy * dt / f.z; }
+  flyers = flyers.filter(f => { const y = depthY(f.wy, f.z); return f.x > -140 && f.x < W + 140 && y > -200 && y < H + 200; });
+  // kayan yıldızlar (akşamdan sonra)
+  if (camM > 900 && Math.random() < dt * (camM > 2400 ? 0.5 : 0.15)) stars.push({ x: fx(0, W), y: fx(0, H * 0.6), vx: -fx(220, 380), vy: fx(90, 160), l: 0.8 });
+  for (const s of stars) { s.x += s.vx * dt; s.y += s.vy * dt; s.l -= dt; }
+  stars = stars.filter(s => s.l > 0);
+}
+function drawFlyers(now) {
+  for (const f of flyers) {
+    const im = DECOR[f.kind]; if (!im) continue;
+    const w = f.w, h = w * im.height / im.width, x = f.x, y = depthY(f.wy, f.z);
+    let sx = f.vx < 0 && f.kind !== 'comet' && f.kind !== 'rocket' ? -1 : 1, sy = 1, rot = 0, by = 0;
+    if (f.kind === 'gull' || f.kind === 'birds') sy = 1 + Math.sin(f.t * 11) * 0.2;
+    if (f.kind === 'balloon' || f.kind === 'blimp') by = Math.sin(f.t * 0.9) * 4;
+    if (f.kind === 'astro') rot = Math.sin(f.t * 0.6) * 0.5;
+    if (f.kind === 'sat') rot = f.t * 0.15;
+    ctx.globalAlpha = 0.55 + f.z * 0.45;
+    ctx.save(); ctx.translate(x, y + by); ctx.rotate(rot); ctx.scale(sx, sy);
+    ctx.drawImage(im, -w / 2, -h / 2, w, h);
+    if (f.kind === 'heli') { ctx.fillStyle = 'rgba(230,240,255,.5)'; ctx.beginPath(); ctx.ellipse(-w * 0.02, -h * 0.42, w * 0.46 * Math.abs(Math.cos(f.t * 30)), 1.6, 0, 0, 7); ctx.fill(); }
+    if (f.kind === 'rocket') { ctx.fillStyle = `rgba(255,${150 + Math.random() * 80 | 0},60,.8)`; ctx.beginPath(); ctx.ellipse(-w * 0.38, h * 0.36, 4 + Math.random() * 3, 4 + Math.random() * 3, 0, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+  if (stars.length) {
+    ctx.lineWidth = 1.6;
+    for (const s of stars) {
+      const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 0.18, s.y - s.vy * 0.18);
+      g.addColorStop(0, `rgba(255,255,255,${s.l})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.18, s.y - s.vy * 0.18); ctx.stroke();
+    }
+  }
+}
+
+// Kuleye tutturulmuş süsler (kuleyle aynı hızda kayar): cam silme gondolları, neon panolar, vinç, anten
+const TDEC = [
+  { i: 4, f: 0.55, k: 'gondola', x: 222, w: 34 }, { i: 5, f: 0.4, k: 'billboard', x: 250, w: 46 },
+  { i: 6, f: 0.2, k: 'gondola', x: 128, w: 32 }, { i: 7, f: 0.35, k: 'billboard', x: 112, w: 46 },
+  { i: 8, f: 0.6, k: 'gondola', x: 236, w: 32 }, { i: 10, f: 0.35, k: 'crane', x: 300, w: 78 },
+  { i: 12, f: 0.3, k: 'antenna', x: 120, w: 26 }
+];
+function drawTowerDecor(off, now) {
+  if (S.reduced) now = 0;
+  for (const d of TDEC) {
+    const im = DECOR[d.k]; if (!im) continue;
+    const bottom = H + off - d.i * BG.step, top = bottom - BG.segH;
+    const h = d.w * im.height / im.width;
+    let y = top + d.f * BG.segH;
+    if (d.k === 'gondola' && !S.reduced) y += Math.sin(now * 0.22 + d.i) * 30;
+    if (y - h > H || y + h < 0) continue;
+    if (d.k === 'gondola') {                         // halatlar yukarı uzar
+      ctx.strokeStyle = 'rgba(40,30,50,.7)'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(d.x - d.w * 0.33, y - h / 2); ctx.lineTo(d.x - d.w * 0.33, y - h / 2 - 400); ctx.moveTo(d.x + d.w * 0.33, y - h / 2); ctx.lineTo(d.x + d.w * 0.33, y - h / 2 - 400); ctx.stroke();
+    }
+    if (d.k === 'billboard') {                       // neon ışıma + canlı reklam ekranı
+      const fl = Math.sin(now * 13 + d.i) > -0.92 ? 1 : 0.4;
+      const g = ctx.createRadialGradient(d.x, y, 4, d.x, y, d.w);
+      g.addColorStop(0, `rgba(255,90,220,${0.32 * fl})`); g.addColorStop(1, 'rgba(90,160,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(d.x - d.w, y - d.w, d.w * 2, d.w * 2);
+      ctx.drawImage(im, d.x - d.w / 2, y - h / 2, d.w, h);
+      const hue = (now * 40 + d.i * 70) % 360;
+      ctx.fillStyle = `hsla(${hue},90%,62%,.55)`; ctx.fillRect(d.x - d.w * 0.33, y - h * 0.3, d.w * 0.66, h * 0.34);
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; const u = (now * 0.5 + d.i) % 1; ctx.fillRect(d.x - d.w * 0.33 + d.w * 0.6 * u, y - h * 0.3, 3, h * 0.34);
+      continue;
+    }
+    ctx.drawImage(im, d.x - d.w / 2, y - h / 2, d.w, h);
+    if (d.k === 'antenna' && Math.sin(now * 3) > 0) {
+      const g = ctx.createRadialGradient(d.x, y - h * 0.4, 1, d.x, y - h * 0.4, 22);
+      g.addColorStop(0, 'rgba(255,70,70,.7)'); g.addColorStop(1, 'rgba(255,70,70,0)'); ctx.fillStyle = g; ctx.fillRect(d.x - 22, y - h * 0.4 - 22, 44, 44);
+    }
+  }
+}
+
+// Işık: yükseldikçe gün ışığı → gün batımı → alacakaranlık → gece; güneş batar, akşam projektörleri yanar
+const GRADE = [[0, 255, 196, 110, 0.13], [250, 255, 150, 110, 0.06], [550, 225, 90, 170, 0.1], [850, 70, 50, 150, 0.22], [1050, 40, 40, 125, 0.2], [1350, 0, 0, 0, 0]];
+function drawLight(camM, now) {
+  // güneş parıltısı (alçakta güçlü, tırmandıkça aşağıda kalıp söner)
+  const sa = clamp01(1 - camM / 650);
+  if (sa > 0) {
+    const sy = H * 0.66 + camM * 0.45, g = ctx.createRadialGradient(W * 0.1, sy, 10, W * 0.1, sy, 300);
+    g.addColorStop(0, `rgba(255,214,140,${0.42 * sa})`); g.addColorStop(0.4, `rgba(255,150,90,${0.16 * sa})`); g.addColorStop(1, 'rgba(255,120,80,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  // renk katmanı
+  let k = 0; while (k < GRADE.length - 2 && camM > GRADE[k + 1][0]) k++;
+  const A = GRADE[k], B = GRADE[k + 1], u = clamp01((camM - A[0]) / (B[0] - A[0]));
+  const a = lerpN(A[4], B[4], u);
+  if (a > 0.004) { ctx.fillStyle = `rgba(${lerpN(A[1], B[1], u) | 0},${lerpN(A[2], B[2], u) | 0},${lerpN(A[3], B[3], u) | 0},${a})`; ctx.fillRect(0, 0, W, H); }
+  // projektörler
+  const I = bell(camM, 380, 1200, 180);
+  if (I > 0) {
+    ctx.globalCompositeOperation = 'lighter';
+    for (let s = 0; s < 2; s++) {
+      const ox = s ? W * 0.86 : W * 0.14, oy = H + 30, an = -Math.PI / 2 + (s ? 0.35 : -0.35) + Math.sin((S.reduced ? 0 : now) * 0.33 + s * 2.1) * 0.42, L = H * 1.5, sp = 0.075;
+      const g = ctx.createLinearGradient(ox, oy, ox + Math.cos(an) * L, oy + Math.sin(an) * L);
+      g.addColorStop(0, `rgba(255,240,210,${0.16 * I})`); g.addColorStop(1, 'rgba(255,240,210,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy);
+      ctx.lineTo(ox + Math.cos(an - sp) * L, oy + Math.sin(an - sp) * L); ctx.lineTo(ox + Math.cos(an + sp) * L, oy + Math.sin(an + sp) * L); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+}
+// Uzak gök cisimleri (çok yavaş kayar)
+const SKYOBJ = [{ k: 'moon', m: 2250, x: 0.78, z: 0.14, w: 70 }, { k: 'planet', m: 3300, x: 0.2, z: 0.1, w: 90 }, { k: 'moon', m: 4400, x: 0.72, z: 0.1, w: 46 }];
+function drawSkyObj() {
+  for (const o of SKYOBJ) {
+    const im = DECOR[o.k]; if (!im) continue;
+    const y = depthY(-o.m * PX_PER_M, o.z), h = o.w * im.height / im.width;
+    if (y - h > H || y + h < 0) continue;
+    ctx.globalAlpha = 0.9; ctx.drawImage(im, W * o.x - o.w / 2, y - h / 2, o.w, h);
+  }
+  ctx.globalAlpha = 1;
+}
 // kamera yüksekliği (m) → arka plan kayması (px). Kule bölgesinde sabit oran; sonra BG_ALT tutamaklarından doğrusal.
 function bgOffset(camM) {
   const tipOff = 0.42 * H - BG.tipF * BG.segH - H + BG.spire * BG.step + BG.segH;
@@ -1222,6 +1715,13 @@ function drawBackdrop() {
     if (bottom < 0 || top > H) continue;
     ctx.drawImage(c, 0, top, W, BG.segH);
   }
+  const now = performance.now() / 1000, bdt = Math.min(0.05, now - (bgT || now)); bgT = now;
+  stepFlyers(bdt, camM);
+  drawSkyObj();
+  drawTowerDecor(off, now);
+  drawClouds(now, 0, 2);
+  drawFlyers(now);
+  drawLight(camM, now);
   ctx.fillStyle = `rgba(0,0,0,${0.32 - nv * 0.17})`; ctx.fillRect(0, 0, W, H);
   if (!S.reduced) {
     ctx.fillStyle = '#fff';
@@ -1255,8 +1755,18 @@ function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y
 
 // Platform: renk + şekil işareti (renk körlüğü dostu)
 function drawPlat(p, now) {
-  if (p.type === 'g') { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, p.y, W, 600); ctx.fillStyle = PT.g.col; ctx.fillRect(0, p.y, W, 4); return; }
-  if (p.type === 'w') { ctx.fillStyle = '#5b6470'; rr(p.x, p.y, p.w, p.h, 5); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(p.x + 2, p.y + 3, 2, p.h - 6); return; }
+  if (p.type === 'g') {
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, p.y, W, 600);
+    if (PLAT.n) drawPlatSprite({ x: 0, y: p.y, w: W, type: 'n' }, PLAT.n, now, false);   // zemin: yosunlu taş
+    else { ctx.fillStyle = PT.g.col; ctx.fillRect(0, p.y, W, 4); }
+    return;
+  }
+  if (p.type === 'w') {
+    if (WALL.complete && WALL.naturalWidth) return drawWall(p);
+    ctx.fillStyle = '#5b6470'; rr(p.x, p.y, p.w, p.h, 5); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(p.x + 2, p.y + 3, 2, p.h - 6); return;
+  }
+  const sp = PLAT[p.type];
+  if (sp) return drawPlatRich(p, sp, now);
   if (p.type === 's') {
     const cx = p.x + p.w / 2;
     if (!p.used) {                                     // davetkâr ışık halkası
@@ -1299,13 +1809,69 @@ function drawPlat(p, now) {
       for (let k = 0; k < 3; k++) { const sx = x + w * (0.25 + k * 0.25); ctx.moveTo(sx - 3, y + 8); ctx.lineTo(sx + 3, y + 3); } ctx.stroke(); break;
     case 'a': ctx.beginPath(); ctx.arc(cx, y + 6, 3, 0, 7); ctx.stroke(); break;
     case 'x': ctx.fillStyle = PT.x.col; ctx.beginPath();
-      for (let sx = x + 4; sx < x + w - 4; sx += 9) { ctx.moveTo(sx, y); ctx.lineTo(sx + 4.5, y - 7); ctx.lineTo(sx + 9, y); }
+      { const n = Math.max(1, Math.floor((w - 8) / 9)), tw = (w - 8) / n;   // dişler platformun içine tam sığar
+        for (let k = 0; k < n; k++) { const sx = x + 4 + k * tw; ctx.moveTo(sx, y); ctx.lineTo(sx + tw / 2, y - 7); ctx.lineTo(sx + tw, y); } }
       ctx.fill(); break;
     case 'd': ctx.setLineDash([4, 4]); ctx.strokeRect(x + 4, y + 3, w - 8, 5); ctx.setLineDash([]); break;
     case 'v': { const o = ((now * 30 * p.dir) % 12 + 12) % 12;
       ctx.save(); rr(x, y, w, 11, 6); ctx.clip(); ctx.beginPath();
       for (let sx = x - 12 + o; sx < x + w + 12; sx += 12) { ctx.moveTo(sx - 3 * p.dir, y + 2); ctx.lineTo(sx + 3 * p.dir, y + 5.5); ctx.lineTo(sx - 3 * p.dir, y + 9); }
       ctx.stroke(); ctx.restore(); break; }
+  }
+  ctx.globalAlpha = 1;
+}
+
+// Görselli platform + türe özgü canlı ayrıntılar (parıltı, pervane, damla, ışık)
+function drawPlatRich(p, sp, now) {
+  if (S.reduced) now = 0;                                  // azaltılmış hareket: süsler durur
+  const cx = p.x + p.w / 2, t = p.type;
+  ctx.globalAlpha = p.broken ? Math.max(0, 1 - p.t * 3) : p.fade > 0 ? Math.max(0, 1 - p.fade / 0.35) : 1;
+  const ga = ctx.globalAlpha;
+  if (t === 's' && !p.used) {
+    const g = ctx.createRadialGradient(cx, p.y - 22, 4, cx, p.y - 22, 70);
+    g.addColorStop(0, `rgba(255,211,77,${0.38 + Math.sin(now * 4) * 0.1})`); g.addColorStop(1, 'rgba(255,211,77,0)');
+    ctx.fillStyle = g; ctx.fillRect(cx - 70, p.y - 92, 140, 120);
+  }
+  if (t === 'b') { ctx.fillStyle = `rgba(93,255,154,${0.16 + Math.sin(now * 5) * 0.07})`; ctx.beginPath(); ctx.ellipse(cx, p.y + 4, p.w / 2 + 10, 13, 0, 0, 7); ctx.fill(); }
+  if (t === 'x') { ctx.fillStyle = `rgba(255,60,80,${0.12 + Math.sin(now * 6) * 0.05})`; ctx.beginPath(); ctx.ellipse(cx, p.y, p.w / 2 + 6, 12, 0, 0, 7); ctx.fill(); }
+  if (t === 'a') { const s = (now * 1.5) % 1; ctx.strokeStyle = `rgba(176,107,255,${0.6 * (1 - s)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, p.y + 5, p.w / 2 + s * 30, 8 + s * 14, 0, 0, 7); ctx.stroke(); }
+  const r = drawPlatSprite(p, sp, now, t === 'v' && p.dir < 0);
+  const yc = r.top + r.dh * 0.5;
+  switch (t) {
+    case 'm': {                                            // dönen pervaneler
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      for (const ex of [r.x0 + r.w * 0.07, r.x0 + r.w * 0.93]) { ctx.beginPath(); ctx.ellipse(ex, r.top + r.dh * 0.38, 7 * Math.abs(Math.cos(now * 28 + ex)), 7, 0, 0, 7); ctx.fill(); }
+      ctx.fillStyle = `rgba(120,220,255,${0.65 + Math.sin(now * 37) * 0.15})`;
+      for (const ex of [r.x0 + r.w * 0.07, r.x0 + r.w * 0.93]) { ctx.beginPath(); ctx.ellipse(ex, r.top + r.dh + 2, 2.2, 5.5 + Math.sin(now * 41 + ex) * 1.5, 0, 0, 7); ctx.fill(); }
+      break;
+    }
+    case 'i': case 'd': {                                  // kayan parıltı
+      const ph = ((now * 0.45 + p.x * 0.013) % 1.6);
+      if (ph < 1) { const gx = r.x0 + r.w * ph; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(gx, r.top + 2); ctx.lineTo(gx + 5, r.top + 2); ctx.lineTo(gx - 1, r.top + r.dh * 0.6); ctx.lineTo(gx - 6, r.top + r.dh * 0.6); ctx.fill(); }
+      break;
+    }
+    case 'q': {                                            // su yüzeyinde ışık oynaşması
+      ctx.fillStyle = 'rgba(255,255,255,.7)';
+      for (let k = 0; k < 2; k++) { const u = (now * 0.35 + k * 0.5 + p.x * 0.01) % 1; ctx.globalAlpha = ga * Math.sin(u * Math.PI) * 0.8; ctx.beginPath(); ctx.ellipse(r.x0 + r.w * (0.25 + u * 0.5), r.top + r.dh * 0.32, 3, 1, 0, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = ga; break;
+    }
+    case 'v': {                                            // bant üstünde akan ışık noktaları
+      ctx.fillStyle = 'rgba(255,240,180,.8)';
+      for (let k = 0; k < 3; k++) { const u = (((now * 0.6 * p.dir + k / 3) % 1) + 1) % 1; ctx.beginPath(); ctx.arc(r.x0 + 8 + (r.w - 16) * u, r.top + r.dh * 0.18, 1.2, 0, 7); ctx.fill(); }
+      break;
+    }
+    case 'p': {                                            // kalan yay hakkı rozeti
+      ctx.fillStyle = '#2a1840'; ctx.beginPath(); ctx.arc(r.x0 + r.w - 4, r.top + 1, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffd34d'; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.uses, r.x0 + r.w - 4, r.top + 1.5); break;
+    }
+    case 'c': if (p.hp === 1) {                            // son vuruşta çatlak belirginleşir
+      ctx.strokeStyle = 'rgba(40,20,10,.8)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(cx - 4, r.top + 2); ctx.lineTo(cx + 2, yc); ctx.lineTo(cx - 3, r.top + r.dh - 2); ctx.stroke();
+    } break;
+    case 's': {
+      const im = ICON.shop, bob = p.used ? 0 : Math.sin(now * 3) * 2;
+      if (im) { ctx.globalAlpha = ga * (p.used ? 0.45 : 1); ctx.drawImage(im, cx - 24, p.y - 50 + bob, 48, 48); }
+      break;
+    }
   }
   ctx.globalAlpha = 1;
 }
@@ -1327,33 +1893,77 @@ function drawItem(it, now) {
 }
 
 function drawBall(now) {
-  // hızla uzama, çarpmada ezilme (hacim korunur gibi)
-  const st = P.vy < 0 ? Math.min(.22, -P.vy / 5200) : Math.min(.12, P.vy / 9000);
+  // hızla uzama + çarpma yönünden yaylı ezilme (hacim korunur gibi)
+  const B = BODY, dq = B.dq, ca = Math.cos(B.da), sa = Math.sin(B.da);
+  const st = (P.vy < 0 ? Math.min(.22, -P.vy / 5200) : Math.min(.12, P.vy / 9000)) * Math.max(0, 1 - Math.max(0, dq) * 6); // ezilirken uzama bekler
   const sx = 1 + P.sq * .5 - st * .45, sy = 1 - P.sq * .42 + st;
   const blink = iframes > 0 && Math.floor(iframes * 14) % 2 === 0;
   const [c1, c2] = SKINS[S.skin] || SKINS.classic;
-  ctx.save(); ctx.translate(P.x, P.y + R * (1 - sy)); ctx.scale(sx, sy);
+  ctx.save(); ctx.translate(P.x, P.y + R * (1 - sy));
+  ctx.translate(ca * R * dq * 0.9, sa * R * dq * 0.9);           // temas tarafı yerinde kalır
+  ctx.rotate(B.da); ctx.scale(1 - dq, 1 + dq * 0.75); ctx.rotate(-B.da);
+  ctx.scale(sx, sy);
   if (buffs.length && !blink) { ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(0, 0, R + 7 + Math.sin(now * 6) * 1.5, 0, 7); ctx.fill(); }
   if (!blink) {
     const bg = ctx.createRadialGradient(-4, -5, 2, 0, 0, R + 2); bg.addColorStop(0, c1); bg.addColorStop(1, c2);
     ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
-    const low = hp < maxHp * 0.25;
-    const lx = Math.max(-2.5, Math.min(2.5, P.look * 3)), ly = P.vy > 300 ? 1.5 : -1;
-    if (hurtT > 0) {                                   // acı yüzü: X gözler
-      ctx.strokeStyle = '#2a1840'; ctx.lineWidth = 1.6; ctx.beginPath();
-      for (const ex of [-4, 4.5]) { ctx.moveTo(ex - 2.2, -4); ctx.lineTo(ex + 2.2, 0); ctx.moveTo(ex + 2.2, -4); ctx.lineTo(ex - 2.2, 0); }
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-4, -2, 3.6, 0, 7); ctx.arc(4.5, -2, 3.6, 0, 7); ctx.fill();
-      ctx.fillStyle = '#2a1840'; ctx.beginPath(); ctx.arc(-4 + lx, -2 + ly, 1.8, 0, 7); ctx.arc(4.5 + lx, -2 + ly, 1.8, 0, 7); ctx.fill();
-      if (low) { ctx.strokeStyle = '#2a1840'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-7, -7); ctx.lineTo(-2, -6); ctx.moveTo(7.5, -7); ctx.lineTo(2.5, -6); ctx.stroke(); }
-    }
-    ctx.fillStyle = 'rgba(255,110,90,.45)'; ctx.beginPath(); ctx.arc(-7, 4, 2.2, 0, 7); ctx.arc(8, 4, 2.2, 0, 7); ctx.fill();
+    drawFace();
   }
   if (hasBuff('shield')) { ctx.strokeStyle = 'rgba(127,208,255,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, R + 6, 0, 7); ctx.stroke(); }
   if (P.charge != null) { ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, R + 5, -Math.PI / 2, -Math.PI / 2 + P.charge * Math.PI * 2); ctx.stroke(); }
   if (P.pound) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(-R, -R - 14, 2, 10); ctx.fillRect(R - 2, -R - 14, 2, 10); }
   ctx.restore();
+}
+// Yüz: bakan gözler, kırpma, nokta ağız; ifadeler: happy (gülümseme), joy (^^ + kocaman açık ağız), wow (iri göz + O ağız), sad (surat asma)
+function drawFace(c = ctx, o = null) {   // o: portre için {mood, gx, gy, blink}
+  const B = o || BODY, ink = '#2a1840';
+  const low = hp < maxHp * 0.25, md = o ? o.mood : hurtT > 0 ? 'hurt' : B.mood || (low ? 'low' : '');
+  const fx0 = B.gx * 1.2, fy0 = B.gy * 0.9;                       // yüz bakış yönüne hafif kayar
+  const EX = [-4 + fx0, 4.5 + fx0], EY = -2 + fy0;
+  c.fillStyle = 'rgba(255,110,90,' + (md === 'joy' || md === 'happy' ? .65 : .45) + ')';
+  c.beginPath(); c.arc(-7 + fx0, 4 + fy0, 2.2, 0, 7); c.arc(8 + fx0, 4 + fy0, 2.2, 0, 7); c.fill();
+  c.strokeStyle = ink; c.fillStyle = ink; c.lineCap = 'round';
+  // gözler
+  if (md === 'hurt') {
+    c.lineWidth = 1.6; c.beginPath();
+    for (const ex of EX) { c.moveTo(ex - 2.2, EY - 2); c.lineTo(ex + 2.2, EY + 2); c.moveTo(ex + 2.2, EY - 2); c.lineTo(ex - 2.2, EY + 2); }
+    c.stroke();
+  } else if (md === 'joy') {                                        // ^^
+    c.lineWidth = 1.6; c.beginPath();
+    for (const ex of EX) { c.moveTo(ex - 2.6, EY + 1); c.quadraticCurveTo(ex, EY - 3.4, ex + 2.6, EY + 1); }
+    c.stroke();
+  } else if (B.blink > 0) {                                         // kırpma: kapalı göz çizgisi
+    c.lineWidth = 1.4; c.beginPath();
+    for (const ex of EX) { c.moveTo(ex - 2.8, EY + 0.4); c.quadraticCurveTo(ex, EY + 1.8, ex + 2.8, EY + 0.4); }
+    c.stroke();
+  } else {
+    const er = md === 'wow' ? 4.3 : 3.6, pr = md === 'wow' ? 1.5 : 1.8, room = er - pr - 0.3;
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(EX[0], EY, er, 0, 7); c.arc(EX[1], EY, er, 0, 7); c.fill();
+    c.fillStyle = ink; c.beginPath();
+    for (const ex of EX) c.arc(ex + B.gx * room, EY + B.gy * room, pr, 0, 7);
+    c.fill();
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath();
+    for (const ex of EX) c.arc(ex + B.gx * room - 0.6, EY + B.gy * room - 0.7, 0.55, 0, 7);
+    c.fill(); c.fillStyle = ink;
+    if (md === 'sad' || md === 'low') {                             // çatık kaşlar
+      c.lineWidth = 1.2; c.beginPath();
+      c.moveTo(EX[0] - 3, EY - 4.2); c.lineTo(EX[0] + 2, EY - 5.6); c.moveTo(EX[1] + 3, EY - 4.2); c.lineTo(EX[1] - 2, EY - 5.6); c.stroke();
+    }
+  }
+  // ağız
+  const mx = 0.5 + fx0 * 1.1, my = 5.2 + fy0;
+  c.lineWidth = 1.4; c.beginPath();
+  switch (md) {
+    case 'joy':                                                      // kocaman açık gülüş + dil
+      c.moveTo(mx - 4, my - 0.8); c.quadraticCurveTo(mx, my + 6.5, mx + 4, my - 0.8); c.closePath(); c.fill();
+      c.fillStyle = '#ff7a8a'; c.beginPath(); c.arc(mx, my + 2.6, 1.6, 0, Math.PI); c.fill(); break;
+    case 'happy': c.moveTo(mx - 3, my - 0.6); c.quadraticCurveTo(mx, my + 3.2, mx + 3, my - 0.6); c.stroke(); break;
+    case 'wow': c.ellipse(mx, my + 0.6, 1.7, 2.3, 0, 0, 7); c.fill(); break;
+    case 'sad': case 'hurt': c.moveTo(mx - 3, my + 1.8); c.quadraticCurveTo(mx, my - 1.6, mx + 3, my + 1.8); c.stroke(); break;
+    case 'low': c.moveTo(mx - 2.2, my + 0.8); c.lineTo(mx + 2.2, my + 0.3); c.stroke(); break;
+    default: c.arc(mx, my, 1.15, 0, 7); c.fill();               // nokta ağız
+  }
+  c.lineCap = 'butt';
 }
 
 function draw() {
@@ -1404,12 +2014,13 @@ function draw() {
     ctx.fillStyle = `rgba(${Math.round(255 - hot * 128)},${Math.round(190 + hot * 42)},${Math.round(70 + hot * 185)},${a * (0.3 + hot * 0.3)})`;
     ctx.beginPath(); ctx.arc(q.x, q.y, R * (0.35 + a * 0.55), 0, 7); ctx.fill();
   }
-  for (const w of waves) { ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - w.t / 0.45)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(w.x, w.y, w.r * (w.t / 0.45), 0, 7); ctx.stroke(); }
-  for (const q of parts) {
-    ctx.globalAlpha = Math.min(1, q.l * 3); ctx.fillStyle = q.c;
-    if (q.conf) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); }
-    else { ctx.beginPath(); ctx.arc(q.x, q.y, 2.2, 0, 7); ctx.fill(); }
+  for (const w of waves) {
+    const f = w.t / 0.45, r = w.r * (w.flat ? 0.3 + f * 0.7 : f);
+    ctx.strokeStyle = `rgba(${w.c || '255,255,255'},${0.7 * (1 - f)})`; ctx.lineWidth = w.flat ? 2.5 : 3; ctx.beginPath();
+    if (w.flat) ctx.ellipse(w.x, w.y, r, r * 0.26, 0, 0, 7); else ctx.arc(w.x, w.y, r, 0, 7);
+    ctx.stroke();
   }
+  for (const q of parts) drawPart(q);
   ctx.globalAlpha = 1;
   drawBall(now);
 
@@ -1476,18 +2087,30 @@ function updateSkillCds() {
     b.classList.toggle('armed', s.id === 'charge' && P.charge != null);
   });
 }
-function showCount() { const c = $('count'), n = Math.ceil(countT); c.style.display = n > 0 ? 'flex' : 'none'; c.textContent = n; }
+const COUNT_IMG = {}; for (const k of ['c3', 'c2', 'c1', 'go']) { COUNT_IMG[k] = new Image(); COUNT_IMG[k].src = `count/${k}.png`; }
+let countShown = 0, countTO = 0;
+function countBadge(k, cls) {
+  const c = $('count'), im = COUNT_IMG[k];
+  clearTimeout(countTO); c.className = ''; c.style.display = 'flex';
+  if (im.complete && im.naturalWidth) { c.textContent = ''; const el = im.cloneNode(); el.alt = ''; c.appendChild(el); void c.offsetWidth; c.className = cls; }
+  else c.textContent = k === 'go' ? '' : k.slice(1);
+}
+function showCount() {
+  const n = Math.ceil(countT);
+  if (n > 0 && n !== countShown) { countShown = n; countBadge('c' + Math.min(3, n), 'n'); }
+  else if (n <= 0 && countShown) { countShown = 0; countBadge('go', 'go'); countTO = setTimeout(() => { $('count').style.display = 'none'; }, 600); }
+}
 
 /* =====================================================================
    15. EKRANLAR
    ===================================================================== */
-const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'retireScr', 'over', 'records', 'stats', 'settings'];
+const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'retireScr', 'over', 'records', 'stats', 'settings', 'gamesScr'];
 function show(id) {
   SCREENS.forEach(s => $(s).classList.toggle('on', s === id));
   const inRun = !id || ['pause', 'confirm', 'shop', 'upgrade', 'retireScr'].includes(id);
   $('hud').style.display = $('pauseBtn').style.display = $('skills').style.display = inRun ? '' : 'none';
   if (id) $('hud').style.display = $('pauseBtn').style.display = $('skills').style.display = 'none';   // ekran açıkken oyun göstergesi arkada görünmesin
-  if (id) $('count').style.display = $('hint').style.display = 'none';
+  if (id) { $('count').style.display = $('hint').style.display = 'none'; countShown = 0; clearTimeout(countTO); }
 }
 function menu() {
   state = 'menu'; mode = 'race'; GOALM = 1000; reset(); show('menu'); windOn(false);
@@ -1514,16 +2137,14 @@ function start(key) {
   $('barWrap').style.display = mode !== 'endless' ? '' : 'none';
   $('retireBtn').style.display = mode === 'endless' ? '' : 'none';
   renderSkills();
-  $('hint').textContent = t('hint'); $('hint').style.display = '';
-  setTimeout(() => $('hint').style.display = 'none', 6000);
 }
 function togglePause() {
-  if (state === 'play' || state === 'count') { state = 'paused'; show('pause'); windOn(false); P.charge = null; }
+  if (state === 'play' || state === 'count') { state = 'paused'; show('pause'); windOn(false); P.charge = null; flushTime(); }
   else if (state === 'paused') { show(null); state = 'count'; countT = 1.5; }
 }
 
 /* ---- dükkân ---- */
-function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = t('shopHint'); show('shop'); buzz(20); windOn(false); }
+function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = ''; show('shop'); buzz(20); windOn(false); }
 const GOODS = [...Object.keys(SKILLS).map(id => ({ id, price: SKILLS[id].price })), { id: 'heal', price: 5 }, { id: 'pshield', price: 6 }];
 const goodName = id => SKILLS[id] ? t('sk_' + id) : t('g_' + id);
 const goodDesc = id => SKILLS[id] ? t('sk_' + id + '_d') : t('g_' + id + '_d');
@@ -1565,7 +2186,7 @@ function tryBuy(el) {
 }
 function buy(id, price) {
   if (coins < price) return;
-  coins -= price; SFX.pickup();
+  coins -= price; SFX.pickup(); mood('joy', 1.6);
   if (id === 'heal') heal(300);
   else if (id === 'pshield') S.pocketShield = true;
   else if (id === 'dj') { const s = skills[skillIndex('dj')]; if (s) s.ch += 3; }
@@ -1579,10 +2200,11 @@ function openUpgrade(m) {
   state = 'upgrade'; windOn(false); SFX.goal(); buzz([20, 30, 20]);
   const pool = UPGRADES.slice().sort(() => Math.random() - .5).slice(0, 3);
   $('upgTitle').textContent = t('upgTitle', { m });
-  $('upgList').innerHTML = pool.map(u => `<button class="upg" data-upg="${u}">${t('u_' + u)}<small>${t('u_' + u + '_d')}</small></button>`).join('');
+  $('upgList').innerHTML = pool.map(u => `<button class="upg" data-upg="${u}"><img src="icons/up_${u}.png" alt=""><span>${t('u_' + u)}<small>${t('u_' + u + '_d')}</small></span></button>`).join('');
   show('upgrade');
 }
 function applyUpgrade(u) {
+  mood('joy', 2.4);
   if (u === 'hp') { maxHp += 100; heal(100); }
   if (u === 'bounce') upg.bounce *= 1.06;
   if (u === 'magnet') upg.magnet += 110;
@@ -1618,7 +2240,7 @@ let lastResult = null;
 function endRun(reason) {
   if (state === 'over') return;
   state = 'over'; windOn(false); P.charge = null;
-  const m = Math.floor(-maxY / PX_PER_M);
+  const m = Math.floor(-maxY / PX_PER_M), prevBest = S.best;
   let title, big, sub = '', list = null, me = null;
   if (reason === 'goal') {
     const v = +elapsed.toFixed(2);
@@ -1632,22 +2254,59 @@ function endRun(reason) {
   } else {
     title = reason === 'retire' ? t('retired') : t('dead'); big = m + ' m';
     if (mode === 'endless') { if (m > S.best) { S.best = m; sub = t('newRec'); saveGhost(); } }
-    else sub = t('left', { m: GOALM - m });
   }
   if (mode === 'endless' && score > S.bestScore) S.bestScore = score;
-  S.st.bounces += bounces; S.st.perfects += perfects; S.st.maxCombo = Math.max(S.st.maxCombo, bestCombo);
+  flushTime(); S.st.bounces += bounces; S.st.perfects += perfects; S.st.maxCombo = Math.max(S.st.maxCombo, bestCombo);
   for (const k in runTypes) S.st.types[k] = (S.st.types[k] || 0) + runTypes[k];
   save();
   lastResult = { mode, m, time: elapsed, score, big, win: reason === 'goal' };
-  $('over').classList.toggle('win', reason === 'goal');
-  $('overTitle').textContent = title; $('overBig').textContent = big; $('overSub').textContent = sub;
-  const bestTxt = mode !== 'endless' ? (recList()[0] ? fmt(recList()[0]) : '—') : S.best + ' m';
-  const rows = [[t('stHeight'), m + ' m'], [t('stBest'), bestTxt], [t('stScore'), score], [t('stTime'), fmt(elapsed)],
-    [t('stCombo'), bestCombo], [t('stPerfect'), perfects]];
-  $('overStats').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  const win = reason === 'goal';
+  $('over').classList.toggle('win', win); const dead = reason !== 'goal' && reason !== 'retire';
+  $('over').classList.toggle('dead', dead);
+  $('overTitle').textContent = title; $('overSub').textContent = sub;
+  // büyük sayı sayarak açılır (azaltılmış harekette doğrudan)
+  const bigEl = $('overBig'), setBig = p => { bigEl.innerHTML = win ? fmt(elapsed * p) : Math.round(m * p) + '<small>m</small>'; };
+  if (S.reduced) setBig(1);
+  else { const t0 = performance.now() + 120; setBig(0);
+    const run = now => { const p = Math.min(1, Math.max(0, (now - t0) / 750)); setBig(1 - Math.pow(1 - p, 3)); if (p < 1 && state === 'over') requestAnimationFrame(run); };
+    requestAnimationFrame(run); }
+  // ilerleme: yarışta hedefe, sonsuzda rekora göre
+  const prog = $('overProg'), fill = prog.querySelector('i'), mark = prog.querySelector('b'), cap = prog.querySelectorAll('.ovCap span');
+  prog.hidden = win || (mode === 'endless' && prevBest <= 0); mark.hidden = true; fill.style.transition = 'none'; fill.style.width = '0';
+  let frac = 0;
+  if (!prog.hidden && mode !== 'endless') { frac = m / GOALM; cap[0].textContent = t('left', { m: Math.max(0, GOALM - m) }); cap[1].textContent = t('ovGoal', { m: GOALM }); }
+  else if (!prog.hidden) { const top = Math.max(m, prevBest); frac = m / top;
+    mark.hidden = false; mark.style.left = (prevBest / top * 100) + '%';   // eski rekorun yeri
+    cap[0].textContent = m + ' m'; cap[1].textContent = t('ovRec', { v: prevBest + ' m' }); }
+  const fillTo = () => { fill.style.width = Math.min(100, frac * 100) + '%'; };
+  if (S.reduced) fillTo(); else requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.transition = ''; fillTo(); }));
+  const best = recList()[0];
+  const tiles = [[t('stScore'), score], win ? [t('stBest'), best ? fmt(best) : '—'] : [t('stTime'), fmt(elapsed)],
+    [t('ovCombo'), bestCombo], [t('ovPerfect'), perfects]];
+  $('overStats').innerHTML = tiles.map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('');
   if (list) renderList($('overList'), list.slice(0, 5), me); else $('overList').innerHTML = '';
-  $('shareBtn').textContent = t('share');
+  $('shareBtn').querySelector('span').textContent = t('share');
+  ovFace(win || sub ? 'joy' : dead ? 'sad' : 'happy');
   setTimeout(() => { if (state === 'over') show('over'); }, reason === 'goal' ? 900 : 300);
+}
+let ovFaceId = 0;
+function ovFace(md) {
+  const c = $('ovFace').getContext('2d'), [c1, c2] = SKINS[S.skin] || SKINS.classic;
+  const o = { mood: md, gx: 0, gy: md === 'sad' ? 0.5 : -0.3, blink: 0 };
+  let tx = 0, ty = o.gy, nextLook = 0, nextBlink = performance.now() + 1200, last = performance.now();
+  const id = ++ovFaceId;
+  const frame = now => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (md !== 'joy' && now > nextLook) { tx = frnd(-0.8, 0.8); ty = md === 'sad' ? frnd(0.3, 0.9) : frnd(-0.6, 0.3); nextLook = now + frnd(900, 2200); }
+    if (now > nextBlink) { o.blink = 0.13; nextBlink = now + frnd(2000, 4500); }
+    o.blink = Math.max(0, o.blink - dt); o.gx += (tx - o.gx) * Math.min(1, dt * 10); o.gy += (ty - o.gy) * Math.min(1, dt * 10);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 192, 192); c.setTransform(7, 0, 0, 7, 96, 96);
+    const g = c.createRadialGradient(-4, -5, 2, 0, 0, R + 2); g.addColorStop(0, c1); g.addColorStop(1, c2);
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill();
+    drawFace(c, o);
+    if (state === 'over' && !S.reduced && id === ovFaceId) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }
 function renderList(el, list, me) {
   el.innerHTML = list.length ? list.map((v, i) => `<div class="${v === me ? 'me' : ''}"><span>${i + 1}.</span><span>${fmt(v)}</span></div>`).join('')
@@ -1665,14 +2324,28 @@ function renderRecords() {
     row(t('st_titles'), S.titles.map(x => t(x)).join(', ') || '—')
   ].join('');
 }
+function fmtDur(sec) {
+  sec = Math.floor(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), tr = S.lang === 'tr';
+  if (h) return h + (tr ? ' sa ' : ' h ') + m + (tr ? ' dk' : ' min');
+  if (m) return m + (tr ? ' dk' : ' min');
+  return sec + (tr ? ' sn' : ' s');
+}
+const nfmt = n => (+n || 0).toLocaleString(S.lang === 'tr' ? 'tr-TR' : 'en-US');
+function statTiles() {
+  const st = S.st, fav = Object.entries(st.types).filter(([k]) => k !== 'g' && k !== 'w').sort((a, b) => b[1] - a[1])[0];
+  return [
+    ['icons/m_peak.png', nfmt(st.dist) + ' m', t('st_dist')], ['icons/m_race.png', nfmt(st.runs), t('st_runs')],
+    ['icons/up_bounce.png', nfmt(st.bounces), t('st_bounces')], ['icons/crystal.png', nfmt(st.perfects), t('st_perfects')],
+    ['icons/mult.png', nfmt(st.maxCombo), t('st_maxCombo')], ['icons/coin.png', nfmt(st.coins), t('st_coins')],
+    ['icons/lucky.png', nfmt(st.pickups), t('st_pickups')], [fav ? 'plat/' + fav[0] + '.png' : 'plat/n.png', fav ? t('pt_' + fav[0]) : '—', t('st_fav'), 'pl']
+  ];
+}
 function renderStats() {
-  const st = S.st, row = (a, b) => `<div><span>${a}</span><span>${b}</span></div>`;
-  const fav = Object.entries(st.types).filter(([k]) => k !== 'g').sort((a, b) => b[1] - a[1])[0];
-  $('statList').innerHTML = [
-    row(t('st_dist'), st.dist + ' m'), row(t('st_bounces'), st.bounces), row(t('st_perfects'), st.perfects),
-    row(t('st_maxCombo'), st.maxCombo), row(t('st_runs'), st.runs), row(t('st_coins'), st.coins),
-    row(t('st_pickups'), st.pickups), row(t('st_fav'), fav ? t('pt_' + fav[0]) : '—')
-  ].join('');
+  flushTime();
+  $('stTime').textContent = fmtDur(S.st.time);
+  $('statList').innerHTML = statTiles().map(r => `<div><img src="${r[0]}" alt=""${r[3] ? ' class="pl"' : ''}><span><b>${r[1]}</b><small>${r[2]}</small></span></div>`).join('');
+  $('stTitles').innerHTML = S.titles.map(x => `<span>${t(x)}</span>`).join('');
+  $('shareStatsBtn').querySelector('span').textContent = t('share');
 }
 
 /* ---- paylaş / resim ---- */
@@ -1700,8 +2373,40 @@ function saveImage() {
   resultCard().toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hoptop.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
 }
 // Mağaza uygulamasında (Flutter WebView) paylaşım yerel paylaşım sayfasıyla yapılır.
-function appShare(text) {
-  try { window.HoptopApp.postMessage(JSON.stringify({ text, img: resultCard().toDataURL('image/png') })); } catch (e) {}
+function appShare(text, c) {
+  try { window.HoptopApp.postMessage(JSON.stringify({ text, img: (c || resultCard()).toDataURL('image/png') })); } catch (e) {}
+}
+const imgCache = {};
+const loadImg = src => imgCache[src] || (imgCache[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
+async function statsCard() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const x = c.getContext('2d');
+  const bg = x.createRadialGradient(540, 200, 50, 540, 540, 900); bg.addColorStop(0, '#4b2a8f'); bg.addColorStop(1, '#0b0820');
+  x.fillStyle = bg; x.fillRect(0, 0, 1080, 1080); x.textAlign = 'center';
+  const g = x.createLinearGradient(0, 90, 0, 210); g.addColorStop(0, '#ffe27a'); g.addColorStop(1, '#ff8a5c');
+  x.fillStyle = g; x.font = '900 120px system-ui'; x.fillText('HOPTOP', 540, 200);
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 40px system-ui'; x.fillText(t('st_time').toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en'), 540, 300);
+  x.fillStyle = '#ffd34d'; x.font = '900 130px system-ui'; x.fillText(fmtDur(S.st.time), 540, 430);
+  const tiles = statTiles().slice(0, 6);
+  for (let k = 0; k < tiles.length; k++) {
+    const col = k % 2, row = k >> 1, bx = 80 + col * 470, by = 500 + row * 150;
+    x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.roundRect(bx, by, 450, 130, 28); x.fill();
+    const im = await loadImg(tiles[k][0]); if (im) x.drawImage(im, bx + 22, by + 25, 80, 80);
+    x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '800 50px system-ui'; x.fillText(tiles[k][1], bx + 122, by + 68);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '600 28px system-ui'; x.fillText(tiles[k][2], bx + 122, by + 106);
+  }
+  x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.5)'; x.font = '500 34px system-ui'; x.fillText(window.HoptopApp ? 'Hoptop' : location.host + location.pathname, 540, 1020);
+  return c;
+}
+async function shareStats() {
+  flushTime();
+  const text = t('statsShare', { t: fmtDur(S.st.time), m: nfmt(S.st.dist) }), url = location.origin + location.pathname, c = await statsCard();
+  if (window.HoptopApp) return appShare(text, c);
+  try {
+    const blob = await new Promise(r => c.toBlob(r)), file = new File([blob], 'hoptop-stats.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text, url });
+    if (navigator.share) return await navigator.share({ text, url });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hoptop-stats.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  } catch (e) {}
 }
 async function share() {
   const text = t('shareText', { v: lastResult.big }), url = location.origin + location.pathname;
@@ -1712,7 +2417,7 @@ async function share() {
     if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text, url });
     if (navigator.share) return await navigator.share({ text, url });
   } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text + ' ' + url); $('shareBtn').textContent = t('copied'); } catch {}
+  try { await navigator.clipboard.writeText(text + ' ' + url); $('shareBtn').querySelector('span').textContent = t('copied'); } catch {}
 }
 
 /* ---- ayarlar ---- */
@@ -1732,6 +2437,7 @@ let resetArm = false;
 document.addEventListener('click', e => {
   const bb = e.target.closest('[data-buy]'); if (bb) return tryBuy(bb);
   const ub = e.target.closest('[data-upg]'); if (ub) { SFX.click(); return applyUpgrade(ub.dataset.upg); }
+  const ga = e.target.closest('[data-app]'); if (ga) { openUrl(appUrl(OTHER_APPS[+ga.dataset.app])); return; }
   const b = e.target.closest('[data-go]'); if (!b) return;
   SFX.click(); haptic('select');
   const go = b.dataset.go;
@@ -1754,7 +2460,12 @@ document.addEventListener('click', e => {
     if (!resetArm) { resetArm = true; b.textContent = t('sureQ'); return; }
     S.race1000 = []; S.race2000 = []; S.daily = { d: '', list: [] }; S.best = 0; S.bestScore = 0; S.ghosts = {}; save(); b.textContent = t('deleted'); resetArm = false;
   }
-  else if (['games', 'rate', 'privacy', 'support'].includes(go)) openLink(go);
+  else if (go === 'games') openGames(b.closest('#settings') ? 'settings' : 'menu');
+  else if (go === 'gamesback') { if (gamesFrom === 'settings') { syncSettings(); show('settings'); } else show('menu'); }
+  else if (go === 'devios') openUrl(DEV_IOS);
+  else if (go === 'devplay') openUrl(DEV_PLAY);
+  else if (go === 'sharestats') shareStats();
+  else if (['rate', 'privacy', 'support'].includes(go)) openLink(go);
 });
 $('pauseBtn').onclick = togglePause;
 $('tSound').onclick = () => { S.sound = !S.sound; save(); syncSettings(); if (!S.sound) windOn(false); SFX.pickup(); };
@@ -1766,7 +2477,8 @@ $('tSkin').onclick = () => { const i = S.skins.indexOf(S.skin); S.skin = S.skins
 $('sens').oninput = e => { S.sens = +e.target.value; save(); };
 $('vol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };
 $('vol').onchange = () => SFX.coin();
-document.addEventListener('visibilitychange', () => { if (document.hidden && (state === 'play' || state === 'count')) togglePause(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (state === 'play' || state === 'count') togglePause(); flushTime(); });
+addEventListener('pagehide', flushTime);
 
 /* =====================================================================
    16. DÖNGÜ (sabit adım 1/120 sn)
@@ -1785,7 +2497,7 @@ requestAnimationFrame(frame);
 window.__zz = { get P() { return P; }, get plats() { return plats; }, get state() { return state; }, get hp() { return hp; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
-  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, start, useSkill, openShop, onTap, collect, applyUpgrade, get skills() { return skills; } };
+  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, get parts() { return parts; }, start, useSkill, openShop, openUpgrade, onTap, collect, applyUpgrade, get skills() { return skills; }, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; } };
 })();
 </script>
 </body>
