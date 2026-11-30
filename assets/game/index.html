@@ -97,6 +97,143 @@
     background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.5); }
   .upg small { display: block; font-weight: 400; opacity: .7; font-size: 13px; margin-top: 3px; }
 
+  /* ---------- Cila 1.1: ortak ekran dili ---------- */
+  :root { --gold: #ffd34d; --ink: #1b1433; --card: rgba(34,24,78,.9); --line: rgba(255,255,255,.14); }
+  .screen { justify-content: flex-start; background: radial-gradient(130% 75% at 50% 0%, rgba(70,40,140,.62), rgba(7,5,22,.9) 72%);
+    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px); }
+  .screen > :first-child { margin-top: auto; }
+  .screen > :last-child { margin-bottom: auto; }
+  .screen.on > * { animation: rise .34s cubic-bezier(.2,.8,.2,1) both; }
+  .screen.on > :nth-child(2) { animation-delay: .03s; } .screen.on > :nth-child(3) { animation-delay: .06s; }
+  .screen.on > :nth-child(4) { animation-delay: .09s; } .screen.on > :nth-child(n+5) { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  body.reduced .screen.on > *, body.reduced .logo, body.reduced .play { animation: none !important; }
+  h2 { font-size: 30px; font-weight: 900; letter-spacing: .3px; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  .btn { font-weight: 800; border-radius: 18px; background: linear-gradient(180deg,#ffe27a,#ffc23d); }
+  .btn.ghost { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ghost:active { box-shadow: inset 0 0 0 1.5px var(--line); }
+  .list { background: rgba(255,255,255,.06); border-radius: 16px; padding: 2px 14px; box-shadow: inset 0 0 0 1px var(--line); }
+  .list div:last-child { border-bottom: 0; }
+  .big { font-size: 46px; text-shadow: 0 4px 16px rgba(255,180,40,.35); }
+  .upg { background: var(--card); border-radius: 18px; box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.55), 0 4px 0 rgba(0,0,0,.35); }
+  .upg:active { transform: scale(.97); }
+  .chk label { display: flex; align-items: center; gap: 6px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 700; }
+  .chk img { width: 30px; height: 30px; }
+  .coins { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 900; }
+  .coins img { width: 20px; height: 20px; }
+  .sk img { width: 38px; height: 38px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  .sk { background: rgba(20,14,48,.62); }
+  #pauseBtn { background: rgba(20,14,48,.62); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 900; }
+
+  /* ---------- Ana menü ---------- */
+  #menu { justify-content: space-between; gap: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6,4,22,.62) 0%, rgba(6,4,22,0) 26%, rgba(6,4,22,0) 50%, rgba(6,4,22,.86) 74%, rgba(6,4,22,.95)); }
+  #menu > * { pointer-events: auto; margin: 0; }
+  .mtop { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .logo { width: min(86%, 340px); height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); animation: logoBob 3.4s ease-in-out infinite; }
+  @keyframes logoBob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-6px) rotate(1.2deg); } }
+  .ttl { font-size: 12px; font-weight: 800; color: #ffe9a8; letter-spacing: .6px; text-shadow: 0 1px 4px #000; min-height: 0; }
+  .chips { display: flex; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 5px; padding: 4px 11px 4px 5px; border-radius: 999px; background: rgba(8,6,26,.6);
+    box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .chip img { width: 22px; height: 22px; }
+  .mbot { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px; }
+  .play { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border: 0; border-radius: 24px; color: var(--ink); text-align: left;
+    background: linear-gradient(180deg,#ffe98a,#ffb833); box-shadow: 0 5px 0 #c27a12, 0 12px 26px rgba(255,170,40,.32);
+    animation: pulse 2.6s ease-in-out infinite; transition: transform .08s ease-out; }
+  .play img { width: 54px; height: 54px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+  .play b { display: block; font-size: 22px; font-weight: 900; line-height: 1.1; }
+  .play small { display: block; font-size: 12.5px; font-weight: 800; opacity: .62; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .play i { margin-left: auto; font-style: normal; font-size: 17px; width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(27,20,51,.14); display: grid; place-items: center; }
+  .play:active { animation: none; transform: translateY(4px); box-shadow: 0 1px 0 #c27a12; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mode { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 8px; border: 0; border-radius: 18px; color: #fff;
+    background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line), 0 4px 0 rgba(0,0,0,.38); font-size: 13px; font-weight: 800; line-height: 1.15;
+    transition: transform .08s ease-out; }
+  .mode img { width: 42px; height: 42px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+  .mode small { font-size: 11px; font-weight: 700; opacity: .6; font-variant-numeric: tabular-nums; }
+  .mode:active, .nav button:active, .lnk:active { transform: translateY(3px) scale(.97); }
+  .pocket { font-size: 12px; text-align: center; color: #d8ccff; min-height: 0; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .pocket img { width: 22px; height: 22px; vertical-align: middle; }
+  .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .nav button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: #fff; font-size: 11.5px; font-weight: 800;
+    padding: 4px 0; transition: transform .08s ease-out; }
+  .nav img { width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+
+  /* ---------- Dükkân ---------- */
+  #shop { gap: 9px; }
+  .shophead { width: 100%; max-width: 380px; display: flex; align-items: center; gap: 10px; }
+  .shophead > img { width: 56px; height: 56px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+  .shophead .hd { flex: 1; text-align: left; }
+  .shophead h2 { margin: 0; text-align: left; font-size: 26px; line-height: 1.05; }
+  .slots { display: flex; gap: 5px; margin-top: 4px; }
+  .slot { width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.07); border: 1.5px dashed rgba(255,255,255,.28); display: grid; place-items: center; }
+  .slot.on { border: 1.5px solid rgba(93,255,154,.7); background: rgba(93,255,154,.12); }
+  .slot img { width: 24px; height: 24px; }
+  .wallet { display: flex; align-items: center; gap: 5px; padding: 4px 13px 4px 4px; border-radius: 999px; background: rgba(0,0,0,.45);
+    box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.55); font-size: 20px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .wallet img { width: 30px; height: 30px; }
+  .wallet.bump { animation: bump .32s ease-out; }
+  @keyframes bump { 40% { transform: scale(1.15); } }
+  .cards { width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .card { position: relative; display: flex; align-items: center; gap: 7px; padding: 7px 8px 7px 6px; border: 0; border-radius: 18px; color: #fff; text-align: left;
+    background: linear-gradient(180deg, rgba(76,52,150,.92), rgba(34,24,78,.95)); box-shadow: inset 0 0 0 1.5px var(--line), 0 4px 0 rgba(0,0,0,.38);
+    transition: transform .08s ease-out; }
+  .card > img { flex: none; width: 48px; height: 48px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+  .card .ct { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .card b { font-size: 13.5px; font-weight: 900; line-height: 1.12; }
+  .card small { font-size: 11px; font-weight: 700; opacity: .72; line-height: 1.2; margin-top: 1px; }
+  .card .price { margin-top: 4px; display: flex; align-items: center; gap: 3px; padding: 2px 9px 2px 3px; border-radius: 999px;
+    background: var(--gold); color: var(--ink); font-weight: 900; font-size: 14px; box-shadow: 0 2px 0 #c99a1e; font-variant-numeric: tabular-nums; }
+  .card .price img { width: 17px; height: 17px; }
+  .card.poor .price { background: rgba(255,255,255,.14); color: rgba(255,255,255,.55); box-shadow: none; }
+  .card.own { background: linear-gradient(180deg, rgba(36,128,96,.92), rgba(18,66,52,.95)); }
+  .card.own .price, .card.done .price { background: #5dff9a; box-shadow: 0 3px 0 #2a9e5c; padding: 3px 10px; }
+  .card.full { opacity: .5; }
+  .card.full .price { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; padding: 3px 10px; }
+  .card.item { background: linear-gradient(180deg, rgba(150,52,96,.9), rgba(70,24,56,.95)); }
+  .card .tag { position: absolute; bottom: 9px; right: 8px; font-size: 8.5px; font-weight: 900; letter-spacing: .5px; padding: 2px 5px; border-radius: 6px;
+    background: rgba(201,167,255,.28); color: #efe6ff; }
+  .card:active { transform: scale(.95); }
+  .card.shake { animation: shake .32s; }
+  .card.got { animation: got .4s ease-out; }
+  @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+  @keyframes got { 30% { transform: scale(1.08); } }
+  .info { width: 100%; max-width: 360px; min-height: 34px; font-size: 13px; text-align: center; color: #e4dcff; line-height: 1.35; }
+  .info b { color: var(--gold); }
+
+  /* ---------- Ayarlar ---------- */
+  #settings { gap: 10px; }
+  .panel { width: 100%; max-width: 360px; background: rgba(255,255,255,.06); border-radius: 18px; padding: 4px 14px; box-shadow: inset 0 0 0 1px var(--line); }
+  .panel .set { max-width: none; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 700; font-size: 15.5px; }
+  .panel .set:last-child { border-bottom: 0; }
+  .set input[type=range] { width: 140px; accent-color: var(--gold); }
+  .tog { position: relative; min-width: 0; width: 52px; height: 30px; padding: 0; border-radius: 999px; background: rgba(255,255,255,.2); font-size: 0; transition: background .2s; }
+  .tog::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,.3); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  .tog.on { background: #3ddc84; }
+  .tog.on::after { transform: translateX(22px); }
+  .tog.txt { width: auto; min-width: 92px; height: 32px; padding: 0 12px; font-size: 14px; color: var(--ink); background: var(--gold); }
+  .tog.txt::after { display: none; }
+  .lnk { width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    background: none; color: #fff; font-size: 15.5px; font-weight: 700; text-align: left; transition: transform .08s ease-out; }
+  .lnk:last-child { border-bottom: 0; }
+  .lnk img { width: 32px; height: 32px; }
+  .lnk span { flex: 1; }
+  .lnk i { font-style: normal; opacity: .5; font-size: 18px; }
+  .ver { font-size: 11px; opacity: .45; }
+
+  @media (max-height: 700px) {
+    #shop { gap: 6px; }
+    .card { padding: 5px 7px 5px 4px; }
+    .card > img { width: 40px; height: 40px; }
+    .card .price { margin-top: 2px; }
+    .shophead > img { width: 44px; height: 44px; }
+    .info { min-height: 0; font-size: 12px; }
+  }
+
   /* Büyük arayüz */
   body.bigui .hud, body.bigui #skills { zoom: 1.22; }
   body.bigui .screen { font-size: 18px; }
@@ -116,7 +253,7 @@
     <div class="combo" id="combo"></div>
     <div class="cmeter" id="cmeter"><i id="cbar"></i></div>
     <div class="hp"><span id="hpTxt">HP 1000</span><div class="frame"><i id="hpBar"></i></div></div>
-    <div class="coins" id="coins">● 0</div>
+    <div class="coins"><img src="icons/coin.png" alt=""><span id="coins">0</span></div>
     <div id="buffs"></div>
   </div>
   <button id="pauseBtn" aria-label="pause">❚❚</button>
@@ -126,17 +263,28 @@
   <div id="count"></div>
 
   <div class="screen on" id="menu">
-    <h1>HOPTOP</h1>
-    <div class="note" id="titleNote"></div>
-    <button class="btn" data-go="race1000" data-t="race1000"></button>
-    <button class="btn" data-go="endless" data-t="endless"></button>
-    <button class="btn ghost" data-go="daily" id="dailyBtn"></button>
-    <button class="btn ghost" data-go="race2000" data-t="race2000"></button>
-    <div class="note" id="pocketNote"></div>
-    <div class="row">
-      <button class="btn ghost small" data-go="records" data-t="records"></button>
-      <button class="btn ghost small" data-go="stats" data-t="stats"></button>
-      <button class="btn ghost small" data-go="settings" data-t="settings"></button>
+    <div class="mtop">
+      <img class="logo" src="art/logo.png" alt="HOPTOP">
+      <div class="ttl" id="titleNote"></div>
+      <div class="chips">
+        <span class="chip"><img src="icons/m_peak.png" alt=""><span id="chipBest"></span></span>
+        <span class="chip"><img src="icons/coin.png" alt=""><span id="chipCoins"></span></span>
+      </div>
+    </div>
+    <div class="mbot">
+      <div class="pocket" id="pocketNote"></div>
+      <button class="play" data-go="race1000"><img src="icons/m_race.png" alt=""><span><b data-t="race1000"></b><small id="playSub"></small></span><i>▶</i></button>
+      <div class="modes">
+        <button class="mode" data-go="endless"><img src="icons/m_endless.png" alt=""><span data-t="endlessShort"></span><small id="subEndless"></small></button>
+        <button class="mode" data-go="daily"><img src="icons/m_daily.png" alt=""><span data-t="dailyShort"></span><small id="dailyBtn"></small></button>
+        <button class="mode" data-go="race2000"><img src="icons/m_peak.png" alt=""><span data-t="race2000"></span><small id="sub2000"></small></button>
+      </div>
+      <nav class="nav">
+        <button data-go="records"><img src="icons/m_records.png" alt=""><span data-t="records"></span></button>
+        <button data-go="stats"><img src="icons/m_stats.png" alt=""><span data-t="stats"></span></button>
+        <button data-go="games"><img src="icons/m_games.png" alt=""><span data-t="otherGames"></span></button>
+        <button data-go="settings"><img src="icons/m_settings.png" alt=""><span data-t="settings"></span></button>
+      </nav>
     </div>
   </div>
 
@@ -158,12 +306,15 @@
   </div>
 
   <div class="screen" id="shop">
-    <h2 data-t="shop"></h2>
-    <div class="t" id="shopCoins"></div>
-    <div class="goods" id="goods"></div>
-    <div class="note" id="shopNote"></div>
+    <div class="shophead">
+      <img src="icons/shop.png" alt="">
+      <div class="hd"><h2 data-t="shop"></h2><div class="slots" id="slots"></div></div>
+      <div class="wallet" id="wallet"><img src="icons/coin.png" alt=""><span id="shopCoins"></span></div>
+    </div>
+    <div class="cards" id="goods"></div>
+    <div class="info" id="shopNote"></div>
     <button class="btn" data-go="leaveshop" data-t="leaveShop"></button>
-    <button class="btn ghost" data-go="retire" data-t="retire"></button>
+    <button class="btn ghost small" data-go="retire" data-t="retire"></button>
   </div>
 
   <div class="screen" id="upgrade">
@@ -208,16 +359,27 @@
 
   <div class="screen" id="settings">
     <h2 data-t="settings"></h2>
-    <div class="set"><span data-t="sound"></span> <button class="tog" id="tSound"></button></div>
-    <div class="set"><span data-t="volume"></span> <input type="range" id="vol" min="0" max="1" step="0.05"></div>
-    <div class="set"><span data-t="vibration"></span> <button class="tog" id="tVib"></button></div>
-    <div class="set"><span data-t="sensitivity"></span> <input type="range" id="sens" min="0.6" max="2.2" step="0.1"></div>
-    <div class="set"><span data-t="language"></span> <button class="tog" id="tLang"></button></div>
-    <div class="set"><span data-t="bigUi"></span> <button class="tog" id="tBig"></button></div>
-    <div class="set"><span data-t="reduced"></span> <button class="tog" id="tRed"></button></div>
-    <div class="set"><span data-t="skin"></span> <button class="tog" id="tSkin"></button></div>
-    <button class="btn ghost" data-go="resetrec" data-t="resetRec"></button>
-    <button class="btn ghost" data-go="home" data-t="back"></button>
+    <div class="panel">
+      <div class="set"><span data-t="sound"></span> <button class="tog" id="tSound"></button></div>
+      <div class="set"><span data-t="volume"></span> <input type="range" id="vol" min="0" max="1" step="0.05"></div>
+      <div class="set"><span data-t="vibration"></span> <button class="tog" id="tVib"></button></div>
+      <div class="set"><span data-t="sensitivity"></span> <input type="range" id="sens" min="0.6" max="2.2" step="0.1"></div>
+      <div class="set"><span data-t="language"></span> <button class="tog txt" id="tLang"></button></div>
+      <div class="set"><span data-t="skin"></span> <button class="tog txt" id="tSkin"></button></div>
+      <div class="set"><span data-t="bigUi"></span> <button class="tog" id="tBig"></button></div>
+      <div class="set"><span data-t="reduced"></span> <button class="tog" id="tRed"></button></div>
+    </div>
+    <div class="panel">
+      <button class="lnk" data-go="games"><img src="icons/m_games.png" alt=""><span data-t="otherGames"></span><i>›</i></button>
+      <button class="lnk" data-go="rate"><img src="icons/m_rate.png" alt=""><span data-t="rateUs"></span><i>›</i></button>
+      <button class="lnk" data-go="support"><img src="icons/m_settings.png" alt=""><span data-t="support"></span><i>›</i></button>
+      <button class="lnk" data-go="privacy"><img src="icons/g_pshield.png" alt=""><span data-t="privacy"></span><i>›</i></button>
+    </div>
+    <div class="row">
+      <button class="btn ghost small" data-go="resetrec" id="resetBtn" data-t="resetRec"></button>
+      <button class="btn small" data-go="home" data-t="back"></button>
+    </div>
+    <div class="ver" id="ver"></div>
   </div>
 </div></div>
 
@@ -236,6 +398,7 @@ const S = Object.assign({
   // mağaza uygulamasında ses açık başlar; tarayıcıda kapalı
   sound: !!window.HoptopApp, vol: 0.6, vib: true, sens: 1.3, lang: 'tr', bigui: false, reduced: false
 }, (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; } })());
+try { if (!localStorage.getItem(SAVE_KEY) && !/^tr/i.test(navigator.language || 'tr')) S.lang = 'en'; } catch {}
 if (Array.isArray(S.race)) { S.race1000 = S.race; delete S.race; }     // eski kayıt
 if (!S.st || typeof S.st !== 'object') S.st = { dist: 0, bounces: 0, maxCombo: 0, runs: 0, coins: 0, pickups: 0, perfects: 0, types: {} };
 if (!S.st.types) S.st.types = {};
@@ -251,8 +414,15 @@ const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } 
    ===================================================================== */
 const TX = {
   tr: {
-    race1000: '1000 m Yarışı', race2000: '2000 m Yarışı', endless: 'Sonsuz Tırmanış', daily: 'Günün Parkuru · {d}',
+    race1000: '1000 m Yarışı', race2000: '2000 m', endless: 'Sonsuz Tırmanış', daily: 'Günün Parkuru · {d}',
     records: 'Rekorlar', stats: 'İstatistik', settings: 'Ayarlar', testBuild: '',
+    endlessShort: 'Sonsuz', dailyShort: 'Günün Parkuru', otherGames: 'Diğer Oyunlar', rateUs: 'Puan ver',
+    support: 'Destek', privacy: 'Gizlilik', sureQ: 'Emin misin?', play: 'Oyna', bestAt: 'En iyi {v}', firstRun: 'İlk tırmanışın',
+    shopHint: 'Dokun ve al. Beceriler <b>3 yuvaya</b> takılır.', cantAfford: '{n} altın daha lazım', slotFull: 'Yuvalar dolu',
+    tagPassive: 'PASİF', tagItem: 'EŞYA',
+    ss_dj: '+3 hava zıplaması', ss_shield: '4 sn hasarsız', ss_charge: 'Bas-tut, uç', ss_dash: 'Yana atıl',
+    ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
+    ss_heal: '+300 can', ss_pshield: 'Sonraki tura',
     paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Bunlarla bırak', toMenu: 'Ana menü',
     quitQ: 'Çıkmak istiyor musun?', quitNote: 'Bu tırmanış kaydedilmez.', no: 'Vazgeç', yesQuit: 'Çık',
     shop: 'Dükkân', leaveShop: 'Dükkândan çık', coins: '● {n} altın', buy: 'Al', owned: 'Takılı', full: 'Yer yok', bought: 'Alındı',
@@ -299,8 +469,15 @@ const TX = {
     pt_x: 'Dikenli', pt_d: 'Kaybolan', pt_v: 'Yürüyen bant', pt_s: 'Dükkân', pt_g: 'Zemin'
   },
   en: {
-    race1000: '1000 m Race', race2000: '2000 m Race', endless: 'Endless Climb', daily: 'Daily Run · {d}',
+    race1000: '1000 m Race', race2000: '2000 m', endless: 'Endless Climb', daily: 'Daily Run · {d}',
     records: 'Records', stats: 'Stats', settings: 'Settings', testBuild: '',
+    endlessShort: 'Endless', dailyShort: 'Daily Run', otherGames: 'More Games', rateUs: 'Rate us',
+    support: 'Support', privacy: 'Privacy', sureQ: 'Are you sure?', play: 'Play', bestAt: 'Best {v}', firstRun: 'Your first climb',
+    shopHint: 'Tap to buy. Skills fit in <b>3 slots</b>.', cantAfford: 'Need {n} more coins', slotFull: 'Slots are full',
+    tagPassive: 'PASSIVE', tagItem: 'ITEM',
+    ss_dj: '+3 air jumps', ss_shield: '4 s no damage', ss_charge: 'Hold, then soar', ss_dash: 'Side burst',
+    ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
+    ss_heal: '+300 HP', ss_pshield: 'For next run',
     paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'Retire with these', toMenu: 'Main menu',
     quitQ: 'Quit this run?', quitNote: 'This climb will not be saved.', no: 'Never mind', yesQuit: 'Quit',
     shop: 'Shop', leaveShop: 'Leave the shop', coins: '● {n} coins', buy: 'Buy', owned: 'Equipped', full: 'No slot', bought: 'Bought',
@@ -351,7 +528,7 @@ const t = (k, v = {}) => (TX[S.lang][k] || TX.tr[k] || k).replace(/\{(\w+)\}/g, 
 function applyLang() {
   document.documentElement.lang = S.lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  $('dailyBtn').textContent = t('daily', { d: todayStr().slice(5).split('-').reverse().join('.') });
+  $('dailyBtn').textContent = todayStr().slice(5).split('-').reverse().join('.');
 }
 
 /* =====================================================================
@@ -381,7 +558,8 @@ if (window.visualViewport) visualViewport.addEventListener('resize', resize);
    4. GÖRSELLER: eşya ikonları (icons/*.png) + zirve kartı (art/goal.jpg)
    ===================================================================== */
 const ICON = {};
-['heart', 'shield', 'magnet', 'feather', 'crystal', 'mult', 'freeze', 'extender', 'lucky'].forEach(k => {
+['heart', 'shield', 'magnet', 'feather', 'crystal', 'mult', 'freeze', 'extender', 'lucky', 'coin', 'shop',
+ 'sk_dj', 'sk_shield', 'sk_charge', 'sk_dash', 'sk_pound', 'sk_flick', 'sk_cling', 'sk_echo', 'g_heal', 'g_pshield'].forEach(k => {
   const im = new Image(); im.onload = () => ICON[k] = im; im.src = `icons/${k}.png`;
 });
 const GOAL_ART = new Image();
@@ -443,7 +621,29 @@ const SFX = {
   wave: () => tone(200, 0.3, 'sine', 0.16, 60),
   click: () => tone(900, 0.03, 'square', 0.04, 700)
 };
-const buzz = ms => { if (S.vib && navigator.vibrate) navigator.vibrate(ms); };
+// Titreşim: uygulamada Flutter'ın dokunsal geri bildirimi (iOS + Android), tarayıcıda navigator.vibrate.
+function haptic(level) {
+  if (!S.vib) return;
+  if (window.HoptopApp) { try { window.HoptopApp.postMessage(JSON.stringify({ haptic: level })); } catch {} return; }
+  if (navigator.vibrate) navigator.vibrate({ select: 6, light: 12, medium: 22, heavy: 40 }[level] || 12);
+}
+const buzz = ms => haptic(Array.isArray(ms) ? 'heavy' : ms <= 15 ? 'light' : ms <= 30 ? 'medium' : 'heavy');
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const LINKS = {
+  games: IS_IOS ? 'https://apps.apple.com/developer/id1612979370'
+    : 'https://play.google.com/store/apps/developer?id=Futurastic+Teknoloji+Limited+%C5%9Eirketi',
+  rate: IS_IOS ? 'https://apps.apple.com/app/id6840745290?action=write-review'
+    : 'https://play.google.com/store/apps/details?id=com.futurastic.hoptop',
+  privacy: 'https://futurastictech.github.io/hoptop/privacy-policy.html',
+  support: 'mailto:futuristicapps1@gmail.com?subject=Hoptop'
+};
+function openLink(k) {
+  const u = LINKS[k]; if (!u) return;
+  if (window.HoptopApp) { try { window.HoptopApp.postMessage(JSON.stringify({ open: u })); } catch {} }
+  else if (u.startsWith('mailto:')) location.href = u;
+  else window.open(u, '_blank', 'noopener');
+}
+const VERSION = '1.1.0';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
@@ -681,6 +881,9 @@ game.addEventListener('pointermove', e => {
 game.addEventListener('pointerup', e => {
   if (!drag) return;
   const dt = performance.now() - drag.t, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (state === 'menu' && dt < 260 && drag.moved < 12 && P.vy > -300) {
+    P.vy = -JUMP * fx(1.05, 1.2); P.sq = 0.4; SFX.spring(); haptic('medium'); burst(P.x, P.y + R, '#ffd34d', 10);
+  }
   if (state === 'play') {
     if (dt < 320 && Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.4) {
       if (dy < 0) { const i = skillIndex('flick'); if (i >= 0) useSkill(i); }
@@ -732,7 +935,25 @@ function makePerfect(late) {
 /* =====================================================================
    12. GÜNCELLEME (sabit adım)
    ===================================================================== */
+// Ana menü: top zeminde kendi kendine seker; boş yere dokununca yükseğe fırlar.
+const menuGround = () => Math.min(H * 0.56, H - 330);
+function menuStep(dt) {
+  camY = -menuGround();
+  P.vy += G * dt; P.y += P.vy * dt;
+  P.sq += (0 - P.sq) * Math.min(1, dt * 12);
+  P.px = P.x; P.x += (P.tx - P.x) * Math.min(1, dt * 2.2);
+  P.look += ((P.x - P.px) / dt / 300 - P.look) * Math.min(1, dt * 10);
+  if (P.y > -R && P.vy > 0) {
+    const v = P.vy; P.y = -R; P.vy = -JUMP * fx(0.66, 0.8); P.sq = Math.min(0.6, 0.25 + v / 2600);
+    burst(P.x, 0, '#ffd34d', v > 900 ? 12 : 5);
+    if (v > 900) { SFX.bounce('g', 0); haptic('light'); }
+    P.tx = fx(W * 0.25, W * 0.75);
+  }
+  for (const q of parts) { q.vy += (q.g ?? 900) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt; }
+  parts = parts.filter(q => q.l > 0);
+}
 function step(dt) {
+  if (state === 'menu') return menuStep(dt);
   if (state === 'count') { countT -= dt; showCount(); if (countT <= 0) { state = 'play'; windOn(true); } }
   if (state !== 'play') return;
   if (freezeT > 0) { freezeT -= dt; return; }              // vuruş duraksaması
@@ -1037,9 +1258,21 @@ function drawPlat(p, now) {
   if (p.type === 'g') { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, p.y, W, 600); ctx.fillStyle = PT.g.col; ctx.fillRect(0, p.y, W, 4); return; }
   if (p.type === 'w') { ctx.fillStyle = '#5b6470'; rr(p.x, p.y, p.w, p.h, 5); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(p.x + 2, p.y + 3, 2, p.h - 6); return; }
   if (p.type === 's') {
-    ctx.fillStyle = p.used ? '#5a4a20' : PT.s.col; rr(p.x, p.y, p.w, 12, 6); ctx.fill();
-    ctx.fillStyle = p.used ? '#333' : '#8a5a2b'; rr(p.x + p.w / 2 - 15, p.y - 36, 30, 36, 6); ctx.fill();
-    ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(p.x + p.w / 2 + 8, p.y - 18, 2, 0, 7); ctx.fill();
+    const cx = p.x + p.w / 2;
+    if (!p.used) {                                     // davetkâr ışık halkası
+      const g = ctx.createRadialGradient(cx, p.y - 22, 4, cx, p.y - 22, 70);
+      g.addColorStop(0, `rgba(255,211,77,${0.38 + Math.sin(now * 4) * 0.1})`); g.addColorStop(1, 'rgba(255,211,77,0)');
+      ctx.fillStyle = g; ctx.fillRect(cx - 70, p.y - 92, 140, 120);
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; rr(p.x + 1, p.y + 3, p.w, 12, 6); ctx.fill();
+    ctx.fillStyle = p.used ? '#6a5a30' : PT.s.col; rr(p.x, p.y, p.w, 12, 6); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.45)'; rr(p.x + 6, p.y + 2, p.w - 12, 3, 2); ctx.fill();
+    const im = ICON.shop, bob = p.used ? 0 : Math.sin(now * 3) * 2;
+    if (im) {
+      ctx.globalAlpha = p.used ? 0.45 : 1;
+      ctx.drawImage(im, cx - 26, p.y - 54 + bob, 52, 52);
+      ctx.globalAlpha = 1;
+    } else { ctx.fillStyle = '#8a5a2b'; rr(cx - 15, p.y - 36, 30, 36, 6); ctx.fill(); }
     return;
   }
   const col = PT[p.type].col, x = p.x, y = p.y, w = p.w;
@@ -1080,7 +1313,9 @@ function drawPlat(p, now) {
 function drawItem(it, now) {
   const y = it.y + Math.sin(now * 3 + it.bob) * 3;
   if (it.type === 'coin') {
-    ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.ellipse(it.x, y, 6 * Math.abs(Math.cos(now * 3 + it.bob)) + 1.5, 7, 0, 0, 7); ctx.fill();
+    const sx = Math.abs(Math.cos(now * 3 + it.bob)) * 0.85 + 0.15;
+    if (ICON.coin) { ctx.drawImage(ICON.coin, it.x - 8 * sx, y - 8, 16 * sx, 16); return; }
+    ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.ellipse(it.x, y, 7 * sx, 7, 0, 0, 7); ctx.fill();
     ctx.strokeStyle = '#a87a00'; ctx.lineWidth = 1; ctx.stroke();
     return;
   }
@@ -1140,7 +1375,7 @@ function draw() {
   ctx.save(); ctx.translate(sx, -camY + sy);
 
   // yükseklik cetveli: sol kenarda dünyayla birlikte akan çentikler (her 10 m), 50 m'de etiket
-  {
+  if (state !== 'menu') {
     const top = Math.floor(-(camY) / PX_PER_M / 10) * 10 + 10, bot = Math.max(0, Math.floor(-(camY + H) / PX_PER_M / 10) * 10);
     ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.font = '9px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     for (let m = bot; m <= top; m += 10) {
@@ -1150,9 +1385,10 @@ function draw() {
     }
   }
 
-  for (const p of plats) drawPlat(p, now);
+  const inMenu = state === 'menu';
+  for (const p of plats) if (!inMenu || p.type === 'g') drawPlat(p, now);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const it of items) drawItem(it, now);
+  if (!inMenu) for (const it of items) drawItem(it, now);
 
   // hayalet: en iyi koşunun konumu (10 Hz kayıt)
   if (ghostPlay && state !== 'menu' && ghostPlay.length >= 2) {
@@ -1181,7 +1417,7 @@ function draw() {
   for (const q of popups) { ctx.globalAlpha = Math.min(1, q.l * 2); ctx.fillStyle = '#000'; ctx.fillText(q.text, q.x + 1, q.y + 1); ctx.fillStyle = q.col; ctx.fillText(q.text, q.x, q.y); }
   ctx.globalAlpha = 1;
 
-  if (mode !== 'endless') { const fy = -GOALM * PX_PER_M; if (fy > camY - 20 && fy < camY + H) {
+  if (mode !== 'endless' && !inMenu) { const fy = -GOALM * PX_PER_M; if (fy > camY - 20 && fy < camY + H) {
     for (let x = 0; x < W; x += 12) { const o = (x / 12) % 2; ctx.fillStyle = o ? '#fff' : '#333'; ctx.fillRect(x, fy - 6, 12, 6); ctx.fillStyle = o ? '#333' : '#fff'; ctx.fillRect(x, fy, 12, 6); } } }
   ctx.restore();
 
@@ -1209,7 +1445,7 @@ function hud(dt) {
   const sm = scoreMult();
   $('combo').textContent = combo >= 2 ? t('combo', { n: combo }) + (sm > 1 ? t('mult', { m: +sm.toFixed(2) }) : '') : '';
   $('cmeter').classList.toggle('on', combo >= 2); $('cbar').style.width = Math.max(0, comboT / 3) * 100 + '%';
-  $('coins').textContent = '● ' + coins;
+  $('coins').textContent = coins;
   if ((hudTick += dt) > 0.1) {
     hudTick = 0;
     $('buffs').innerHTML = buffs.map(b => `<div class="buff">${iconHTML(BUFF_ICON[b.type])} <b><i style="width:${b.t / b.max * 100}%"></i></b></div>`).join('');
@@ -1217,10 +1453,11 @@ function hud(dt) {
     if (state === 'play') windLevel(m);
   }
 }
+const skIcon = id => `<img src="icons/${SKILLS[id] ? 'sk_' : 'g_'}${id}.png" alt="">`;
 function renderSkills() {
   $('skills').innerHTML = skills.map((s, i) => {
     const d = SKILLS[s.id];
-    return `<button class="sk" data-sk="${i}" aria-label="${t('sk_' + s.id)}">${d.passive ? `<span class="pas">${t('passive')}</span>` : ''}${d.icon}<span class="cd"></span><span class="n"></span></button>`;
+    return `<button class="sk" data-sk="${i}" aria-label="${t('sk_' + s.id)}">${d.passive ? `<span class="pas">${t('passive')}</span>` : ''}${skIcon(s.id)}<span class="cd"></span><span class="n"></span></button>`;
   }).join('');
   $('skills').querySelectorAll('.sk').forEach(b => {
     const i = +b.dataset.sk, s = skills[i];
@@ -1249,15 +1486,22 @@ function show(id) {
   SCREENS.forEach(s => $(s).classList.toggle('on', s === id));
   const inRun = !id || ['pause', 'confirm', 'shop', 'upgrade', 'retireScr'].includes(id);
   $('hud').style.display = $('pauseBtn').style.display = $('skills').style.display = inRun ? '' : 'none';
-  if (id) $('count').style.display = 'none';
+  if (id) $('hud').style.display = $('pauseBtn').style.display = $('skills').style.display = 'none';   // ekran açıkken oyun göstergesi arkada görünmesin
+  if (id) $('count').style.display = $('hint').style.display = 'none';
 }
 function menu() {
   state = 'menu'; mode = 'race'; GOALM = 1000; reset(); show('menu'); windOn(false);
+  camY = -menuGround(); P.y = -R - 60; P.vy = 0; P.tx = W / 2;
   const notes = [];
-  if (S.pocket.length) notes.push(t('pocketMenu', { s: S.pocket.map(id => SKILLS[id].icon + ' ' + t('sk_' + id)).join(', ') }));
-  if (S.pocketShield) notes.push(t('pocketShieldMenu'));
-  $('pocketNote').textContent = notes.join(' · ');
+  if (S.pocket.length) notes.push(`<span>${t('pocketMenu', { s: '' })}</span>` + S.pocket.map(skIcon).join(''));
+  if (S.pocketShield) notes.push(skIcon('pshield') + `<span>${t('pocketShieldMenu')}</span>`);
+  $('pocketNote').innerHTML = notes.join(' ');
   $('titleNote').textContent = S.titles.length ? '« ' + t(S.titles[S.titles.length - 1]) + ' »' : '';
+  $('chipBest').textContent = S.best + ' m';
+  $('chipCoins').textContent = S.st.coins;
+  $('playSub').textContent = S.race1000[0] ? t('bestAt', { v: fmt(S.race1000[0]) }) : t('firstRun');
+  $('subEndless').textContent = S.best ? S.best + ' m' : '—';
+  $('sub2000').textContent = S.race2000[0] ? fmt(S.race2000[0]) : '—';
 }
 function start(key) {
   startKey = key || startKey;
@@ -1279,24 +1523,45 @@ function togglePause() {
 }
 
 /* ---- dükkân ---- */
-function openShop() { state = 'shop'; renderShop(); show('shop'); buzz(20); windOn(false); }
+function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = t('shopHint'); show('shop'); buzz(20); windOn(false); }
+const GOODS = [...Object.keys(SKILLS).map(id => ({ id, price: SKILLS[id].price })), { id: 'heal', price: 5 }, { id: 'pshield', price: 6 }];
+const goodName = id => SKILLS[id] ? t('sk_' + id) : t('g_' + id);
+const goodDesc = id => SKILLS[id] ? t('sk_' + id + '_d') : t('g_' + id + '_d');
+function goodState(g) {
+  const isSkill = !!SKILLS[g.id] && g.id !== 'dj';
+  const own = isSkill && skillIndex(g.id) >= 0;
+  return { own, full: isSkill && !own && skills.length >= MAX_SLOTS, done: g.id === 'pshield' && S.pocketShield, poor: coins < g.price };
+}
 function renderShop() {
-  $('shopCoins').textContent = t('coins', { n: coins });
-  const goods = [
-    ...Object.keys(SKILLS).map(id => ({ id, icon: SKILLS[id].icon, name: t('sk_' + id), desc: t('sk_' + id + '_d'), price: SKILLS[id].price })),
-    { id: 'heal', icon: '✚', name: t('g_heal'), desc: t('g_heal_d'), price: 5 },
-    { id: 'pshield', icon: '◈', name: t('g_pshield'), desc: t('g_pshield_d'), price: 6 }
-  ];
-  $('goods').innerHTML = goods.map(g => {
-    const isSkill = !!SKILLS[g.id] && g.id !== 'dj';
-    const own = isSkill && skillIndex(g.id) >= 0;
-    const full = isSkill && !own && skills.length >= MAX_SLOTS;
-    const done = g.id === 'pshield' && S.pocketShield;
-    const label = own ? t('owned') : done ? t('bought') : full ? t('full') : t('buy') + ' ● ' + g.price;
-    const dis = own || full || done || coins < g.price;
-    return `<div class="good"><span class="ic">${g.icon}</span><span class="tx">${g.name}<small>${g.desc}</small></span>
-      <button class="btn small" data-buy="${g.id}" data-price="${g.price}" ${dis ? 'disabled' : ''}>${label}</button></div>`;
+  $('shopCoins').textContent = coins;
+  $('slots').innerHTML = Array.from({ length: MAX_SLOTS }, (_, i) => skills[i]
+    ? `<span class="slot on">${skIcon(skills[i].id)}</span>` : '<span class="slot"></span>').join('');
+  $('goods').innerHTML = GOODS.map(g => {
+    const st = goodState(g), item = !SKILLS[g.id];
+    const cls = st.own ? 'own' : st.done ? 'done' : st.full ? 'full' : st.poor ? 'poor' : '';
+    const price = st.own || st.done ? '✓' : st.full ? '🔒' : `<img src="icons/coin.png" alt="">${g.price}`;
+    const tag = SKILLS[g.id]?.passive ? `<span class="tag">${t('tagPassive')}</span>` : item ? `<span class="tag">${t('tagItem')}</span>` : '';
+    return `<button class="card ${cls} ${item ? 'item' : ''}" data-buy="${g.id}" data-price="${g.price}">${tag}${skIcon(g.id)}
+      <span class="ct"><b>${goodName(g.id)}</b><small>${t('ss_' + g.id)}</small><span class="price">${price}</span></span></button>`;
   }).join('');
+}
+function tryBuy(el) {
+  const g = GOODS.find(x => x.id === el.dataset.buy); if (!g) return;
+  const st = goodState(g);
+  let msg = `<b>${goodName(g.id)}</b>: ${goodDesc(g.id)}`;
+  if (!st.own && !st.done && !st.full && !st.poor) {
+    buy(g.id, g.price);
+    const card = $('goods').querySelector(`[data-buy="${g.id}"]`);
+    if (card) card.classList.add('got');
+    $('wallet').classList.remove('bump'); void $('wallet').offsetWidth; $('wallet').classList.add('bump');
+    haptic('medium');
+  } else {
+    if (st.poor && !st.own && !st.done && !st.full) msg += ` · ${t('cantAfford', { n: g.price - coins })}`;
+    if (st.full) msg += ` · ${t('slotFull')}`;
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+    haptic('light');
+  }
+  $('shopNote').innerHTML = msg;
 }
 function buy(id, price) {
   if (coins < price) return;
@@ -1331,7 +1596,7 @@ function applyUpgrade(u) {
 let retireFrom = 'pause';
 function openRetire(from) {
   retireFrom = from;
-  $('pocketChk').innerHTML = skills.map(s => `<label><input type="checkbox" value="${s.id}" checked> ${SKILLS[s.id].icon} ${t('sk_' + s.id)}</label>`).join('');
+  $('pocketChk').innerHTML = skills.map(s => `<label><input type="checkbox" value="${s.id}" checked> ${skIcon(s.id)} ${t('sk_' + s.id)}</label>`).join('');
   show('retireScr');
 }
 function doRetire() {
@@ -1451,22 +1716,24 @@ async function share() {
 }
 
 /* ---- ayarlar ---- */
-function applyA11y() { document.body.classList.toggle('bigui', S.bigui); }
+function applyA11y() { document.body.classList.toggle('bigui', S.bigui); document.body.classList.toggle('reduced', S.reduced); }
 function syncSettings() {
-  const oo = v => v ? t('on') : t('off');
-  $('tSound').textContent = oo(S.sound); $('tVib').textContent = oo(S.vib);
-  $('tBig').textContent = oo(S.bigui); $('tRed').textContent = oo(S.reduced);
+  const oo = (id, v) => { $(id).classList.toggle('on', v); $(id).textContent = v ? t('on') : t('off'); $(id).setAttribute('aria-pressed', v); };
+  oo('tSound', S.sound); oo('tVib', S.vib); oo('tBig', S.bigui); oo('tRed', S.reduced);
+  $('ver').textContent = 'Hoptop v' + VERSION + ' · Futurastic';
+  $('resetBtn').textContent = t('resetRec'); resetArm = false;
   $('tLang').textContent = S.lang === 'tr' ? 'Türkçe' : 'English';
   $('tSkin').textContent = t('skin_' + S.skin);
   $('sens').value = S.sens; $('vol').value = S.vol;
 }
 
 /* ---- düğmeler ---- */
+let resetArm = false;
 document.addEventListener('click', e => {
-  const bb = e.target.closest('[data-buy]'); if (bb) return buy(bb.dataset.buy, +bb.dataset.price);
+  const bb = e.target.closest('[data-buy]'); if (bb) return tryBuy(bb);
   const ub = e.target.closest('[data-upg]'); if (ub) { SFX.click(); return applyUpgrade(ub.dataset.upg); }
   const b = e.target.closest('[data-go]'); if (!b) return;
-  SFX.click();
+  SFX.click(); haptic('select');
   const go = b.dataset.go;
   if (['race1000', 'race2000', 'endless', 'daily'].includes(go)) start(go);
   else if (go === 'restart') start();
@@ -1483,14 +1750,18 @@ document.addEventListener('click', e => {
   else if (go === 'records') { renderRecords(); show('records'); }
   else if (go === 'stats') { renderStats(); show('stats'); }
   else if (go === 'settings') { syncSettings(); show('settings'); }
-  else if (go === 'resetrec') { S.race1000 = []; S.race2000 = []; S.daily = { d: '', list: [] }; S.best = 0; S.bestScore = 0; S.ghosts = {}; save(); b.textContent = t('deleted'); }
+  else if (go === 'resetrec') {
+    if (!resetArm) { resetArm = true; b.textContent = t('sureQ'); return; }
+    S.race1000 = []; S.race2000 = []; S.daily = { d: '', list: [] }; S.best = 0; S.bestScore = 0; S.ghosts = {}; save(); b.textContent = t('deleted'); resetArm = false;
+  }
+  else if (['games', 'rate', 'privacy', 'support'].includes(go)) openLink(go);
 });
 $('pauseBtn').onclick = togglePause;
 $('tSound').onclick = () => { S.sound = !S.sound; save(); syncSettings(); if (!S.sound) windOn(false); SFX.pickup(); };
-$('tVib').onclick = () => { S.vib = !S.vib; save(); syncSettings(); buzz(30); };
+$('tVib').onclick = () => { S.vib = !S.vib; save(); syncSettings(); haptic('heavy'); };
 $('tLang').onclick = () => { S.lang = S.lang === 'tr' ? 'en' : 'tr'; save(); applyLang(); syncSettings(); };
 $('tBig').onclick = () => { S.bigui = !S.bigui; save(); applyA11y(); syncSettings(); };
-$('tRed').onclick = () => { S.reduced = !S.reduced; save(); syncSettings(); };
+$('tRed').onclick = () => { S.reduced = !S.reduced; save(); applyA11y(); syncSettings(); };
 $('tSkin').onclick = () => { const i = S.skins.indexOf(S.skin); S.skin = S.skins[(i + 1) % S.skins.length]; save(); syncSettings(); };
 $('sens').oninput = e => { S.sens = +e.target.value; save(); };
 $('vol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };

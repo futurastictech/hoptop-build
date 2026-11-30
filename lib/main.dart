@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// Oyun tek bir HTML5 tuvali; cihazda, çevrimdışı, yerel bir HTTP sunucusundan
@@ -54,7 +55,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     final c = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFF05040F))
-      ..addJavaScriptChannel('HoptopApp', onMessageReceived: _onShare)
+      ..addJavaScriptChannel('HoptopApp', onMessageReceived: _onMessage)
       ..setNavigationDelegate(NavigationDelegate(
         onPageFinished: (_) {
           if (mounted) setState(() => _ready = true);
@@ -109,9 +110,51 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     return ContentType.binary;
   }
 
-  Future<void> _onShare(JavaScriptMessage m) async {
+  /// Oyundan gelen mesajlar: {haptic}, {open}, ya da paylaşım {text, img}.
+  Future<void> _onMessage(JavaScriptMessage m) async {
+    Map<String, dynamic> j;
     try {
-      final j = jsonDecode(m.message) as Map<String, dynamic>;
+      j = jsonDecode(m.message) as Map<String, dynamic>;
+    } catch (_) {
+      return;
+    }
+    final h = j['haptic'];
+    if (h is String) return _haptic(h);
+    final url = j['open'];
+    if (url is String) return _open(url);
+    await _share(j);
+  }
+
+  void _haptic(String k) {
+    switch (k) {
+      case 'select':
+        HapticFeedback.selectionClick();
+      case 'light':
+        HapticFeedback.lightImpact();
+      case 'medium':
+        HapticFeedback.mediumImpact();
+      default:
+        HapticFeedback.heavyImpact();
+    }
+  }
+
+  /// Yalnız bilinen dış adresler açılır (mağaza, gizlilik, destek e-postası).
+  Future<void> _open(String url) async {
+    final u = Uri.tryParse(url);
+    if (u == null) return;
+    final ok = (u.scheme == 'https' &&
+            const ['apps.apple.com', 'play.google.com', 'futurastictech.github.io'].contains(u.host)) ||
+        (u.scheme == 'mailto' && u.path == 'futuristicapps1@gmail.com');
+    if (!ok) return;
+    try {
+      await launchUrl(u, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('open: $e');
+    }
+  }
+
+  Future<void> _share(Map<String, dynamic> j) async {
+    try {
       final text = (j['text'] as String? ?? '').trim();
       final img = j['img'] as String? ?? '';
       final files = <XFile>[];
