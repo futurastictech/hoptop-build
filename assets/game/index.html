@@ -169,20 +169,28 @@
   .ovTiles b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
   #over .list { margin-top: 10px; max-width: none; }
   #over .list:empty { display: none; }
-  .ovAct { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
-  .ovAct .btn { min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .ovAct svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .ovMain { height: 58px; font-size: 20px; }
-  .ovMain svg { width: 22px; height: 22px; stroke-width: 2.8; }
-  .ovRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .ovRow .btn { height: 48px; padding: 0 8px; font-size: 15px; white-space: nowrap; }
-  .ovLink { display: flex; align-items: center; justify-content: center; gap: 7px; height: 44px; border: 0; background: none;
-    color: rgba(255,255,255,.72); font: inherit; font-size: 15px; font-weight: 700; }
-  .ovLink:active { color: #fff; transform: scale(.97); }
-  #over.win .ovTiles div, #over.win .list, #over.win .ovRow .btn { background: rgba(18,12,46,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  @media (max-width: 340px) { .ovBig { font-size: 54px; } .ovRow .btn { font-size: 14px; gap: 6px; } .ovRow svg { width: 17px; height: 17px; } }
+  /* 1.2.1: oyun düğmeleri — altın "Tekrar" + altında eşit, çerçeveli üç ikon kartı (ChatGPT ikonları icons/ov_*.png), ferah aralık */
+  .ovAct { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
+  .ovMain { min-width: 0; width: 100%; height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px;
+    border-radius: 22px; box-shadow: 0 5px 0 #c99a1e, 0 10px 22px rgba(255,190,50,.28); }
+  .ovMain:active { box-shadow: 0 2px 0 #c99a1e; }
+  .ovMain svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ovMain img { width: 44px; height: 44px; margin-left: -8px; padding: 3px; border-radius: 50%; background: rgba(40,22,80,.22); filter: drop-shadow(0 2px 2px rgba(120,70,0,.35)); }
+  .ovRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ovTile { min-width: 0; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px;
+    border: 0; border-radius: 20px; color: #fff; font: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    background: linear-gradient(180deg, rgba(76,52,150,.95), rgba(34,24,78,.97)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), 0 4px 0 rgba(0,0,0,.4);
+    transition: transform .08s ease-out; }
+  .ovTile img { width: 44px; height: 44px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+  .ovTile:active { transform: translateY(3px) scale(.97); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), 0 1px 0 rgba(0,0,0,.4); }
+  .ovLink { display: flex; align-items: center; justify-content: center; gap: 7px; height: 50px; padding: 0 22px; border: 0; border-radius: 18px;
+    background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line); color: #fff; font: inherit; font-size: 15px; font-weight: 800; }
+  .ovLink svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ovLink:active { transform: scale(.97); }
+  #over.win .ovTiles div, #over.win .list { background: rgba(18,12,46,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  @media (max-width: 340px) { .ovBig { font-size: 54px; } .ovTile { font-size: 12.5px; } .ovRow { gap: 9px; } }
   @media (max-height: 640px) { #ovFace { width: 62px; height: 62px; } .ovBig { font-size: 52px; } .ovProg, .ovTiles { margin-top: 12px; }
-    .ovTiles div { padding: 7px 12px; } .ovTiles b { font-size: 18px; } .ovAct { margin-top: 14px; gap: 8px; } .ovMain { height: 52px; } .ovRow .btn { height: 44px; } .ovLink { height: 38px; } }
+    .ovTiles div { padding: 7px 12px; } .ovTiles b { font-size: 18px; } .ovAct { margin-top: 16px; gap: 12px; } .ovMain { height: 56px; } .ovTile { height: 74px; } .ovTile img { width: 36px; height: 36px; } }
   /* ---------- İstatistik (1.2.0) ---------- */
   .stx { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; margin: auto 0; }
   .stHead { display: flex; align-items: center; gap: 10px; }
@@ -270,15 +278,25 @@
   .nav img { width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
 
   /* ---------- Dükkân ---------- */
-  #shop { gap: 9px; }
-  .shophead { width: 100%; max-width: 380px; display: flex; align-items: center; gap: 10px; }
-  .shophead > img { width: 56px; height: 56px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
-  .shophead .hd { flex: 1; text-align: left; }
-  .shophead h2 { margin: 0; text-align: left; font-size: 26px; line-height: 1.05; }
-  .slots { display: flex; gap: 5px; margin-top: 4px; }
-  .slot { width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.07); border: 1.5px dashed rgba(255,255,255,.28); display: grid; place-items: center; }
-  .slot.on { border: 1.5px solid rgba(93,255,154,.7); background: rgba(93,255,154,.12); }
-  .slot img { width: 24px; height: 24px; }
+  /* 1.2.1: başlık yukarıda ve ferah; cepteki 3 beceri yuvası ekranın en büyük öğesi; alt düğmeler yan yana */
+  #shop { gap: 8px; }
+  #shop > :first-child { margin-top: 0; }
+  .shophead { width: 100%; max-width: 380px; display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .shophead > img { width: 50px; height: 50px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+  .shophead h2 { flex: 1; margin: 0; text-align: left; font-size: 28px; line-height: 1; }
+  .slots { width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
+  .slot { position: relative; height: 84px; border-radius: 22px; background: rgba(255,255,255,.05); border: 2px dashed rgba(255,255,255,.24);
+    display: grid; place-items: center; }
+  .slot.on { border: 2px solid rgba(93,255,154,.75); background: radial-gradient(circle at 50% 40%, rgba(93,255,154,.28), rgba(30,90,70,.35));
+    box-shadow: 0 0 18px rgba(93,255,154,.25), 0 4px 0 rgba(0,0,0,.35); }
+  .slot img { width: 62px; height: 62px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
+  .slot.on.got { animation: got .45s ease-out; }
+  .slot em { position: absolute; right: 7px; bottom: 6px; padding: 1px 7px; border-radius: 99px; font-style: normal; font-size: 13px; font-weight: 900;
+    background: var(--gold); color: var(--ink); box-shadow: 0 2px 0 #c99a1e; }
+  .slot:not(.on)::after { content: '+'; font-size: 30px; font-weight: 300; opacity: .28; }
+  .shAct { width: 100%; max-width: 380px; display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; margin-top: 10px; }
+  .shAct .btn { min-width: 0; height: 58px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; white-space: nowrap; }
+  .shAct svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .wallet { display: flex; align-items: center; gap: 5px; padding: 4px 13px 4px 4px; border-radius: 999px; background: rgba(0,0,0,.45);
     box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.55); font-size: 20px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
   .wallet img { width: 30px; height: 30px; }
@@ -338,6 +356,8 @@
     .card > img { width: 40px; height: 40px; }
     .card .price { margin-top: 2px; }
     .shophead > img { width: 44px; height: 44px; }
+    .slots { margin: 8px 0 6px; } .slot { height: 68px; } .slot img { width: 50px; height: 50px; }
+    .shAct { margin-top: 4px; } .shAct .btn { height: 52px; }
     .info { min-height: 0; font-size: 12px; }
   }
 
@@ -415,13 +435,16 @@
   <div class="screen" id="shop">
     <div class="shophead">
       <img src="icons/shop.png" alt="">
-      <div class="hd"><h2 data-t="shop"></h2><div class="slots" id="slots"></div></div>
+      <h2 data-t="shop"></h2>
       <div class="wallet" id="wallet"><img src="icons/coin.png" alt=""><span id="shopCoins"></span></div>
     </div>
+    <div class="slots" id="slots"></div>
     <div class="cards" id="goods"></div>
     <div class="info" id="shopNote"></div>
-    <button class="btn" data-go="leaveshop" data-t="leaveShop"></button>
-    <button class="btn ghost small" data-go="retire" data-t="retire"></button>
+    <div class="shAct">
+      <button class="btn ghost" data-go="retire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span data-t="retire"></span></button>
+      <button class="btn" data-go="leaveshop"><span data-t="leaveShop"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
 
   <div class="screen" id="upgrade">
@@ -446,12 +469,12 @@
       <div class="ovTiles" id="overStats"></div>
       <div class="list" id="overList"></div>
       <div class="ovAct">
-        <button class="btn ovMain" data-go="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span data-t="again"></span></button>
+        <button class="btn ovMain" data-go="restart"><img src="icons/ov_retry.png" alt=""><span data-t="again"></span></button>
         <div class="ovRow">
-          <button class="btn ghost" data-go="share" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share"></span></button>
-          <button class="btn ghost" data-go="saveimg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg><span data-t="saveImg"></span></button>
+          <button class="ovTile" data-go="home"><img src="icons/ov_home.png" alt=""><span data-t="toMenu"></span></button>
+          <button class="ovTile" data-go="share" id="shareBtn"><img src="icons/ov_share.png" alt=""><span data-t="share"></span></button>
+          <button class="ovTile" data-go="saveimg"><img src="icons/ov_save.png" alt=""><span data-t="ovSave"></span></button>
         </div>
-        <button class="ovLink" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span data-t="toMenu"></span></button>
       </div>
     </div>
   </div>
@@ -550,13 +573,13 @@ const TX = {
     ss_dj: '+3 hava zıplaması', ss_shield: '4 sn hasarsız', ss_charge: 'Bas-tut, uç', ss_dash: 'Yana atıl',
     ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
     ss_heal: '+300 can', ss_pshield: 'Sonraki tura',
-    paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Bunlarla bırak', toMenu: 'Ana menü',
+    paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Turu bitir', toMenu: 'Ana menü',
     quitQ: 'Çıkmak istiyor musun?', quitNote: 'Bu tırmanış kaydedilmez.', no: 'Vazgeç', yesQuit: 'Çık',
-    shop: 'Dükkân', leaveShop: 'Dükkândan çık', coins: '● {n} altın', buy: 'Al', owned: 'Takılı', full: 'Yer yok', bought: 'Alındı',
-    pocketQ: 'Cebine ne alacaksın?', pocketNote2: 'Seçtiğin en fazla 3 beceri bir sonraki tırmanışa seninle gelir.',
-    retireOk: 'Bunlarla bırak', never: 'Vazgeç',
+    shop: 'Dükkân', leaveShop: 'Devam et', coins: '● {n} altın', buy: 'Al', owned: 'Takılı', full: 'Yer yok', bought: 'Alındı',
+    pocketQ: 'Sonraki tura ne gelsin?', pocketNote2: 'Seçtiğin en fazla 3 beceri bir sonraki tırmanışa seninle gelir.',
+    retireOk: 'Bitir ve sakla', never: 'Vazgeç',
     upgTitle: '{m} m ödülü', upgNote: 'Bu tırmanış boyunca kalıcı bir güçlendirme seç.',
-    again: 'Tekrar', share: 'Paylaş', saveImg: 'Resmi kaydet', copied: 'Kopyalandı', back: 'Geri',
+    again: 'Tekrar', share: 'Paylaş', saveImg: 'Resmi kaydet', ovSave: 'Kaydet', copied: 'Kopyalandı', back: 'Geri',
     noRec: 'Henüz kayıt yok', today: 'Bugün',
     sound: 'Ses', volume: 'Ses düzeyi', vibration: 'Titreşim', sensitivity: 'Hassasiyet', language: 'Dil',
     bigUi: 'Büyük arayüz', reduced: 'Az hareket', skin: 'Görünüm',
@@ -607,13 +630,13 @@ const TX = {
     ss_dj: '+3 air jumps', ss_shield: '4 s no damage', ss_charge: 'Hold, then soar', ss_dash: 'Side burst',
     ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
     ss_heal: '+300 HP', ss_pshield: 'For next run',
-    paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'Retire with these', toMenu: 'Main menu',
+    paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'End run', toMenu: 'Main menu',
     quitQ: 'Quit this run?', quitNote: 'This climb will not be saved.', no: 'Never mind', yesQuit: 'Quit',
-    shop: 'Shop', leaveShop: 'Leave the shop', coins: '● {n} coins', buy: 'Buy', owned: 'Equipped', full: 'No slot', bought: 'Bought',
-    pocketQ: 'What goes in your pocket?', pocketNote2: 'Up to 3 skills you pick come with you on the next climb.',
-    retireOk: 'Retire with these', never: 'Never mind',
+    shop: 'Shop', leaveShop: 'Keep going', coins: '● {n} coins', buy: 'Buy', owned: 'Equipped', full: 'No slot', bought: 'Bought',
+    pocketQ: 'Keep for the next run?', pocketNote2: 'Up to 3 skills you pick come with you on the next climb.',
+    retireOk: 'End & keep', never: 'Never mind',
     upgTitle: '{m} m reward', upgNote: 'Pick a permanent boost for this climb.',
-    again: 'Again', share: 'Share', saveImg: 'Save image', copied: 'Copied', back: 'Back',
+    again: 'Again', share: 'Share', saveImg: 'Save image', ovSave: 'Save', copied: 'Copied', back: 'Back',
     noRec: 'No records yet', today: 'Today',
     sound: 'Sound', volume: 'Volume', vibration: 'Vibration', sensitivity: 'Sensitivity', language: 'Language',
     bigUi: 'Large UI', reduced: 'Reduced motion', skin: 'Look',
@@ -805,7 +828,7 @@ function openUrl(u) {
 function openLink(k) {
   const u = LINKS[k]; if (!u) return; return openUrl(u);
 }
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
@@ -821,7 +844,7 @@ function wpick(table, r) { let s = 0; for (const k in table) s += table[k]; let 
    7. SABİTLER
    ===================================================================== */
 const G = 1500, JUMP = 760, PX_PER_M = 10, R = 12;
-const BASE_HP = 1000, SPIKE_DMG = 110, SHOP_EVERY = 250, UPG_EVERY = 500, MAX_SLOTS = 3;
+const BASE_HP = 1000, SPIKE_DMG = 110, SHOP_EVERY = 600, UPG_EVERY = 500, MAX_SLOTS = 3;
 const PERFECT_BUF = 0.14, COYOTE = 0.08;
 // platform türleri: f = zıplama çarpanı
 const PT = {
@@ -848,13 +871,14 @@ const SKINS = { classic: ['#fff3a8', '#ffb52e'], mint: ['#d8fff0', '#2fcf94'], r
 const SKIN_ORDER = ['classic', 'mint', 'rose', 'nebula', 'gold'];
 const UPGRADES = ['hp', 'bounce', 'magnet', 'cdr', 'coin', 'armor'];
 
-// zorluk eğrisi (h: metre). Boşluk üst sınırı zıplama tepesinin (~190 px) altında kalır.
+// zorluk eğrisi (h: metre). Sıralar dikeyde seyrek (1.2.1), her sırada 1-3 platform seçeneği.
+// Boşluk üst sınırı en zayıf zıplamanın (su ×0,93 → ~166 px) altında kalır.
 function diffAt(h) {
   const k = Math.min(1, h / 1500);
   return {
     k,
-    gapMin: 46 + Math.min(30, h * 0.02),
-    gapMax: Math.min(150, 70 + h * 0.05),
+    gapMin: 86 + Math.min(24, h * 0.016),
+    gapMax: Math.min(146, 112 + h * 0.03),   // + sıra içi ±6 px = en çok 158 < su zıplaması ~166
     special: Math.min(0.6, 0.12 + h / 1500),
     dmg: 1 + h / 3000
   };
@@ -889,7 +913,7 @@ function reset() {
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true;
   nextMilestone = 100; nextShopM = SHOP_EVERY; nextUpgM = UPG_EVERY; nextCosM = 1000;
   shakeA = 0; freezeT = 0; extendN = 0; runTypes = {};
-  const ids = ['dj', ...S.pocket.filter(id => id !== 'dj' && SKILLS[id])].slice(0, MAX_SLOTS);
+  const ids = ['dj', ...S.pocket.filter(id => id !== 'dj' && id !== 'cling' && SKILLS[id])].slice(0, MAX_SLOTS);
   skills = ids.map(makeSkill);
   ghostRec = []; ghostPlay = loadGhost();
   genUpTo(camY - H);
@@ -952,14 +976,19 @@ function genUpTo(yTop) {
       plats.push({ x: (W - 130) / 2 + rnd(-60, 60), y: topGen, w: 130, type: 's', vx: 0, used: false });
       continue;
     }
-    const p = makePlat(topGen, hm);
-    plats.push(p);
-    if ('cxdi'.includes(p.type)) addBackup(p, topGen - rnd(8, 22), hm);
-    else maybeItem(p);
-    if (hm > 200 && rngP() < 0.05) {
-      const left = rngP() < .5;
-      plats.push({ x: left ? rnd(40, 110) : rnd(W - 122, W - 52), y: topGen - 90, w: 12, h: 80, type: 'w' });
+    // sıra: yatayda 1-3 seçenek (yükseldikçe tek platformlu sıralar artar); her platform kendi şeridinde, üst üste binmez
+    const r = rngP(), n = r < 0.12 + D.k * 0.18 ? 1 : r < 0.86 - D.k * 0.2 ? 2 : 3;
+    const row = [], lane = W / n;
+    for (let j = 0; j < n; j++) {
+      const p = makePlat(topGen + (j ? rnd(-6, 6) : 0), hm);
+      p.x = Math.max(6, Math.min(W - 6 - p.w, lane * j + rnd(4, Math.max(5, lane - p.w - 4))));
+      if (p.type === 'm' && n > 1) p.type = 'n';                 // yürüyen platform şeridinden çıkıp ötekine binmesin
+      row.push(p);
     }
+    if (row.every(p => 'cxd'.includes(p.type))) row[0].type = 'n';   // en az bir güvenli basamak
+    for (const p of row) plats.push(p);
+    const safe = row.filter(p => 'nbq'.includes(p.type));
+    if (safe.length) maybeItem(safe[Math.floor(rngP() * safe.length)]);
   }
 }
 
@@ -1035,20 +1064,28 @@ function chargeRelease() {
 /* =====================================================================
    11. GİRİŞ
    ===================================================================== */
-let drag = null;
+// Kaydırma (1.2.1): her parmak ayrı izlenir. Eskiden tek "drag" vardı: kaydırırken ikinci parmakla dokununca
+// ilk parmağın hareketi kopuyor, parmak kaldırılana kadar sağa-sola gitmiyordu ("takılma").
+// Geri sayımda da kaydırma işlenir (eskiden yalnız 'play'de), böylece tur başında ilk hareket kaybolmaz.
+const drags = new Map();
 const keys = {};
 game.addEventListener('pointerdown', e => {
   if (e.target.closest('button,input,label')) return;
-  drag = { x: e.clientX, y: e.clientY, lx: e.clientX, t: performance.now(), moved: 0 };
-  game.setPointerCapture?.(e.pointerId);
+  drags.set(e.pointerId, { x: e.clientX, y: e.clientY, lx: e.clientX, t: performance.now(), moved: 0 });
+  try { game.setPointerCapture(e.pointerId); } catch (_) {}
 });
-game.addEventListener('pointermove', e => {
-  if (!drag) return;
+function dragMove(e) {
+  const drag = drags.get(e.pointerId); if (!drag) return;
   const dx = e.clientX - drag.lx; drag.lx = e.clientX; drag.moved += Math.abs(dx);
-  if (state === 'play') { P.tx += dx / scale * S.sens; if (Math.abs(dx) > 1) P.face = Math.sign(dx); }
+  if (state === 'play' || state === 'count') { P.tx += dx / scale * S.sens; if (Math.abs(dx) > 1) P.face = Math.sign(dx); }
+}
+game.addEventListener('pointermove', e => {
+  if (e.getCoalescedEvents && drags.has(e.pointerId)) { const ev = e.getCoalescedEvents(); if (ev.length > 1) { for (const c of ev) dragMove(c); return; } }
+  dragMove(e);
 });
 game.addEventListener('pointerup', e => {
-  if (!drag) return;
+  const drag = drags.get(e.pointerId); if (!drag) return;
+  drags.delete(e.pointerId);
   const dt = performance.now() - drag.t, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (state === 'menu' && dt < 260 && drag.moved < 12 && P.vy > -300) {
     P.vy = -JUMP * fx(1.05, 1.2); P.sq = 0.4; SFX.spring(); haptic('medium'); burst(P.x, P.y + R, '#ffd34d', 10);
@@ -1059,9 +1096,9 @@ game.addEventListener('pointerup', e => {
       else if (gt - lastLandT > 0.08) { P.vy = Math.max(P.vy, 950); burst(P.x, P.y - R, '#fff', 5); }
     } else if (dt < 220 && drag.moved < 12) onTap();
   }
-  drag = null;
 });
-game.addEventListener('pointercancel', () => drag = null);
+game.addEventListener('pointercancel', e => drags.delete(e.pointerId));
+game.addEventListener('lostpointercapture', e => drags.delete(e.pointerId));
 addEventListener('keydown', e => {
   if (keys[e.key]) return;
   keys[e.key] = true;
@@ -1127,16 +1164,19 @@ const BODY = { dq: 0, dqv: 0, da: Math.PI / 2, gx: 0, gy: 0, blinkT: 2.5, blink:
 const frnd = (a, b) => a + Math.random() * (b - a);   // yalnız görsel; günlük parkur RNG'sine dokunmaz
 function impact(nx, ny, power) {                    // (nx, ny): temas yönü, power 0..1
   if (S.reduced) power *= 0.4;
-  BODY.da = Math.atan2(ny, nx); BODY.dqv = Math.min(13, Math.max(0, BODY.dqv) + power * 13);
+  BODY.da = Math.atan2(ny, nx); BODY.dq = Math.max(BODY.dq, power * 0.34); BODY.dqv = Math.min(14, Math.max(0, BODY.dqv) + power * 14);   // temas anında ezilir
+  BODY.hold = 0.1; if (P) { BODY.ax = P.x; BODY.ay = P.y; }                                  // 1.2.1: top temas noktasında kısa süre ezik kalır (yalnız çizim)
 }
 function landImpact(vx, vy) {                       // inişte eksen, çarpma açısıyla yana yatar
   const tilt = Math.max(-0.6, Math.min(0.6, Math.atan2(vx, Math.max(1, vy))));
-  impact(Math.sin(tilt), Math.cos(tilt), Math.min(1, 0.3 + vy / 1700));
+  impact(Math.sin(tilt), Math.cos(tilt), Math.min(1, 0.45 + vy / 1400));
 }
 function mood(m, t) { if (BODY.mood === 'sad' && BODY.moodT > 0.4 && m !== 'sad') return; BODY.mood = m; BODY.moodT = t; }
 function faceStep(dt) {
   const b = BODY;
-  b.dqv += (-900 * b.dq - 15 * b.dqv) * dt; b.dq = Math.max(-0.22, Math.min(0.38, b.dq + b.dqv * dt));
+  // yumuşak yay (1.2.1): daha derin ezilme (%50'ye kadar), daha yavaş ve birkaç kez sallanan jöle geri dönüşü
+  b.dqv += (-380 * b.dq - 6.5 * b.dqv) * dt; b.dq = Math.max(-0.3, Math.min(0.52, b.dq + b.dqv * dt));
+  b.hold = Math.max(0, (b.hold || 0) - dt);
   // bakış: yükselirken yukarı, düşerken aşağı; yatayda gidişin tersine bakar. Yavaşken ara sıra etrafa göz gezdirir.
   const mx = Math.max(-1, Math.min(1, -P.look * 0.9)), my = Math.max(-1, Math.min(1, P.vy / 700));
   b.idleT -= dt; if (b.idleT <= 0) { b.ix = frnd(-0.9, 0.9); b.iy = frnd(-0.7, 0.4); b.idleT = frnd(0.9, 2.6); }
@@ -1170,7 +1210,7 @@ function step(dt) {
   P.tx += k * 420 * dt + P.mx * dt;
   P.mx *= Math.exp(-dt * (P.onIce ? 0.9 : 2.6));
   P.px = P.x;
-  P.x += (P.tx - P.x) * Math.min(1, dt * 16);
+  P.x += (P.tx - P.x) * Math.min(1, dt * (P.stick > 0 ? 6 : 16));   // balda yavaş ama kaydırma kaybolmaz
   P.vxm = (P.x - P.px) / dt;
   P.look += (P.vxm / 300 - P.look) * Math.min(1, dt * 10);
   if (Math.abs(P.vxm) > 30) P.face = Math.sign(P.vxm);
@@ -1186,7 +1226,7 @@ function step(dt) {
   }
   const prevY = P.y;
   if (P.stick > 0) {                                        // bal: top kısa süre yapışır, sonra kopar
-    P.stick -= dt; P.y = P.stickY; P.tx += (P.x - P.tx) * Math.min(1, dt * 14); P.sq = Math.max(P.sq, 0.45);
+    P.stick -= dt; P.y = P.stickY; P.sq = Math.max(P.sq, 0.45);
     if (P.stick <= 0) { P.vy = P.stickV; SFX.unstick(); honeyStrings(P.x, P.y + R); }
   } else if (P.cling > 0) {
     P.cling -= dt; P.vy = 30;
@@ -1259,13 +1299,8 @@ function step(dt) {
   waves = waves.filter(w => w.t < 0.45);
   if (gt * 10 >= ghostRec.length / 2 && ghostRec.length < 40000) ghostRec.push(Math.round(P.x), Math.round(P.y));
 
-  // düşüş: düşülen yüksekliğe ve zorluğa göre artan hasar
-  if (P.y - R > camY + H + 20) {
-    const fallM = Math.max(0, (P.y - P.peakY) / PX_PER_M);
-    const dmg = Math.round((150 + Math.min(250, fallM * 3)) * diffAt(m).dmg);
-    takeDamage(dmg, true); iframes = Math.max(iframes, 0.4);
-    if (state === 'play') { P.y = camY + H - 4; P.vy = -JUMP * 1.65; impact(0, 1, 0.9); P.peakY = P.y; burst(P.x, P.y, '#ff6b7a', 10); }
-  }
+  // düşüş (1.2.1): ekranın altına düşen top boşluğa gider, tur biter. Can yalnız dikenlerde azalır.
+  if (P.y - R > camY + H + 20) { SFX.hurt(); buzz(60); mood('sad', 3); endRun('fall'); }
 }
 
 function land(p) {
@@ -1511,7 +1546,7 @@ for (const name of new Set(BG_ORDER)) {
   img.src = `bg/${name}.jpg?v=6`;
 }
 // yakın katman: hızlı kayan toz/yıldız zerreleri (paralaks)
-const MOTES = Array.from({ length: 36 }, () => ({ x: Math.random() * W, y: Math.random() * 1400, r: Math.random() * 1.6 + .4, a: Math.random() * .35 + .15 }));
+const MOTES = Array.from({ length: 16 }, () => ({ x: Math.random() * W, y: Math.random() * 1400, r: Math.random() * 1.6 + .4, a: Math.random() * .35 + .15 }));
 // lacivert evren: üç derinlikte yıldız + ara sıra parlayan ışıltılar (tohumlu, her açılışta aynı)
 const DEEP = (() => { const r = mulberry32(90210), a = [];
   for (let i = 0; i < 160; i++) a.push({ x: r() * W, y: r() * 2000, z: [0.04, 0.09, 0.16][i % 3], s: 0.4 + r() * 1.3, ph: r() * 7, glint: r() < 0.08,
@@ -1538,7 +1573,7 @@ const CLOUDS = (() => {
   const r = mulberry32(31337), a = [];
   for (let m = 30; m < 2700; m += 13) {
     const d = m < 900 ? 0.08 + m / 900 * 0.3 : m < 1700 ? 0.6 : Math.max(0, 0.6 - (m - 1700) / 800);
-    if (r() < d) a.push({ m, z: 0.18 + r() * 0.72, x: r() * 900, sp: (4 + r() * 12) * (r() < 0.5 ? -1 : 1), i: r() < 0.18 ? 0 : 1 + Math.floor(r() * 3), s: 0.7 + r() * 0.5, a: 0.6 + r() * 0.35, fl: r() < 0.5 });
+    if (r() < d * 0.5) a.push({ m, z: 0.18 + r() * 0.72, x: r() * 900, sp: (4 + r() * 12) * (r() < 0.5 ? -1 : 1), i: r() < 0.18 ? 0 : 1 + Math.floor(r() * 3), s: 0.7 + r() * 0.5, a: 0.6 + r() * 0.35, fl: r() < 0.5 });
   }
   return a;
 })();
@@ -1567,8 +1602,8 @@ let flyers = [], flyT = 1.5, bgT = 0, stars = [];
 function stepFlyers(dt, camM) {
   if (S.reduced) { flyers.length = 0; return; }
   flyT -= dt;
-  if (flyT <= 0 && flyers.length < 3) {
-    flyT = fx(3, 7);
+  if (flyT <= 0 && flyers.length < 1) {   // 1.2.1: sadelik, aynı anda tek uçan
+    flyT = fx(8, 14);
     const kind = pk(flyZone(camM)), [bw, s0, s1] = FLY[kind], z = fx(0.35, 0.8), dir = Math.random() < 0.5 ? -1 : 1;
     const sy = H * fx(0.08, 0.5), f = { kind, z, x: dir > 0 ? -bw : W + bw, vx: dir * fx(s0, s1), vy: 0, t: fx(0, 9), w: bw * (0.6 + z * 0.6) };
     if (kind === 'comet') { f.x = W + bw; f.vx = -fx(s0, s1); f.vy = fx(40, 90); }
@@ -1722,7 +1757,7 @@ function drawBackdrop() {
   drawClouds(now, 0, 2);
   drawFlyers(now);
   drawLight(camM, now);
-  ctx.fillStyle = `rgba(0,0,0,${0.32 - nv * 0.17})`; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(0,0,0,${0.4 - nv * 0.22})`; ctx.fillRect(0, 0, W, H);   // 1.2.1: arka plan geride, oyun öne çıksın
   if (!S.reduced) {
     ctx.fillStyle = '#fff';
     for (const m of MOTES) {
@@ -1899,7 +1934,10 @@ function drawBall(now) {
   const sx = 1 + P.sq * .5 - st * .45, sy = 1 - P.sq * .42 + st;
   const blink = iframes > 0 && Math.floor(iframes * 14) % 2 === 0;
   const [c1, c2] = SKINS[S.skin] || SKINS.classic;
-  ctx.save(); ctx.translate(P.x, P.y + R * (1 - sy));
+  // temas anında top birkaç kare çarptığı yerde ezik kalır, sonra yaylanıp yetişir (yalnız çizim; fizik aynı)
+  let bx = P.x, by = P.y;
+  if (B.hold > 0 && B.ax != null) { const k = B.hold / 0.1, w = k * k; bx += (B.ax - bx) * w; by += (B.ay - by) * w; }
+  ctx.save(); ctx.translate(bx, by + R * (1 - sy));
   ctx.translate(ca * R * dq * 0.9, sa * R * dq * 0.9);           // temas tarafı yerinde kalır
   ctx.rotate(B.da); ctx.scale(1 - dq, 1 + dq * 0.75); ctx.rotate(-B.da);
   ctx.scale(sx, sy);
@@ -2002,9 +2040,14 @@ function draw() {
 
   // hayalet: en iyi koşunun konumu (10 Hz kayıt)
   if (ghostPlay && state !== 'menu' && ghostPlay.length >= 2) {
-    const i = Math.min(ghostPlay.length / 2 - 1, Math.floor(gt * 10)) * 2;
-    ctx.globalAlpha = .35; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ghostPlay[i], ghostPlay[i + 1], R, 0, 7); ctx.fill();
-    ctx.globalAlpha = .6; ctx.font = '9px system-ui'; ctx.fillText(t('ghost'), ghostPlay[i], ghostPlay[i + 1] - 20); ctx.globalAlpha = 1;
+    // 1.2.1: kayıtlar arası yumuşak geçiş (10 Hz basamak yok); topa yakınken söner → başta topla tam üst üste, kayık "ikinci yüz" yok
+    const n = ghostPlay.length / 2 - 1, f = Math.min(n, gt * 10), i0 = Math.floor(f), i1 = Math.min(n, i0 + 1), u = f - i0;
+    const gx = ghostPlay[i0 * 2] + (ghostPlay[i1 * 2] - ghostPlay[i0 * 2]) * u, gy = ghostPlay[i0 * 2 + 1] + (ghostPlay[i1 * 2 + 1] - ghostPlay[i0 * 2 + 1]) * u;
+    const ga = Math.min(1, Math.max(0, (Math.hypot(gx - P.x, gy - P.y) - R) / (R * 3)));
+    if (ga > 0.02) {
+      ctx.globalAlpha = .35 * ga; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx, gy, R, 0, 7); ctx.fill();
+      ctx.globalAlpha = .6 * ga; ctx.font = '9px system-ui'; ctx.fillText(t('ghost'), gx, gy - 20); ctx.globalAlpha = 1;
+    }
   }
 
   // iz: mükemmel zincir uzadıkça uzar ve maviye döner
@@ -2145,7 +2188,7 @@ function togglePause() {
 
 /* ---- dükkân ---- */
 function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = ''; show('shop'); buzz(20); windOn(false); }
-const GOODS = [...Object.keys(SKILLS).map(id => ({ id, price: SKILLS[id].price })), { id: 'heal', price: 5 }, { id: 'pshield', price: 6 }];
+const GOODS = [...Object.keys(SKILLS).filter(id => id !== 'cling').map(id => ({ id, price: SKILLS[id].price })), { id: 'heal', price: 5 }, { id: 'pshield', price: 6 }];
 const goodName = id => SKILLS[id] ? t('sk_' + id) : t('g_' + id);
 const goodDesc = id => SKILLS[id] ? t('sk_' + id + '_d') : t('g_' + id + '_d');
 function goodState(g) {
@@ -2156,7 +2199,7 @@ function goodState(g) {
 function renderShop() {
   $('shopCoins').textContent = coins;
   $('slots').innerHTML = Array.from({ length: MAX_SLOTS }, (_, i) => skills[i]
-    ? `<span class="slot on">${skIcon(skills[i].id)}</span>` : '<span class="slot"></span>').join('');
+    ? `<span class="slot on">${skIcon(skills[i].id)}${skills[i].id === 'dj' ? `<em>×${skills[i].ch}</em>` : ''}</span>` : '<span class="slot"></span>').join('');
   $('goods').innerHTML = GOODS.map(g => {
     const st = goodState(g), item = !SKILLS[g.id];
     const cls = st.own ? 'own' : st.done ? 'done' : st.full ? 'full' : st.poor ? 'poor' : '';
@@ -2211,7 +2254,7 @@ function applyUpgrade(u) {
   if (u === 'cdr') upg.cdr *= 0.8;
   if (u === 'coin') upg.coin = 2;
   if (u === 'armor') upg.armor *= 0.8;
-  show(null); state = 'count'; countT = 1;
+  show(null); state = 'play'; windOn(true);   // 1.2.1: sayaçsız, hemen devam
 }
 
 /* ---- bırak ---- */
@@ -2252,7 +2295,7 @@ function endRun(reason) {
     title = t('summit'); big = fmt(elapsed); sub = rank === 1 ? t('newRec') : rank ? t('rankN', { n: rank }) : '';
     me = v; SFX.goal(); buzz([30, 40, 30]); confetti();
   } else {
-    title = reason === 'retire' ? t('retired') : t('dead'); big = m + ' m';
+    title = reason === 'retire' ? t('retired') : reason === 'fall' ? t('fell') : t('dead'); big = m + ' m';
     if (mode === 'endless') { if (m > S.best) { S.best = m; sub = t('newRec'); saveGhost(); } }
   }
   if (mode === 'endless' && score > S.bestScore) S.bestScore = score;
@@ -2447,7 +2490,7 @@ document.addEventListener('click', e => {
   else if (go === 'askquit') show('confirm');
   else if (go === 'pauseback') show('pause');
   else if (go === 'home') menu();
-  else if (go === 'leaveshop') { show(null); state = 'count'; countT = 1; }
+  else if (go === 'leaveshop') { show(null); state = 'play'; windOn(true); }   // 1.2.1: sayaçsız, hemen devam
   else if (go === 'retire') openRetire(state === 'shop' ? 'shop' : 'pause');
   else if (go === 'retireback') show(retireFrom);
   else if (go === 'doretire') doRetire();
