@@ -122,6 +122,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     if (p.endsWith('.png')) return ContentType('image', 'png');
     if (p.endsWith('.jpg') || p.endsWith('.jpeg')) return ContentType('image', 'jpeg');
     if (p.endsWith('.json')) return ContentType.json;
+    if (p.endsWith('.wav')) return ContentType('audio', 'wav');
     return ContentType.binary;
   }
 

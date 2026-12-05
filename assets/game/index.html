@@ -322,10 +322,9 @@
   .dHead i { width: 8px; height: 8px; border-radius: 50%; background: #5dff9a; box-shadow: 0 0 8px #5dff9a; }
   .dHead b { margin-left: auto; color: var(--gold); }
   .dList { width: 100%; display: flex; flex-direction: column; gap: 7px; padding-bottom: 96px; }
-  .dRowP { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px 7px 7px; border-radius: 18px; border: 0; color: #fff; text-align: left;
+  .dRowP { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px 7px 14px; border-radius: 18px; border: 0; color: #fff; text-align: left;
     background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--line); font: inherit; transition: transform .1s ease-out; }
   .dRowP:active { transform: scale(.98); }
-  .dRowP canvas { width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(255,255,255,.08); }
   .dRowP .pn { flex: 1; min-width: 0; font-weight: 800; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dRowP .pn small { display: block; font-size: 11px; font-weight: 700; color: #5dff9a; opacity: .9; }
   .dRowP em { font-style: normal; flex: none; padding: 8px 12px; border-radius: 12px; font-weight: 900; font-size: 13px; color: #1b1433;
@@ -945,9 +944,9 @@ let ac = null, master = null, wind = null;
 function audio() {
   if (!S.sound) return null;
   try {
-    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); }
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); sampLoad(); }
     master.gain.value = S.vol;
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state !== 'running') ac.resume().catch(() => {});   // iOS: 'interrupted' de olabilir
     return ac;
   } catch { return null; }
 }
@@ -958,8 +957,45 @@ function tone(f, d = 0.08, type = 'sine', v = 0.15, f2 = f * 1.6, delay = 0) {
   g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + d);
   o.connect(g).connect(master); o.start(t0); o.stop(t0 + d + 0.02);
 }
+// 6 Ara (istek: "uygulama için uygun sesler"): tools/sfx_synth.py ile yordamsal üretilmiş örnekler (game/sfx/*.wav, lisanssız,
+// 22 kHz mono, ~1,3 MB) + yumuşak döngü ezgisi (music.wav). Örnek yüklenmeden çalınırsa eski osilatör sesi çalar.
+const SAMP = {}, SAMP_K = ['bounce', 'perfect', 'spring', 'hurt', 'pop', 'pickup', 'coin', 'combo', 'goal', 'skill', 'crack', 'wave', 'splash',
+  'goo', 'unstick', 'puff', 'click', 'stomp', 'hiss', 'bonk', 'swish', 'tick', 'go', 'over', 'record'];
+let sampBusy = false, music = null, musicBuf = null, musicWant = false;
+function sampLoad() {
+  if (sampBusy || !ac) return; sampBusy = true;
+  const get = f => fetch('sfx/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+    .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).catch(() => null);
+  for (const k of SAMP_K) get(k + '.wav').then(b => { if (b) SAMP[k] = b; });
+  get('music.wav').then(b => { musicBuf = b; if (b && musicWant) musicOn(true); });
+}
+// çal: hız (perde), ses, gecikme. Örnek yoksa false döner (çağıran osilatöre düşer)
+function samp(k, rate = 1, v = 1, delay = 0) {
+  const a = audio(); if (!a) return true;                    // ses kapalı: yedeğe de düşme
+  const b = SAMP[k]; if (!b) return false;
+  const src = a.createBufferSource(), g = a.createGain();
+  src.buffer = b; src.playbackRate.value = rate; g.gain.value = v;
+  src.connect(g).connect(master); src.start(a.currentTime + delay);
+  return true;
+}
+const jit = (d = 0.04) => 1 + (Math.random() * 2 - 1) * d;      // aynı ses art arda makine gibi tınlamasın
+function musicOn(on) {
+  musicWant = on;
+  const a = on ? audio() : ac; if (!a) return;
+  if (on && !music && musicBuf) {
+    const src = a.createBufferSource(), g = a.createGain();
+    src.buffer = musicBuf; src.loop = true; g.gain.value = 0; src.connect(g).connect(master); src.start();
+    g.gain.setTargetAtTime(0.32, a.currentTime, 0.8);
+    music = { src, g };
+  } else if (!on && music) {
+    const m = music; music = null;
+    m.g.gain.setTargetAtTime(0, a.currentTime, 0.15);
+    try { m.src.stop(a.currentTime + 0.8); } catch {}
+  }
+}
 // rüzgâr: süzgeçten geçen gürültü, yükseldikçe artar
 function windOn(on) {
+  musicOn(on);
   const a = on ? audio() : ac;
   if (!a) return;
   if (!wind && on) {
@@ -979,7 +1015,7 @@ function windLevel(h) {
   wind.f.frequency.setTargetAtTime(380 + Math.min(500, h / 3), ac.currentTime, 0.5);
 }
 const BOUNCE_F = { n: 300, b: 420, c: 220, m: 340, p: 460, i: 620, a: 260, x: 180, d: 520, v: 300, s: 380, g: 280, j: 190, u: 540, q: 250 };
-const SFX = {
+const SFX0 = {
   bounce: (type, chain) => tone((BOUNCE_F[type] || 300) * (1 + Math.min(0.6, chain * 0.08)), 0.06, type === 'i' ? 'triangle' : 'sine'),
   perfect: n => tone(660 * (1 + Math.min(0.8, n * 0.1)), 0.12, 'triangle', 0.14, 1400),
   spring: () => tone(420, 0.2, 'triangle', 0.18, 900),
@@ -999,8 +1035,18 @@ const SFX = {
   click: () => tone(900, 0.03, 'square', 0.04, 700),
   stomp: () => { tone(520, 0.07, 'square', 0.08, 180); tone(1050, 0.12, 'triangle', 0.1, 1600, 0.05); },
   hiss: () => tone(2400, 0.16, 'sawtooth', 0.04, 1800),
-  bonk: () => { tone(300, 0.1, 'sine', 0.12, 140); tone(700, 0.06, 'triangle', 0.05, 400, 0.02); }
+  bonk: () => { tone(300, 0.1, 'sine', 0.12, 140); tone(700, 0.06, 'triangle', 0.05, 400, 0.02); },
+  swish: () => {}, tick: () => tone(784, 0.08, 'triangle', 0.1, 790), go: () => tone(1046, 0.16, 'triangle', 0.14, 1050),
+  over: () => tone(330, 0.3, 'triangle', 0.1, 250), record: () => SFX0.goal()
 };
+// örnekli sesler; her biri yoksa SFX0'daki osilatör sürümü
+const SV = { bounce: .55, perfect: .5, spring: .6, hurt: .6, pop: .7, pickup: .5, coin: .38, combo: .55, goal: .6, skill: .55, crack: .55,
+  wave: .7, splash: .5, goo: .55, unstick: .45, puff: .4, click: .32, stomp: .6, hiss: .3, bonk: .55, swish: .3, tick: .5, go: .55, over: .55, record: .6 };
+const SFX = {};
+for (const k in SFX0) SFX[k] = (...a) => { if (!samp(k, jit(k === 'click' || k === 'tick' ? 0.02 : 0.05), SV[k] ?? .5)) SFX0[k](...a); };
+// zıplama: platform türüne göre perde (BOUNCE_F oranı, sıkıştırılmış), zincirde yükselir
+SFX.bounce = (type, chain) => { if (!samp('bounce', Math.pow((BOUNCE_F[type] || 300) / 300, 0.45) * (1 + Math.min(0.5, chain * 0.06)) * jit(0.03), SV.bounce)) SFX0.bounce(type, chain); };
+SFX.perfect = n => { if (!samp('perfect', 1 + Math.min(0.6, n * 0.06), SV.perfect)) SFX0.perfect(n); };
 // Titreşim: uygulamada Flutter'ın dokunsal geri bildirimi (iOS + Android), tarayıcıda navigator.vibrate.
 function haptic(level) {
   if (!S.vib) return;
@@ -1198,7 +1244,7 @@ void main() {
     if (state !== 'menu') return;
     const cur = SCR.findIndex(id => $(id).classList.contains('on')), from = cur >= 0 ? cur : (ALIAS.gamesScr && $('gamesScr').classList.contains('on') ? 4 : tgt);
     const i = Math.max(0, Math.min(SCR.length - 1, from + d)); if (i === from) return;
-    SFX.click(); haptic('select'); go(i); slide(i, d);
+    SFX.swish(); haptic('select'); go(i); slide(i, d);
   }
   function go(i) {
     if (state !== 'menu') return;
@@ -1234,14 +1280,14 @@ function openUrl(u) {
 function openLink(k) {
   const u = LINKS[k]; if (!u) return; return openUrl(u);
 }
-const VERSION = '1.3.5';
+const VERSION = '1.3.6';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
    ===================================================================== */
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-let rngP = Math.random, rngI = Math.random, rngF = Math.random;                 // platform / eşya üreteçleri
+let rngP = Math.random, rngI = Math.random, rngF = Math.random, rngM = Math.random;                 // platform / eşya üreteçleri
 const rnd = (a, b, r = rngP) => a + r() * (b - a);
 const fx = (a, b) => a + Math.random() * (b - a);         // yalnız görsel efektler
 function wpick(table, r) { let s = 0; for (const k in table) s += table[k]; let x = r() * s; for (const k in table) { x -= table[k]; if (x <= 0) return k; } return Object.keys(table)[0]; }
@@ -1346,9 +1392,9 @@ function reset() {
   flushTime(); dropSt = 0; if (CA) CA.reset(); SL.id = null; SL.used = false;
   if (mode === 'daily') {
     const seed = +todayStr().replace(/-/g, '');
-    rngP = mulberry32(seed); rngI = mulberry32(seed * 7 + 13); rngF = mulberry32(seed * 11 + 5);
-  } else if (mode === 'duel') { rngP = mulberry32(duel.seed); rngI = mulberry32(duel.seed * 7 + 13); rngF = mulberry32(duel.seed * 11 + 5); }   // iki telefonda aynı parkur
-  else { rngP = Math.random; rngI = Math.random; rngF = Math.random; }
+    rngP = mulberry32(seed); rngI = mulberry32(seed * 7 + 13); rngF = mulberry32(seed * 11 + 5); rngM = mulberry32(seed * 13 + 3);
+  } else if (mode === 'duel') { rngP = mulberry32(duel.seed); rngI = mulberry32(duel.seed * 7 + 13); rngF = mulberry32(duel.seed * 11 + 5); rngM = mulberry32(duel.seed * 13 + 3); }   // iki telefonda aynı parkur
+  else { rngP = Math.random; rngI = Math.random; rngF = Math.random; rngM = Math.random; }
   P = { x: W / 2, y: -R, vy: -JUMP, tx: W / 2, mx: 0, px: W / 2, vxm: 0, sq: 0, look: 0, peakY: -R, vax: 0, stand: null,
         face: 1, onIce: false, stick: 0, stickV: 0, stickY: 0, stickP: null, wet: 0 };
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
@@ -1388,6 +1434,37 @@ function makePlat(y, h, safe) {
   if (p.type === 'u') p.uses = 2;
   return p;
 }
+// 6 Ara (istek): "bazı elementler değişik hızlarda belli bir alanda sağa sola, bazıları yukarı aşağı; bazıları iki yandan
+// uzayıp kısalsın". Salınım sinüsle: uçlarda yavaşlar, ortada hızlanır (ivmeli). Her platformun kendi hızı/genliği/evresi var.
+// Ayrı üreteç (rngM): platform dizilimi, eşya, düşman ve balık dizileri kaymaz; sıra başına hep 4 sayı çekilir.
+function platMotion(p, hm, lo, hi, n) {
+  const m0 = rngM(), m1 = rngM(), m2 = rngM(), m3 = rngM();
+  if (hm < 35 || !'nbcq'.includes(p.type)) return;
+  if (m0 > Math.min(0.42, 0.14 + hm / 2600)) return;
+  const per = 1.7 + m2 * 2.8, ph = m3 * 6.283;                        // 1,7–4,5 sn'lik tur: her biri farklı hızda
+  lo += 6; hi -= 6;
+  let k = m1 < 0.42 ? 'h' : m1 < 0.72 ? 's' : 'v';
+  if (k === 'v' && n < 2) k = 's';                                    // tek seçenekli sırada dikey yok: aralık zıplama sınırını aşmasın
+  if (k === 'h') {
+    const room = (hi - lo - p.w) / 2; if (room < 12) k = 's';
+    else { const amp = Math.min(room, 22 + m2 * 48); p.mo = { k, amp, x0: (lo + hi - p.w) / 2, per, ph }; p.x = p.mo.x0 + amp * Math.sin(gt * 6.283 / per + ph); return; }
+  }
+  if (k === 's') { p.mo = { k, w0: p.w, cx: p.x + p.w / 2, per, ph }; platMove(p); return; }
+  p.mo = { k, amp: 8 + m2 * 6, y0: p.y, per, ph }; platMove(p);              // dikey ±8–14 px: en kötü aralık ~178 < zıplama 189
+}
+function platMove(p) {
+  // ortak oyun saatiyle (gt): üretildiği an ekran boyuna göre değişse de iki cihazda aynı anda aynı yerde (Codex)
+  const o = p.mo, a = Math.sin(gt * 6.283 / o.per + o.ph), x = p.x, y = p.y, w = p.w;
+  if (o.k === 'h') p.x = o.x0 + o.amp * a;
+  else if (o.k === 'v') p.y = o.y0 + o.amp * a;
+  else { p.w = o.w0 * (0.81 + 0.19 * a); p.x = o.cx - p.w / 2; }     // iki yandan birden: %62–100 genişlik
+  p.mdx = p.x - x; p.mdy = p.y - y;
+  if (P.stand === p) {                                                // sapanda üstünde duran top platformla gider
+    if (o.k === 's') P.x = o.cx + (P.x - o.cx) * (p.w / w);          // daralırken merkeze göre ölçeklenir, kenardan düşmez (Codex)
+    else P.x += p.mdx;
+    P.y = p.y - R;
+  }
+}
 function addBackup(p, y, h) {
   const s = makePlat(y, h, true);
   if (Math.abs(s.x - p.x) < 90) s.x = (p.x + W / 2) % (W - s.w);
@@ -1415,7 +1492,7 @@ function maybeFoe(row, hm) {
   // menü durumu şartı kalktı: menüde üretilen sıralar oyunda da kullanılıyor ve sayıları ekran boyuna bağlı (Codex 2. tur);
   // ilk 60 m'de yok: menü kamerası en uzun ekranda ~52 m'ye kadar görür, düşman menüde görünmesin
   if (!ks || hm < 60 || r0 > 0.07) return;
-  const ok = row.filter(p => 'nc'.includes(p.type) && p.w >= 56 && !items.some(it => it.on === p));
+  const ok = row.filter(p => 'nc'.includes(p.type) && !p.mo && p.w >= 56 && !items.some(it => it.on === p));
   if (!ok.length) return;
   const p = ok[Math.floor(r1 * ok.length)];
   // 5 Ara ölçüm: tek platformlu sırada (ya da yanı diken) düşman, 20 px'lik gövdeye isabet ya da ölüm dayatıyordu (3000 m'de ~1,8 kez)
@@ -1577,6 +1654,7 @@ function genUpTo(yTop) {
       row.push(p);
     }
     if (row.every(p => 'cxd'.includes(p.type))) row[0].type = 'n';   // en az bir güvenli basamak
+    for (let j = 0; j < n; j++) platMotion(row[j], hm, lane * j, lane * (j + 1), n);
     for (const p of row) plats.push(p);
     const safe = row.filter(p => 'nbq'.includes(p.type));
     if (safe.length) maybeItem(safe[Math.floor(rngP() * safe.length)]);
@@ -1990,6 +2068,8 @@ function stepVertical(dt) {
     if (p.squish > 0) p.squish = Math.max(0, p.squish - dt * 5);
     if (p.type === 'j' && !p.broken && !S.reduced && Math.random() < dt * 0.9 && p.y > camY && p.y < camY + H) pfx(p.x + fx(6, p.w - 6), p.y + 9, { k: 'drop', vx: 0, vy: 10, g: 420, l: .9, s: 1.8, c: '#ffb21f' });
     if (p.type === 'm') { p.x += p.vx * dt; if (p.x < 4 || p.x + p.w > W - 4) { p.vx *= -1; p.x = Math.max(4, Math.min(W - 4 - p.w, p.x)); } }
+    p.py = p.y;
+    if (p.mo && !p.broken && p.fade <= 0) platMove(p);
     if (p.broken) { p.t += dt; p.y += 1200 * dt * p.t; continue; }
     if (p.fade > 0) { p.fade += dt; if (p.fade > 0.35) { p.broken = true; p.t = 1; } continue; }
     if (p.type === 'w') {
@@ -2006,13 +2086,13 @@ function stepVertical(dt) {
     }
     // 6 Ara (istek): ekranın altından çıkıp görünmez olan platforma inilmez (top içinden geçip düşer)
     if (p.y > camY + H - 2) continue;
-    if (P.vy > 0 && prevY + R <= p.y + 2 && P.y + R >= p.y && P.x > p.x - R * 0.7 && P.x < p.x + p.w + R * 0.7) land(p);
+    if (P.vy > 0 && prevY + R <= p.py + 2 && P.y + R >= p.y && P.x > p.x - R * 0.7 && P.x < p.x + p.w + R * 0.7) land(p);
   }
 
   // eşyalar (mıknatıs / çekim alanı)
   const pull = hasPow('magnet') ? 170 : 0;
   for (const it of items) {
-    if (it.on && !it.on.broken) it.x += (it.on.x + it.on.w / 2 - it.x) * Math.min(1, dt * 20);
+    if (it.on && !it.on.broken) { it.x += (it.on.x + it.on.w / 2 - it.x) * Math.min(1, dt * 20); if (it.on.mdy) it.y += it.on.mdy; }
     const dx = P.x - it.x, dy = P.y - it.y, d = Math.hypot(dx, dy) || 1;
     if (pull && d < pull) { it.on = null; it.x += dx / d * 440 * dt; it.y += dy / d * 440 * dt; }
     if (d < R + 13 + upg.reach) collect(it);
@@ -2566,32 +2646,70 @@ function drawStack(c, face, off) {
 /* ---- 6 Ara (istek): ön plan süsleri — kameraya çok yakın, kenardan giren büyük dal/yaprak/yosun/lamba kolu.
    Kameradan 1,45 kat hızlı akar (paralaks), rüzgârla kökünden sallanır, hafif koyu ve yumuşak: oyun katmanının önünde
    derinlik verir ama ekranın en çok ~%38'ine girer, ortayı kapatmaz. */
-const FG = {};
-for (const k of ['orman', 'col', 'deniz', 'sehir']) {
-  const im = new Image();
-  im.onload = () => {                                   // bir kez koyulaştırılıp yumuşatılmış kopya (her karede filtre yok)
-    const c = document.createElement('canvas'), sc = Math.min(1, 700 / im.naturalWidth);
-    c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
-    const x = c.getContext('2d');
-    try { x.filter = 'blur(1.2px)'; } catch {}
-    x.drawImage(im, 0, 0, c.width, c.height); x.filter = 'none';
-    x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(14,10,34,.3)'; x.fillRect(0, 0, c.width, c.height);
-    FG[k] = c;
-  };
-  im.src = `fg/${k}.png`;
+/* ---- ön plan (2.5D) objeleri: her dünyanın kendi çeşitli havuzu (fg/<dünya><n>.png, 0 = <dünya>.png) ----
+   Kural (istek): bir objeyi bir bölümün bir kenarında en çok 1 kez kullan; sırayla bir sol bir sağ; ekranda en çok 2 obje,
+   aralarında geniş boşluk. Bölüm = havuz uzunluğu kadar yuva; her bölüm havuzun tohumlu karışık sırasıdır (her obje
+   bölümde tam bir kez), bölüm sınırında aynı obje art arda gelmez. Yalnız seçili dünyanın görselleri bellekte tutulur. */
+const FG_N = { orman: 12, col: 13, deniz: 13, sehir: 12 };
+const FG = { w: '', list: [], salt: 0, gen: 0 };
+function fgLoad(wid) {
+  if (FG.w === wid) return;
+  FG.w = wid; FG.list = []; FG.salt = Object.keys(FG_N).indexOf(wid) + 1;
+  const n = FG_N[wid] || 0, gen = ++FG.gen;                // nesil: A→B→A'da eski A yüklemesi yeni listeye yazmasın
+  for (let k = 0; k < n; k++) {
+    const im = new Image(), slot = k, src = `fg/${wid}${k ? k : ''}.png`;
+    let tries = 0;
+    im.onerror = () => { if (FG.gen === gen && ++tries <= 2) setTimeout(() => { if (FG.gen === gen) im.src = src + '?r=' + tries; }, 1500 * tries); };
+    im.onload = () => {                                   // bir kez koyulaştırılıp yumuşatılmış kopya (her karede filtre yok)
+      if (FG.gen !== gen) return;
+      const c = document.createElement('canvas'), sc = Math.min(1, 520 / im.naturalWidth);
+      c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+      const x = c.getContext('2d');
+      try { x.filter = 'blur(1.2px)'; } catch {}
+      x.drawImage(im, 0, 0, c.width, c.height); x.filter = 'none';
+      x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(14,10,34,.3)'; x.fillRect(0, 0, c.width, c.height);
+      FG.list[slot] = c;
+    };
+    im.src = src;
+  }
 }
 const hsh = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+const FG_PERM = new Map();
+function fgPerm(sec, n, salt = FG.salt) {                  // bölümün tohumlu karışık sırası (her dünyanın kendi sırası)
+  const K = s => (salt * 4096 + s) * 64 + n;
+  let p = FG_PERM.get(K(sec)); if (p) return p;
+  let s = sec; while (s > 0 && !FG_PERM.has(K(s - 1))) s--;   // özyineleme yok: en yakın bilinen bölümden yukarı doğru üret
+  for (; s <= sec; s++) {
+    p = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(hsh(s * 31 + i, 7 + salt * 13) * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    if (s > 0 && n > 3) {                                  // sınırda: önceki bölümün son 3 objesi bu bölümün ilk 3 yuvasına gelmez
+      const m = Math.min(3, n >> 1), tail = FG_PERM.get(K(s - 1)).slice(n - m);
+      for (let t = 0; t < m; t++) if (tail.includes(p[t])) {
+        for (let j = m; j < n; j++) if (!tail.includes(p[j])) { [p[t], p[j]] = [p[j], p[t]]; break; }
+      }
+    }
+    FG_PERM.set(K(s), p);
+    if (FG_PERM.size > 200) FG_PERM.delete(FG_PERM.keys().next().value);   // en eskiyi at (hepsini silme)
+  }
+  return p;
+}
 const FGC = { t: 0, last: 0 };                                       // ön plan salınım saati: duraklatınca durur
 function drawFG(real) {
-  if (state === 'menu' || !FG[WORLD.id]) return;
+  if (state === 'menu') return;
+  fgLoad(WORLD.id);
+  const n = FG_N[WORLD.id] || 0; if (!n) return;
   if (state !== 'paused') FGC.t += Math.min(0.05, Math.max(0, real - (FGC.last || real)));
   FGC.last = real; const now = FGC.t;
-  const im = FG[WORLD.id], PAR = 1.45, SP = 560, base = -camY * PAR;
+  // yuva aralığı 0,8 ekran: obje yüksekliği ≤ 0,36 ekran olduğundan ekranda aynı anda en çok 2 obje, aralarında boşluk
+  const PAR = 1.45, SP = H * 0.8, base = -camY * PAR;
   const i0 = Math.max(1, Math.floor((base - H) / SP)), i1 = Math.floor((base + 2 * H) / SP);
   for (let i = i0; i <= i1; i++) {
-    if (hsh(i, 1) < 0.3) continue;                                     // ara ara boşluk
-    const left = hsh(i, 2) < 0.5, w = W * (0.78 + 0.18 * hsh(i, 3)), h = w * im.height / im.width;
-    const vis = W * (0.27 + 0.11 * hsh(i, 4)), y = base - i * SP;
+    if (hsh(i >> 1, 1) < 0.2) continue;                                // ara ara boşluk: sol+sağ çifti birlikte atlanır, sıra hep sol-sağ
+    const im = FG.list[fgPerm(Math.floor(i / n), n)[i % n]]; if (!im) continue;
+    const left = i % 2 === 0;                                          // bir sol bir sağ
+    let w = W * (0.74 + 0.16 * hsh(i, 3)), h = w * im.height / im.width;
+    if (h > H * 0.36) { h = H * 0.36; w = h * im.width / im.height; }
+    const vis = Math.min(w, W * (0.3 + 0.1 * hsh(i, 4))), y = base - i * SP + SP * 0.08 * (hsh(i, 5) - 0.5);
     if (y < -h || y > H + h) continue;
     const sway = S.reduced ? 0 : 0.03 * Math.sin(now * 1.05 + i * 1.7) + 0.012 * Math.sin(now * 2.6 + i * 3.1);
     ctx.save(); ctx.globalAlpha = 0.94;
@@ -3226,8 +3344,8 @@ function countBadge(k, cls) {
 }
 function showCount() {
   const n = Math.ceil(countT);
-  if (n > 0 && n !== countShown) { countShown = n; countBadge('c' + Math.min(3, n), 'n'); }
-  else if (n <= 0 && countShown) { countShown = 0; countBadge('go', 'go'); countTO = setTimeout(() => { $('count').style.display = 'none'; }, 600); }
+  if (n > 0 && n !== countShown) { countShown = n; countBadge('c' + Math.min(3, n), 'n'); SFX.tick(); }
+  else if (n <= 0 && countShown) { countShown = 0; countBadge('go', 'go'); SFX.go(); countTO = setTimeout(() => { $('count').style.display = 'none'; }, 600); }
 }
 
 /* =====================================================================
@@ -3388,6 +3506,7 @@ function endRun(reason) {
   } else {
     title = reason === 'retire' ? t('retired') : reason === 'fall' ? t('fell') : reason === 'pop' ? t('popped') : t('dead'); big = m + ' m';
     if (mode === 'endless') { if (m > S.best) { S.best = m; sub = t('newRec'); saveGhost(); } }
+    if (sub) SFX.record(); else if (reason !== 'retire') setTimeout(() => { if (state === 'over') SFX.over(); }, 350);
   }
   if (mode === 'endless' && score > S.bestScore) S.bestScore = score;
   if (mode === 'endless') { S.hist.push(m); if (S.hist.length > 10) S.hist.splice(0, S.hist.length - 10); }
@@ -3718,11 +3837,10 @@ function renderDuel() {
   for (const p of list) {
     const b = document.createElement('button'), wait = duel.inv && duel.inv.id === p.id;
     b.className = 'dRowP' + (wait ? ' wait' : ''); b.dataset.go = 'invite'; b.dataset.id = p.id;
-    const cv = document.createElement('canvas'); cv.width = cv.height = 96; drawMini(cv, p.ch, 'happy');
     const nm = document.createElement('span'); nm.className = 'pn'; nm.textContent = p.nick;
     const sm = document.createElement('small'); sm.textContent = '● ' + t('dIn'); nm.appendChild(sm);
     const em = document.createElement('em'); em.textContent = wait ? t('duelWait') : t('dRace');
-    b.append(cv, nm, em); el.appendChild(b);
+    b.append(nm, em); el.appendChild(b);
   }
 }
 // adla davet: aynı ağda o ad varsa ona, yoksa o adla bir rakibe
@@ -3979,7 +4097,7 @@ $('tSkin').onclick = () => { const i = S.skins.indexOf(S.skin); S.skin = S.skins
 $('sens').oninput = e => { S.sens = +e.target.value; save(); };
 $('vol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };
 $('vol').onchange = () => SFX.coin();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (state === 'play' || state === 'count') togglePause(); flushTime(); });
+document.addEventListener('visibilitychange', () => { if (ac) { try { document.hidden ? ac.suspend() : S.sound && ac.resume().catch(() => {}); } catch {} } if (!document.hidden) return; if (state === 'play' || state === 'count') togglePause(); flushTime(); });
 addEventListener('pagehide', flushTime);
 
 /* =====================================================================
@@ -4059,7 +4177,7 @@ const LOGO = (() => {
   requestAnimationFrame(frame);
   return { L, step };
 })();
-window.__zz = { LOGO, BG, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
+window.__zz = { LOGO, BG, FG, FG_N, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
   bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };
