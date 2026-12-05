@@ -45,6 +45,9 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   HttpServer? _server;
   bool _ready = false;
   // yerel ağ yarışı (Bonjour + TCP): oyun HoptopApp kanalından {net:...} komutlarıyla sürer
+  // 1.3.4: iOS'ta 1.3.3 TestFlight'ta çöktü, kayıt yok; en güçlü şüpheli Bonjour (nsd). Neden kesinleşene dek
+  // yerel ağ yarışı yalnız Android'de açık (iOS'ta hiç başlatılmaz, oyun eş listesini boş görür).
+  static final bool _lanOk = !Platform.isIOS;
   late final LanNet _net = LanNet((js) => _web?.runJavaScript(js) ?? Future<void>.value());
 
   @override
@@ -130,7 +133,10 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     } catch (_) {
       return;
     }
-    if (j['net'] is String) return _net.handle(j);
+    if (j['net'] is String) {
+      if (_lanOk) _net.handle(j);
+      return;
+    }
     final h = j['haptic'];
     if (h is String) return _haptic(h);
     final url = j['open'];
@@ -190,7 +196,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState s) {
     // Arka plana geçince oyunun kendi duraklatması çalışsın (visibilitychange).
     if (s == AppLifecycleState.paused) {
-      _net.handle({'net': 'off'});   // arka planda ağda görünme; oyun öne gelince yeniden açar
+      if (_lanOk) _net.handle({'net': 'off'});   // arka planda ağda görünme; oyun öne gelince yeniden açar
       _web?.runJavaScript("try{document.dispatchEvent(new Event('visibilitychange'))}catch(e){}");
     }
     // iOS askıdaki uygulamanın dinleme soketini geri alabilir (Apple TN2277): dönüşte sunucu ölü kalır,
@@ -236,7 +242,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _server?.close(force: true);
-    _net.off();
+    if (_lanOk) _net.off();
     super.dispose();
   }
 
