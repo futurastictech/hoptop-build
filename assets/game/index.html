@@ -21,9 +21,6 @@
     pointer-events: none; text-align: center; transform-origin: top center; }
   .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); overflow: hidden; margin-bottom: 8px; }
   .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#ffd34d,#ff7a59); border-radius: 3px; }
-  .hp { position: absolute; left: 14px; top: calc(env(safe-area-inset-top) + 24px); width: 104px; text-align: left; font-size: 11px; font-weight: 700; }
-  .hp .frame { margin-top: 3px; padding: 2px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.55); background: rgba(0,0,0,.45); }
-  .hp .frame i { display: block; height: 6px; border-radius: 3px; width: 100%; background: linear-gradient(90deg,#ff4d6a,#ff9a7a); transition: width .2s ease-out; }
   .m { font-size: 30px; font-weight: 800; letter-spacing: .5px; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
   .sub { font-size: 12px; opacity: .8; margin-top: 2px; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
   .t { font-size: 16px; font-weight: 700; color: #ffd34d; margin-top: 4px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
@@ -247,6 +244,35 @@
   #menu { justify-content: space-between; gap: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(6,4,22,.62) 0%, rgba(6,4,22,0) 26%, rgba(6,4,22,0) 50%, rgba(6,4,22,.86) 74%, rgba(6,4,22,.95)); }
   #menu > * { pointer-events: auto; margin: 0; }
+  /* 1.3.2: menü = oyunun başlangıç anı. Boş yere dokun → başla, sağa/sola kaydır → mekân */
+  #menu { isolation: isolate; background: none; }
+  #menu::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .45s ease;
+    background: linear-gradient(180deg, rgba(6,4,22,.62) 0%, rgba(6,4,22,0) 26%, rgba(6,4,22,0) 56%, rgba(6,4,22,.8) 80%, rgba(6,4,22,.92)); }
+  #menu .mbot, #menu .mtop { pointer-events: none; transition: transform .5s cubic-bezier(.55,0,.2,1), opacity .4s ease; }
+  #menu .nav, #menu .warr { pointer-events: auto; }
+  #menu.go::before { opacity: 0; }
+  #menu.go .mtop { transform: translateY(-140%); opacity: 0; }
+  #menu.go .mbot { transform: translateY(140%); opacity: 0; }
+  .tapgo { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .wsel { display: flex; align-items: center; gap: 16px; }
+  #wName { min-width: 120px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .24em; color: #ffe9a8; text-shadow: 0 1px 5px rgba(0,0,0,.7); }
+  .warr { width: 38px; height: 38px; border-radius: 50%; border: 0; color: #fff; font-size: 22px; line-height: 1; padding-bottom: 3px;
+    background: rgba(8,6,26,.45); box-shadow: inset 0 0 0 1px var(--line); }
+  .warr:active { transform: scale(.92); }
+  .wdots { display: flex; gap: 6px; }
+  .wdots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.35); transition: width .3s ease, background .3s ease; }
+  .wdots i.on { width: 18px; background: #fff; }
+  .tapTxt { margin-top: 10px; font-size: 17px; font-weight: 600; letter-spacing: .14em; color: rgba(255,255,255,.92);
+    text-shadow: 0 1px 8px rgba(0,0,0,.7); animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+  .hud.enter, #pauseBtn.enter { animation: hudIn .55s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes hudIn { from { transform: translateY(-160%); opacity: 0; } }
+  body.reduced .tapTxt, body.reduced .hud.enter, body.reduced #pauseBtn.enter { animation: none; }
+  body.reduced #menu .mbot, body.reduced #menu .mtop { transition: none; }
+  .prow { width: 100%; max-width: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .prow .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; height: 54px; padding: 0 8px; line-height: 1.1; text-align: center; }
+  .prow .btn img { width: 28px; height: 28px; }
+  .prow .btn svg { width: 22px; height: 22px; fill: currentColor; }
   .mtop { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .logo { width: min(86%, 340px); height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); animation: logoBob 3.4s ease-in-out infinite; }
   @keyframes logoBob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-6px) rotate(1.2deg); } }
@@ -275,10 +301,31 @@
   .mode:active, .nav button:active, .lnk:active { transform: translateY(3px) scale(.97); }
   .pocket { font-size: 12px; text-align: center; color: #d8ccff; min-height: 0; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
   .pocket img { width: 22px; height: 22px; vertical-align: middle; }
-  .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  /* 1.3.2 karakter mağazası */
+  .bank { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 14px; border-radius: 99px; background: rgba(0,0,0,.35);
+    box-shadow: inset 0 0 0 1px var(--line); font-size: 18px; color: #ffd34d; }
+  .bank img { width: 22px; height: 22px; }
+  .cgrid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 6px; }
+  .ccard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 9px; border: 0; border-radius: 16px;
+    color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1px var(--line);
+    font: inherit; transition: transform .12s ease; }
+  .ccard:active { transform: scale(.96); }
+  .ccard canvas { position: static; width: 78px; height: 78px; }
+  .ccard b { font-size: 13px; }
+  .ccard small { display: flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; color: #ffd34d; min-height: 18px; }
+  .ccard small img { width: 15px; height: 15px; }
+  .ccard.sel { box-shadow: inset 0 0 0 2px #ffd34d, 0 0 18px rgba(255,211,77,.35); }
+  .ccard.sel small, .ccard.own small { color: #b9f5c6; }
+  .ccard.poor canvas { filter: saturate(.35) brightness(.75); }
+  .ccard.poor small { color: rgba(255,211,77,.6); }
+  .ccard.nope { animation: nope .35s ease; }
+  @keyframes nope { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  .ccard.got { animation: got .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes got { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
   .nav button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: #fff; font-size: 11.5px; font-weight: 800;
-    padding: 4px 0; transition: transform .08s ease-out; }
-  .nav img { width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+    height: 66px; padding: 4px 0; white-space: nowrap; transition: transform .08s ease-out; }
+  .nav img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
 
   /* ---------- Dükkân ---------- */
   /* 1.2.1: başlık yukarıda ve ferah; cepteki 3 beceri yuvası ekranın en büyük öğesi; alt düğmeler yan yana */
@@ -382,7 +429,6 @@
     <div class="t" id="timer">0:00.00</div>
     <div class="combo" id="combo"></div>
     <div class="cmeter" id="cmeter"><i id="cbar"></i></div>
-    <div class="hp"><span id="hpTxt">HP 1000</span><div class="frame"><i id="hpBar"></i></div></div>
     <div class="coins"><img src="icons/coin.png" alt=""><span id="coins">0</span></div>
     <div id="buffs"></div>
   </div>
@@ -401,10 +447,15 @@
       </div>
     </div>
     <div class="mbot">
-      <button class="play" data-go="endless"><img src="icons/m_race.png" alt=""><b data-t="start"></b></button>
+      <div class="tapgo">
+        <div class="wsel"><button class="warr" data-go="wprev" aria-label="‹">‹</button><span id="wName"></span><button class="warr" data-go="wnext" aria-label="›">›</button></div>
+        <div class="wdots" id="wDots"></div>
+        <div class="tapTxt" data-t="tapStart"></div>
+      </div>
       <nav class="nav">
+        <button data-go="store"><img src="icons/shop.png" alt=""><span data-t="store"></span></button>
         <button data-go="records"><img src="icons/m_records.png" alt=""><span data-t="records"></span></button>
-        <button data-go="games"><img src="icons/m_games.png" alt=""><span data-t="otherGames"></span></button>
+        <button data-go="games"><img src="icons/m_games.png" alt=""><span data-t="navGames"></span></button>
         <button data-go="settings"><img src="icons/m_settings.png" alt=""><span data-t="settings"></span></button>
       </nav>
     </div>
@@ -412,15 +463,16 @@
 
   <div class="screen" id="pause">
     <h2 data-t="paused"></h2>
-    <button class="btn" data-go="resume" data-t="resume"></button>
-    <button class="btn ghost" data-go="restart" data-t="restart"></button>
-    <button class="btn ghost" data-go="askquit" data-t="toMenu"></button>
+    <div class="prow">
+      <button class="btn ghost" data-go="askquit"><img src="icons/ov_home.png" alt=""><span data-t="toMenu"></span></button>
+      <button class="btn" data-go="resume"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-t="resume"></span></button>
+    </div>
   </div>
 
   <div class="screen" id="confirm">
     <h2 data-t="quitQ"></h2>
     <div class="note" data-t="quitNote"></div>
-    <div class="row">
+    <div class="prow">
       <button class="btn ghost" data-go="pauseback" data-t="no"></button>
       <button class="btn" data-go="home" data-t="yesQuit"></button>
     </div>
@@ -477,6 +529,17 @@
     </div>
   </div>
 
+  <div class="screen" id="storeScr">
+    <div class="stx">
+      <div class="stHead"><img src="icons/shop.png" alt=""><h2 data-t="store"></h2></div>
+      <div class="bank"><img src="icons/coin.png" alt=""><b id="bankN"></b></div>
+      <div class="cgrid" id="cgrid"></div>
+      <div class="ovAct">
+        <button class="ovLink" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back"></span></button>
+      </div>
+    </div>
+  </div>
+
   <div class="screen" id="gamesScr">
     <div class="gsTop"><h2 data-t="gTitle"></h2><button class="gsX" data-go="gamesback" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="gsGrid" id="gsGrid"></div>
@@ -504,9 +567,9 @@
       <button class="lnk" data-go="support"><img src="icons/m_settings.png" alt=""><span data-t="support"></span><i>›</i></button>
       <button class="lnk" data-go="privacy"><img src="icons/g_pshield.png" alt=""><span data-t="privacy"></span><i>›</i></button>
     </div>
-    <div class="row">
-      <button class="btn ghost small" data-go="resetrec" id="resetBtn" data-t="resetRec"></button>
-      <button class="btn small" data-go="home" data-t="back"></button>
+    <div class="prow">
+      <button class="btn ghost" data-go="resetrec" id="resetBtn" data-t="resetRec"></button>
+      <button class="btn" data-go="home" data-t="back"></button>
     </div>
     <div class="ver" id="ver"></div>
   </div>
@@ -534,6 +597,10 @@ if (!S.st.types) S.st.types = {};
 if (!S.daily) S.daily = { d: '', list: [] };
 if (!S.ghosts) S.ghosts = {};
 if (!S.skins) S.skins = ['classic'];
+if (!Array.isArray(S.chars)) S.chars = ['top'];
+S.chars = S.chars.filter(x => typeof x === 'string'); if (!S.chars.includes('top')) S.chars.unshift('top');
+if (typeof S.char !== 'string' || !S.chars.includes(S.char)) S.char = 'top';
+if (typeof S.bank !== 'number' || !isFinite(S.bank) || S.bank < 0) S.bank = Math.max(0, +S.st.coins || 0);      // 1.3.2: kalıcı altın kasası (eski oyunculara toplanan altın hediye)
 if (!S.titles) S.titles = [];
 if (!S.seenT) S.seenT = [];
 if (!(S.wn >= 0)) S.wn = 0;                     // 1.3.1: sıradaki dünya
@@ -547,13 +614,15 @@ const TX = {
   tr: {
     start: 'BAŞLA', bestHeight: 'En yüksek tırmanış', st_bestScore: 'En iyi skor', race1000: '1000 m Yarışı', race2000: '2000 m', endless: 'Sonsuz Tırmanış', daily: 'Günün Parkuru · {d}',
     records: 'Rekorlar', stats: 'İstatistik', settings: 'Ayarlar', testBuild: '',
-    endlessShort: 'Sonsuz', dailyShort: 'Günün Parkuru', otherGames: 'Diğer Oyunlar', rateUs: 'Puan ver',
+    endlessShort: 'Sonsuz', dailyShort: 'Günün Parkuru', otherGames: 'Diğer Oyunlar', navGames: 'Oyunlar', rateUs: 'Puan ver',
     support: 'Destek', privacy: 'Gizlilik', sureQ: 'Emin misin?', play: 'Oyna', bestAt: 'En iyi {v}', firstRun: 'İlk tırmanışın',
     shopHint: 'Dokun ve al. Beceriler <b>3 yuvaya</b> takılır.', cantAfford: '{n} altın daha lazım', slotFull: '3 güç dolu',
     tagPassive: 'PASİF', tagItem: 'EŞYA',
     ss_dj: '+3 hava zıplaması', ss_shield: '4 sn hasarsız', ss_charge: 'Bas-tut, uç', ss_dash: 'Yana atıl',
     ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
     ss_heal: '+300 can', ss_pshield: 'Sonraki tura',
+    store: 'Mağaza', ch_top: 'Hoptop', ch_damla: 'Damla', ch_jole: 'Jöle', ch_yildiz: 'Yıldız', ch_bulut: 'Pofuduk', ch_cilek: 'Çilek', ch_ahtapot: 'Ahtapot', ch_buz: 'Buzi', ch_kaktus: 'Kaktüs', choose: 'Seç', chosen: 'Seçili', needCoins: '{n} eksik',
+    tapStart: 'Başlamak için dokun', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Altınları daha uzaktan toplarsın', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %25 daha uzun sürer',
     paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Turu bitir', toMenu: 'Ana menü',
     quitQ: 'Çıkmak istiyor musun?', quitNote: 'Bu tırmanış kaydedilmez.', no: 'Vazgeç', yesQuit: 'Çık',
     shop: 'Dükkân', leaveShop: 'Devam et', coins: '● {n} altın', buy: 'Al', owned: 'Takılı', full: 'Yer yok', bought: 'Alındı',
@@ -596,12 +665,8 @@ const TX = {
     passive: 'PASİF',
     i_heart: '+{n} can', i_shield: 'Kalkan!', i_crystal: '+1 çift zıplama', i_feather: 'Süzülme!', i_magnet: 'Mıknatıs!',
     i_mult: 'Skor ×{n}!', i_freeze: 'Zaman durdu!', i_extender: 'Geniş platformlar!', i_lucky: 'Şanslı para!',
-    u_hp: 'Can +100', u_hp_d: 'En yüksek can 100 artar, 100 can dolar',
     u_bounce: 'Güçlü yaylar', u_bounce_d: 'Zıplamalar %6 daha yüksek',
-    u_magnet: 'Çekim alanı', u_magnet_d: 'Altınlar ve eşyalar uzaktan sana gelir',
-    u_cdr: 'Hızlı beceriler', u_cdr_d: 'Beceri bekleme süreleri %20 kısalır',
     u_coin: 'Altın yağmuru', u_coin_d: 'Her altın 2 sayılır',
-    u_armor: 'Zırh', u_armor_d: 'Alınan hasar %20 azalır',
     skin_classic: 'Klasik', skin_mint: 'Nane', skin_rose: 'Gül', skin_nebula: 'Nebula', skin_gold: 'Altın',
     title1: 'Çatı Katı Kaşifi', title2: 'Bulut Avcısı', title3: 'Yörünge Gezgini', title4: 'Yıldız Tozu', title5: 'Gezegen Atlayan',
     pt_n: 'Taş', pt_b: 'Hızlandırıcı', pt_c: 'Kırılgan', pt_m: 'Hareketli', pt_p: 'Yay', pt_i: 'Buz', pt_a: 'Mıknatıs',
@@ -610,13 +675,15 @@ const TX = {
   en: {
     start: 'START', bestHeight: 'Highest climb', st_bestScore: 'Best score', race1000: '1000 m Race', race2000: '2000 m', endless: 'Endless Climb', daily: 'Daily Run · {d}',
     records: 'Records', stats: 'Stats', settings: 'Settings', testBuild: '',
-    endlessShort: 'Endless', dailyShort: 'Daily Run', otherGames: 'More Games', rateUs: 'Rate us',
+    endlessShort: 'Endless', dailyShort: 'Daily Run', otherGames: 'More Games', navGames: 'Games', rateUs: 'Rate us',
     support: 'Support', privacy: 'Privacy', sureQ: 'Are you sure?', play: 'Play', bestAt: 'Best {v}', firstRun: 'Your first climb',
     shopHint: 'Tap to buy. Skills fit in <b>3 slots</b>.', cantAfford: 'Need {n} more coins', slotFull: '3 powers full',
     tagPassive: 'PASSIVE', tagItem: 'ITEM',
     ss_dj: '+3 air jumps', ss_shield: '4 s no damage', ss_charge: 'Hold, then soar', ss_dash: 'Side burst',
     ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
     ss_heal: '+300 HP', ss_pshield: 'For next run',
+    store: 'Store', ch_top: 'Hoptop', ch_damla: 'Droplet', ch_jole: 'Jelly', ch_yildiz: 'Star', ch_bulut: 'Puff', ch_cilek: 'Berry', ch_ahtapot: 'Octo', ch_buz: 'Icy', ch_kaktus: 'Cactus', choose: 'Select', chosen: 'Selected', needCoins: '{n} short',
+    tapStart: 'Tap to start', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Collect coins from further away', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 25% longer',
     paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'End run', toMenu: 'Main menu',
     quitQ: 'Quit this run?', quitNote: 'This climb will not be saved.', no: 'Never mind', yesQuit: 'Quit',
     shop: 'Shop', leaveShop: 'Keep going', coins: '● {n} coins', buy: 'Buy', owned: 'Equipped', full: 'No slot', bought: 'Bought',
@@ -659,12 +726,8 @@ const TX = {
     passive: 'PASSIVE',
     i_heart: '+{n} HP', i_shield: 'Shield!', i_crystal: '+1 double jump', i_feather: 'Slow fall!', i_magnet: 'Magnet!',
     i_mult: 'Score ×{n}!', i_freeze: 'Time stopped!', i_extender: 'Wide platforms!', i_lucky: 'Lucky coin!',
-    u_hp: 'HP +100', u_hp_d: 'Max HP +100 and heal 100',
     u_bounce: 'Strong springs', u_bounce_d: 'Bounces 6% higher',
-    u_magnet: 'Pull field', u_magnet_d: 'Coins and items come to you from afar',
-    u_cdr: 'Quick skills', u_cdr_d: 'Skill cooldowns 20% shorter',
     u_coin: 'Coin rain', u_coin_d: 'Every coin counts twice',
-    u_armor: 'Armour', u_armor_d: 'Take 20% less damage',
     skin_classic: 'Classic', skin_mint: 'Mint', skin_rose: 'Rose', skin_nebula: 'Nebula', skin_gold: 'Gold',
     title1: 'Rooftop Explorer', title2: 'Cloud Hunter', title3: 'Orbit Wanderer', title4: 'Stardust', title5: 'Planet Hopper',
     pt_n: 'Stone', pt_b: 'Booster', pt_c: 'Fragile', pt_m: 'Moving', pt_p: 'Spring', pt_i: 'Ice', pt_a: 'Magnet',
@@ -757,6 +820,7 @@ const SFX = {
   perfect: n => tone(660 * (1 + Math.min(0.8, n * 0.1)), 0.12, 'triangle', 0.14, 1400),
   spring: () => tone(420, 0.2, 'triangle', 0.18, 900),
   hurt: () => tone(180, 0.25, 'sawtooth', 0.12, 70),
+  pop: () => { tone(1700, 0.035, 'square', 0.16, 260); tone(230, 0.18, 'sawtooth', 0.11, 45, 0.015); tone(900, 0.06, 'triangle', 0.08, 2200, 0.01); },
   pickup: () => { tone(880, 0.07, 'square', 0.07, 1300); tone(1320, 0.08, 'square', 0.06, 1800, 0.06); },
   coin: () => tone(1200, 0.05, 'square', 0.05, 1500),
   combo: () => [523, 659, 784].forEach((f, i) => tone(f, 0.09, 'triangle', 0.12, f * 1.02, i * 0.07)),
@@ -819,7 +883,7 @@ function openUrl(u) {
 function openLink(k) {
   const u = LINKS[k]; if (!u) return; return openUrl(u);
 }
-const VERSION = '1.3.1';
+const VERSION = '1.3.2';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
@@ -835,7 +899,7 @@ function wpick(table, r) { let s = 0; for (const k in table) s += table[k]; let 
    7. SABİTLER
    ===================================================================== */
 const G = 1500, JUMP = 760, PX_PER_M = 10, R = 12;
-const BASE_HP = 1000, SPIKE_DMG = 110, SHOP_EVERY = 600, UPG_EVERY = 500, MAX_SLOTS = 3;
+const SHOP_EVERY = 600, UPG_EVERY = 500, MAX_SLOTS = 3;
 const PERFECT_BUF = 0.14, COYOTE = 0.08;
 // platform türleri: f = zıplama çarpanı
 const PT = {
@@ -857,9 +921,40 @@ const POW = {
 };
 const ITEM_COL = { heart: '#ff6b7a', shield: '#7fd0ff', magnet: '#ff9a5c', feather: '#ffffff', spring: '#5dff9a' };
 const ITEM_GLYPH = { heart: '♥', shield: '◈', magnet: '⊂', feather: '☁', spring: '↟' };
+// 1.3.2: mağaza karakterleri (ChatGPT, yüzsüz gövde; yüz kodla bindirilir → göz kırpar, bakar, ifade değiştirir)
+// fy: yüz merkezinin görselin tepesinden oranı, fs: yüz ölçeği, c: patlama/iz renkleri
+const CHARS = [
+  { id: 'top', price: 0 },
+  { id: 'damla', price: 150, fy: 0.58, fs: 1.05, c: ['#c8ecff', '#2b9cff'] },
+  { id: 'jole', price: 250, fy: 0.45, fs: 1.15, c: ['#eaffc0', '#5fd12e'] },
+  { id: 'yildiz', price: 400, fy: 0.47, fs: 1.0, c: ['#f0dcff', '#9a5cff'] },
+  { id: 'bulut', price: 550, fy: 0.43, fs: 1.15, c: ['#ffffff', '#ffb8d4'] },
+  { id: 'cilek', price: 700, fy: 0.55, fs: 1.05, c: ['#ffd6d6', '#e8323c'] },
+  { id: 'ahtapot', price: 900, fy: 0.4, fs: 1.15, c: ['#ffe2b8', '#ff8a1f'] },
+  { id: 'buz', price: 1100, fy: 0.5, fs: 1.15, c: ['#ffffff', '#7fd6ff'] },
+  { id: 'kaktus', price: 1300, fy: 0.56, fs: 1.1, c: ['#ffd0e6', '#4fc21a'] }
+];
+const CHIMG = {};
+for (const ch of CHARS) if (ch.id !== 'top') { const im = new Image(); im.onload = () => { const e = document.getElementById('storeScr'); if (e && e.classList.contains('on')) renderStore(); }; im.src = `chars/${ch.id}.png`; CHIMG[ch.id] = im; }
+const CH_SZ = 34;                                   // görsel boyu (top çapı 24); ayaklar topun alt noktasında
+const curChar = () => CHARS.find(c => c.id === S.char) || CHARS[0];
+const isSprite = ch => { const im = CHIMG[ch.id]; return !!(im && im.complete && im.naturalWidth); };
+const charCols = () => curChar().c || SKINS[S.skin] || SKINS.classic;
+// gövde + yüz (top merkezi 0,0; R birimi). o: drawFace'in yüz durumu (yoksa oyundaki BODY)
+function drawBody(c, ch, o) {
+  if (isSprite(ch)) {
+    c.drawImage(CHIMG[ch.id], -CH_SZ / 2, R - CH_SZ, CH_SZ, CH_SZ);
+    c.save(); c.translate(0, R - CH_SZ + ch.fy * CH_SZ - 1); c.scale(ch.fs, ch.fs); drawFace(c, o); c.restore();
+  } else {
+    const [c1, c2] = ch.c || SKINS[S.skin] || SKINS.classic;
+    const g = c.createRadialGradient(-4, -5, 2, 0, 0, R + 2); g.addColorStop(0, c1); g.addColorStop(1, c2);
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill();
+    drawFace(c, o);
+  }
+}
 const SKINS = { classic: ['#fff3a8', '#ffb52e'], mint: ['#d8fff0', '#2fcf94'], rose: ['#ffe0ea', '#ff5c8e'], nebula: ['#ecdfff', '#8a5cff'], gold: ['#fff8d6', '#e0a400'] };
 const SKIN_ORDER = ['classic', 'mint', 'rose', 'nebula', 'gold'];
-const UPGRADES = ['hp', 'bounce', 'coin', 'armor'];
+const UPGRADES = ['bounce', 'coin', 'magnet', 'cdr'];   // 1.3.2: can sistemi kalktı (can, zırh yok)
 
 // zorluk eğrisi (h: metre). 1.3.0: sıralar daha seyrek ve sade (çoğu sırada 1-2 platform).
 // Boşluk üst sınırı en zayıf zıplamanın (su ×0,93 → ~166 px) altında kalır.
@@ -880,7 +975,7 @@ function diffAt(h) {
 let mode = 'endless', GOALM = 1000, state = 'menu';
 let P, plats, items, parts, popups, waves, trail, camY, maxY, topGen, elapsed, gt, countT, playT = 0;
 function flushTime() { if (playT > 0) { S.st.time = (S.st.time || 0) + playT; playT = 0; save(); } }   // toplam oyun süresi (sn)
-let hp, maxHp, combo, comboT, bestCombo, score, coins, pows, iframes, hurtT, lastLandY;
+let popT = 0, camIntro = 0, combo, comboT, bestCombo, score, coins, pows, iframes, hurtT, lastLandY;
 let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapBuf, lastLandT, lastLandV, landedPerfect;
 let upg, shakeA, freezeT, ghostRec, ghostPlay, runTypes;
 
@@ -895,8 +990,8 @@ function reset() {
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
   items = []; parts = []; popups = []; waves = []; trail = [];
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
-  upg = { bounce: 1, coin: 1, armor: 1 };
-  maxHp = BASE_HP; hp = maxHp; combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0;
+  upg = { bounce: 1, coin: 1, reach: 0, pow: 1 };
+  combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0;
   pows = []; iframes = 0; hurtT = 0; lastLandY = 0; chain = 0; perfects = 0; bounces = 0;
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true;
   nextMilestone = 100; nextShopM = SHOP_EVERY; nextUpgM = UPG_EVERY; nextCosM = 1000;
@@ -938,7 +1033,7 @@ function maybeItem(p) {
   const r = rngI();
   if (r < 0.36) items.push({ type: 'coin', x: p.x + p.w / 2, y: p.y - 24, on: p, bob: fx(0, 6) });
   else if (r < 0.41) {
-    const tb = { heart: 2, shield: 1.2, magnet: 1.2, feather: 1.1, spring: 1.1 };
+    const tb = { shield: 1.2, magnet: 1.2, feather: 1.1, spring: 1.1 };
     items.push({ type: wpick(tb, rngI), x: p.x + p.w / 2, y: p.y - 26, on: p, bob: fx(0, 6) });
   }
 }
@@ -974,6 +1069,7 @@ function genUpTo(yTop) {
 const powOf = id => pows.find(q => q.id === id);
 const hasPow = id => !!powOf(id);
 function addPow(id, n) {                       // false: 3 yuva dolu
+  n = Math.round(n * upg.pow);
   const q = powOf(id);
   const m0 = Math.floor(-maxY / PX_PER_M);
   if (q) { if (POW[id].u === 'm') { q.m0 = m0; q.max = q.left = Math.max(q.left, n); } else { q.left = Math.max(q.left, n); q.max = Math.max(q.max, n); } return true; }
@@ -985,15 +1081,36 @@ function usePow(id, amount) {                  // sayaç düşür; bitince sönm
   q.left -= amount;
   if (q.left <= 0) { pows = pows.filter(x => x !== q); burst(P.x, P.y, POW[id].col, 8); }
 }
-function takeDamage(n, fall) {
-  if (iframes > 0 && !fall) return;
+// 1.3.2: can yok. Diken topu balon gibi patlatır (kalkan varsa bir dikene dayanır).
+function spikeHit() {
+  if (iframes > 0 || state !== 'play') return;
   if (hasPow('shield')) { usePow('shield', 1); popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); iframes = 0.5; mood('wow', 0.6); return; }
-  n = Math.round(n * upg.armor);
-  hp = Math.max(0, hp - n); hurtT = 0.35; iframes = 1; mood('sad', 1.5); combo = 0; comboT = 0; chain = 0;
-  popup(P.x, P.y - 22, t('hurt', { n }), '#ff6b7a'); SFX.hurt(); buzz(60); shake(Math.min(10, 3 + n / 40));
-  if (hp <= 0) endRun('hp');
+  popBall();
 }
-const heal = n => { hp = Math.min(maxHp, hp + n); };
+function popBall() {
+  state = 'pop'; popT = S.reduced ? 0.5 : 0.95; P.popped = true; windOn(false); trail.length = 0;
+  const [c1, c2] = charCols(), n = S.reduced ? 8 : 16;
+  for (let i = 0; i < n; i++) {                   // lastik parçaları: kıvrık şeritler dönerek savrulur
+    const a = i / n * Math.PI * 2 + fx(-0.2, 0.2), v = fx(260, 540);
+    parts.push({ k: 'rub', x: P.x + Math.cos(a) * R * 0.6, y: P.y + Math.sin(a) * R * 0.6, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140,
+      g: 950, dr: 2.4, l: fx(0.7, 1), l0: 1, rot: a + Math.PI / 2, vr: fx(-16, 16), s: fx(5, 9), c: i % 3 ? c2 : c1 });
+  }
+  for (let i = 0; i < 12; i++) { const a = Math.random() * 7, v = fx(420, 760); parts.push({ k: 'spark', x: P.x, y: P.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 0, dr: 7, l: 0.22, c: '#fff' }); }
+  for (let i = 0; i < 4; i++) parts.push({ k: 'puff', x: P.x + fx(-6, 6), y: P.y + fx(-6, 6), vx: fx(-40, 40), vy: fx(-60, 0), g: -40, l: 0.5, l0: 0.5, s: fx(6, 10), c: 'rgba(255,255,255,.75)' });
+  waves.push({ x: P.x, y: P.y, r: 78, t: 0, c: '255,255,255' });
+  popup(P.x, P.y - 28, 'POP!', '#fff');
+  SFX.pop(); buzz([40, 20, 60]); haptic('heavy'); shake(9); mood('sad', 3);
+}
+function popStep(dt) {                            // patlama anı: dünya durur, parçalar uçuşur, sonra bitiş ekranı
+  shakeA *= Math.exp(-dt * 10);
+  for (const q of parts) { q.vy += (q.g ?? 900) * dt; if (q.dr) { const e = Math.exp(-dt * q.dr); q.vx *= e; q.vy *= e; } q.x += q.vx * dt; q.y += q.vy * dt; q.l -= dt; if (q.rot != null) q.rot += q.vr * dt; }
+  parts = parts.filter(q => q.l > 0);
+  for (const q of popups) { q.y -= 40 * dt; q.l -= dt; }
+  popups = popups.filter(q => q.l > 0);
+  for (const w of waves) w.t += dt;
+  waves = waves.filter(w => w.t < 0.45);
+  if ((popT -= dt) <= 0) endRun('pop');
+}
 const scoreMult = () => Math.min(3, 1 + Math.floor(combo / 10) * 0.5);
 const jumpMul = () => Math.min(1.3, upg.bounce * (hasPow('spring') ? 1.18 : 1));   // Codex: toplam bonus en çok +%30
 function shake(a) { if (!S.reduced) shakeA = Math.max(shakeA, a); }
@@ -1037,8 +1154,12 @@ game.addEventListener('pointerup', e => {
   const drag = drags.get(e.pointerId); if (!drag) return;
   drags.delete(e.pointerId);
   const dt = performance.now() - drag.t, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  if (state === 'menu' && dt < 260 && drag.moved < 12 && P.vy > -300) {
-    P.vy = -JUMP * fx(1.05, 1.2); P.sq = 0.4; SFX.spring(); haptic('medium'); burst(P.x, P.y + R, '#ffd34d', 10);
+  if (state === 'menu') {                         // 1.3.2: kaydır (yalnız ana menü açıkken; Ayarlar/Rekorlar üstteyse değil)
+    if (!$('menu').classList.contains('on')) return;
+    // kaydır → mekân değişir, dokun → oyun başlar
+    if (dt < 600 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) switchWorld(dx < 0 ? 1 : -1);
+    else if (dt < 400 && drag.moved < 14 && Math.abs(dy) < 30) goPlay();
+    return;
   }
   if (state === 'play') {
     if (dt < 320 && Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.4) {
@@ -1052,7 +1173,8 @@ addEventListener('keydown', e => {
   if (keys[e.key]) return;
   keys[e.key] = true;
   if (e.key === 'Escape' || e.key === 'p') togglePause();
-  if (e.key === ' ' || e.key === 'ArrowUp') onTap();
+  if (state === 'menu' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return switchWorld(e.key === 'ArrowLeft' ? -1 : 1);
+  if (e.key === ' ' || e.key === 'ArrowUp') { if (state === 'menu') return goPlay(); onTap(); }
   if (e.key === 'ArrowDown' && state === 'play' && gt - lastLandT > 0.08) P.vy = Math.max(P.vy, 950);
   if (P && (e.key === 'ArrowLeft' || e.key === 'a')) P.face = -1;
   if (P && (e.key === 'ArrowRight' || e.key === 'd')) P.face = 1;
@@ -1135,6 +1257,7 @@ function step(dt) {
   faceStep(dt);
   if (state === 'menu') return menuStep(dt);
   if (state === 'count') { countT -= dt; showCount(); if (countT <= 0) { state = 'play'; windOn(true); } }
+  if (state === 'pop') return popStep(dt);
   if (state !== 'play') return;
   if (freezeT > 0) { freezeT -= dt; return; }              // vuruş duraksaması
   gt += dt;
@@ -1205,7 +1328,7 @@ function step(dt) {
     if (it.on && !it.on.broken) it.x += (it.on.x + it.on.w / 2 - it.x) * Math.min(1, dt * 20);
     const dx = P.x - it.x, dy = P.y - it.y, d = Math.hypot(dx, dy) || 1;
     if (pull && d < pull) { it.on = null; it.x += dx / d * 440 * dt; it.y += dy / d * 440 * dt; }
-    if (d < R + 13) collect(it);
+    if (d < R + 13 + upg.reach) collect(it);
   }
   items = items.filter(it => !it.taken && it.y < camY + H + 80);
 
@@ -1222,7 +1345,10 @@ function step(dt) {
 
   // kamera
   const target = P.y - H * 0.42;
-  if (target < camY) camY += (target - camY) * Math.min(1, dt * 8);
+  if (camIntro > 0) {                              // menüden girişte kamera yumuşakça oyun konumuna yükselir
+    camIntro -= dt; const tg = Math.min(target, -H * 0.7);
+    if (tg < camY) camY += (tg - camY) * Math.min(1, dt * 4.5);
+  } else if (target < camY) camY += (target - camY) * Math.min(1, dt * 8);
   genUpTo(camY - 60);
   plats = plats.filter(p => p.y < camY + H + 120);
   // yeni platform türü ilk kez görününce kısa tanıtım (yalnız bir kez, kayıtlı)
@@ -1272,7 +1398,7 @@ function land(p) {
 
   if (p.type === 'c') { p.hp--; SFX.crack(); if (p.hp <= 0) shatter(p, P.x); else splinter(p, P.x, 5); }
   if (p.type === 'd') { p.fade = 0.001; glassBreak(p); }
-  if (p.type === 'x') takeDamage(Math.round(SPIKE_DMG * diffAt(-p.y / PX_PER_M).dmg));
+  if (p.type === 'x') spikeHit();
 
   // kıl payı
   const edge = Math.min(P.x - p.x, p.x + p.w - P.x);
@@ -1281,7 +1407,7 @@ function land(p) {
   // kombo
   if (p.y < lastLandY - 4 && p.type !== 'x') {
     combo++; comboT = 3; bestCombo = Math.max(bestCombo, combo);
-    if ([10, 25, 50, 100, 200].includes(combo)) { banner(t('comboMs', { n: combo })); SFX.combo(); heal(50); buzz(25); shake(3); }
+    if ([10, 25, 50, 100, 200].includes(combo)) { banner(t('comboMs', { n: combo })); SFX.combo(); buzz(25); shake(3); }
   }
   lastLandY = p.y;
   bounces++; runTypes[p.type] = (runTypes[p.type] || 0) + 1;
@@ -1297,7 +1423,6 @@ function collect(it) {
   S.st.pickups++; score += 25; SFX.pickup(); mood('happy', 1); buzz(15); burst(it.x, it.y, ITEM_COL[it.type], 14);
   let label = t('i_' + it.type);
   switch (it.type) {
-    case 'heart': { const n = Math.round(fx(150, 300) / 10) * 10; heal(n); label = t('i_heart', { n }); break; }
     default: if (POW[it.type] && !addPow(it.type, POW[it.type].item)) { label = t('slotFull'); }
   }
   popup(it.x, it.y - 10, label, ITEM_COL[it.type]);
@@ -1388,6 +1513,8 @@ function drawPart(q) {
       if (sp) { const sw = sp.im.width; ctx.drawImage(sp.im, sw * q.u0, 0, Math.max(1, sw * (q.u1 - q.u0)), sp.im.height, -q.w / 2, -q.h / 2, q.w, q.h); }
       else { ctx.fillRect(-q.w / 2, -4, q.w, 8); }
       ctx.restore(); break; }
+    case 'rub': ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.globalAlpha = Math.min(1, q.l / q.l0 * 2.5);
+      ctx.strokeStyle = q.c; ctx.lineCap = 'round'; ctx.lineWidth = q.s * 0.6; ctx.beginPath(); ctx.arc(0, q.s * 0.4, q.s, -2.3, -0.8); ctx.stroke(); ctx.restore(); break;
     case 'stick': ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-q.s, -0.9, q.s * 2, 1.8); ctx.restore(); break;
     case 'snow': ctx.beginPath(); ctx.arc(q.x + Math.sin(q.l * 9) * 2, q.y, q.s, 0, 7); ctx.fill(); break;
     default:
@@ -1466,20 +1593,23 @@ function unlockCosmetic(k) {
 // m: parçanın ekran ortasına geldiği yükseklik (m). Görseller yalnız kamera yaklaşınca yüklenir, geride kalan bırakılır.
 const SKY = [['gok1', 0], ['gok2', 250], ['gok3', 550], ['gok4', 850], ['gok5', 1100], ['gok6', 1300],
   ['uzay1', 1550], ['uzay2', 1950], ['uzay3', 2350], ['uzay4', 2750], ['uzay5', 3150], ['uzay6', 3600]];
+const WSEGS = id => Array.from({ length: 7 }, (_, i) => [`w_${id}${String(i + 1).padStart(2, '0')}`, 0]);   // m: setWorld hesaplar
 const WORLDS = [
-  { id: 'sehir', segs: [['sokak', 0], ['evler', 75], ['apartman', 150], ['yuksek', 225], ['gokdelen', 300], ['bahce', 400], ['teras', 500],
-      ['neon', 600], ['kus1', 700], ['kus2', 780], ['kus3', 860], ['kus4', 930], ['ust', 990], ['tepe', 1050]], sky: 1180, from: 0,
-    grade: [[0, 255, 196, 110, 0.1], [350, 255, 170, 110, 0.04], [900, 255, 150, 110, 0.06]],
-    cloud: m => m < 330 ? 0.08 + m / 330 * 0.2 : 0.16, fly: ['gull', 'birds', 'heli', 'balloon', 'gull', 'plane'], sun: 1 },
-  { id: 'orman', segs: [[['orman1', 'orman2', 'orman3', 'orman4'], 0], ['orman5', 230], ['orman6', 460]], sky: 680, from: 1,
-    grade: [[0, 70, 120, 50, 0.06], [420, 255, 170, 110, 0.05]], cloud: m => m < 300 ? 0 : 0.12, fly: ['birds', 'gull', 'birds', 'balloon'], sun: 1 },
-  { id: 'col', segs: [[['col1', 'col2', 'col3', 'col4'], 0], ['col5', 230], ['col6', 460]], sky: 680, from: 1,
-    grade: [[0, 255, 170, 90, 0.07], [420, 255, 150, 110, 0.06]], cloud: m => m < 250 ? 0.03 : 0.12, fly: ['birds', 'balloon', 'plane', 'birds'], sun: 1 },
-  { id: 'deniz', segs: [['deniz1', 0], ['deniz2', 150], ['deniz3', 300], ['deniz4', 460]], sky: 680, from: 0, sea: 330,
-    grade: [[0, 20, 70, 150, 0.14], [320, 30, 90, 160, 0.08], [420, 255, 180, 120, 0.05]], cloud: m => m < 380 ? 0 : 0.2, fly: ['gull', 'birds', 'plane'], sun: 0 }
+  // 5 Ara 2026 (Anıl: "9:195 yap, dikey 10 katı olsun"): her dünya TEK kesintisiz dikey çizim, telefon ekranının ~10 katı
+  // (Gemini ile yukarı doğru uzatıldı, tools/arkaplan). Telefon tek dev görseli çözemeyebilir diye 7 dilim; komşu dilimlerin
+  // ortak şeridi aynı pikseller, ek yeri yok. Tırmandıkça sahne boyunca yükselinir; tepesi gece laciverdi, üstüne uzay biner.
+  { id: 'sehir', segs: WSEGS('sehir'), ar: 2994 / 900, sky: 900, from: 6,
+    grade: [[0, 255, 196, 110, 0.03], [400, 255, 160, 120, 0.03]],
+    cloud: m => m < 250 ? 0 : 0.08, fly: ['gull', 'birds', 'heli', 'balloon', 'gull', 'plane'], sun: 1 },
+  { id: 'orman', segs: WSEGS('orman'), ar: 2994 / 900, sky: 900, from: 6,
+    grade: [[0, 70, 120, 50, 0.03], [400, 255, 160, 120, 0.03]], cloud: m => m < 300 ? 0 : 0.08, fly: ['birds', 'gull', 'birds', 'balloon'], sun: 1 },
+  { id: 'col', segs: WSEGS('col'), ar: 2994 / 900, sky: 900, from: 6,
+    grade: [[0, 255, 170, 90, 0.03], [400, 255, 150, 110, 0.03]], cloud: m => m < 300 ? 0 : 0.08, fly: ['birds', 'balloon', 'plane', 'birds'], sun: 1 },
+  { id: 'deniz', segs: WSEGS('deniz'), ar: 2994 / 900, sky: 900, from: 6, seaF: 0.517,   // seaF: su yüzeyinin tüm dünya görselinde alttan oranı
+    grade: [[0, 20, 70, 150, 0.06], [380, 30, 90, 160, 0.03], [450, 255, 180, 120, 0.03]], cloud: m => m < 450 ? 0 : 0.1, fly: ['gull', 'birds', 'plane'], sun: 0 }
 ];
 const NAVY = [11, 22, 56];                      // evrenin dışı: koyu lacivert
-const BG = { n: 0, segH: W * 1.5, overlap: 0.18, imgs: {}, busy: {} };
+const BG = { n: 0, segH: W * 1.5, overlap: 0.18, imgs: {}, busy: {}, fail: {}, pin: null };
 BG.step = BG.segH * (1 - BG.overlap);
 const BG_FIRSTS = new Set(WORLDS.flatMap(w => [].concat(w.segs[0][0])));   // dünya tabanı: alt kenarı eritilmez
 const BG_LAST = SKY[SKY.length - 1][0];
@@ -1491,15 +1621,15 @@ function bgLoad(name) {
   const img = new Image();
   img.decoding = 'async';
   img.onload = () => {
-    delete BG.busy[name];
-    if (!SEGS.some(g => [].concat(g.n).includes(name))) return;   // bu arada dünya değişti
+    delete BG.busy[name]; delete BG.fail[name];
+    if (!(BG.pin && BG.pin.has(name)) && !SEGS.some(g => [].concat(g.n).includes(name))) return;   // bu arada dünya değişti
     const c = document.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight;
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'destination-in';
     if (!BG_FIRSTS.has(name)) {           // alt şeridi erit (alttaki parçaya karışsın)
-      const f = c.height * BG.overlap;
+      const f = BG.segH * BG.overlap * c.width / W;   // gerçek örtüşme (uzun dünya dilimlerinde de aynı şerit)
       const g = x.createLinearGradient(0, c.height - f, 0, c.height);
       g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);   // destination-in tüm tuvali etkiler: tamamını boya
@@ -1512,29 +1642,43 @@ function bgLoad(name) {
     }
     BG.imgs[name] = c;
   };
-  img.onerror = () => delete BG.busy[name];
-  img.src = `bg/${name}.jpg?v=8`;
+  img.onerror = () => { const n = BG.fail[name] = (BG.fail[name] || 0) + 1; if (n < 6) setTimeout(() => delete BG.busy[name], 800 * n); };   // artan bekleyişle en çok 5 kez
+  img.src = `bg/${name}.jpg?v=16`;
 }
 // i0..i1 arası parçaları hazırla, aralığın dışında kalanları bırak
 function bgKeep(i0, i1) {
   const want = new Set();
   for (let i = Math.max(0, i0); i <= Math.min(BG.n - 1, i1); i++) for (const n of [].concat(SEGS[i].n)) { want.add(n); bgLoad(n); }
-  for (const n of Object.keys(BG.imgs)) if (!want.has(n)) delete BG.imgs[n];
+  for (const n of Object.keys(BG.imgs)) if (!want.has(n) && !(BG.pin && BG.pin.has(n))) delete BG.imgs[n];
+}
+// dünya dilimlerinin m'leri: eşit hızla kaysın. segCenter H'ye bağlı → ekran boyu değişince yeniden (Codex P3)
+function worldMs() {
+  const nw = WORLD.segs.length;
+  for (let i = 1; i < nw; i++) SEGS[i].m = WORLD.sky * segCenter(i) / segCenter(nw);
+  BG.mh = H;
 }
 function setWorld(k) {
   WORLD = WORLDS[(k % WORLDS.length + WORLDS.length) % WORLDS.length];
   const base = SKY[WORLD.from][1];
-  SEGS = [...WORLD.segs.map(([n, m]) => ({ n, m })), ...SKY.slice(WORLD.from).map(([n, o]) => ({ n, m: WORLD.sky + o - base }))];
+  SEGS = [...WORLD.segs.map(([n, m]) => ({ n, m, h: W * (WORLD.ar || 1.5) })), ...SKY.slice(WORLD.from).map(([n, o]) => ({ n, m: WORLD.sky + o - base, h: BG.segH }))];
+  for (let i = 0, y = 0; i < SEGS.length; i++) { SEGS[i].y0 = y; y += SEGS[i].h - BG.segH * BG.overlap; }   // parça altlarının dünya tabanından uzaklığı (px)
+  const nw = WORLD.segs.length; BG.wh = SEGS[nw - 1].y0 + SEGS[nw - 1].h;   // dünya görselinin toplam boyu (px)
+  worldMs();
   flyers = []; stars = [];
   BG.n = SEGS.length; SKYM = WORLD.sky; NAVYM = SEGS[BG.n - 1].m - 50;
   const r = mulberry32(31337); CLOUDS = [];   // bulutlar: dünyanın kendi yoğunluğu, gökte bulut denizi, uzayda yok
   for (let m = 30; m < SKYM + 1500; m += 13) {
-    const q = m - SKYM, d = q < -150 ? WORLD.cloud(m) : q < 550 ? 0.6 : Math.max(0, 0.6 - (q - 550) / 800);
+    const q = m - SKYM, d = q < -100 ? WORLD.cloud(m) : 0;   // gök doğrudan uzaya geçer: SKYM'den sonra bulut yok
     if (r() < d * 0.5) CLOUDS.push({ m, z: 0.18 + r() * 0.72, x: r() * 900, sp: (4 + r() * 12) * (r() < 0.5 ? -1 : 1), i: r() < 0.18 ? 0 : 1 + Math.floor(r() * 3), s: 0.7 + r() * 0.5, a: 0.6 + r() * 0.35, fl: r() < 0.5 });
   }
   bgKeep(0, 3);
 }
-const underSea = m => !!WORLD.sea && m < WORLD.sea;
+// su altı: yüzey çizgisi ekranın ortasının üstündeyken (görsele göre; ekran oranından bağımsız)
+const underSea = m => !!WORLD.seaF && bgOffset(m) < BG.wh * WORLD.seaF - H / 2;
+function bgPinMenu() {                           // her mekânın menüde görünen ilk parçası (bellek: dilimler uzun)
+  BG.pin = new Set(WORLDS.flatMap(w => w.segs.slice(0, 1).map(([n]) => [].concat(n)[0])));
+  for (const n of BG.pin) bgLoad(n);
+}
 // yakın katman: hızlı kayan toz/yıldız zerreleri (paralaks)
 const MOTES = Array.from({ length: 16 }, () => ({ x: Math.random() * W, y: Math.random() * 1400, r: Math.random() * 1.6 + .4, a: Math.random() * .35 + .15 }));
 // lacivert evren: üç derinlikte yıldız + ara sıra parlayan ışıltılar (tohumlu, her açılışta aynı)
@@ -1578,7 +1722,7 @@ function drawClouds(now, z0, z1) {
 // Uçanlar: bölgeye göre (şehir: martı, helikopter, balon; gök: uçak, zeplin; uzay: uydu, kuyruklu yıldız, roket, astronot)
 const FLY = { heli: [46, 40, 70], plane: [54, 70, 110], balloon: [40, 7, 14], blimp: [72, 12, 22], gull: [34, 35, 55], birds: [42, 28, 44],
   sat: [48, 9, 16], comet: [58, 150, 230], rocket: [34, 25, 45], astro: [40, 6, 12] };
-const flyZone = m => underSea(m) ? [] : m < SKYM - 50 ? WORLD.fly : m < SKYM + 1350 ? ['plane', 'balloon', 'blimp', 'plane', 'birds']
+const flyZone = m => underSea(m) ? [] : m < SKYM - 250 ? WORLD.fly : m < SKYM + 60 ? ['plane', 'balloon', 'blimp', 'plane', 'birds']
   : ['sat', 'comet', 'rocket', 'astro', 'sat', 'comet'];
 let flyers = [], flyT = 1.5, bgT = 0, stars = [];
 function stepFlyers(dt, camM) {
@@ -1655,9 +1799,10 @@ function drawSkyObj() {
   ctx.globalAlpha = 1;
 }
 // kamera yüksekliği (m) → arka plan kayması (px): parçaların m tutamakları arasında doğrusal.
-const segCenter = i => i * BG.step - H / 2 + BG.segH / 2;     // i. parça ekranı ortaladığında kayma
+const segCenter = i => SEGS[i].y0 - H / 2 + SEGS[i].h / 2;     // i. parça ekranı ortaladığında kayma
 function bgOffset(camM) {
   if (camM <= 0) return 0;
+  if (BG.mh !== H) worldMs();
   let pm = 0, po = 0;
   for (let i = 1; i < BG.n; i++) {
     const m = SEGS[i].m, o = segCenter(i);
@@ -1670,11 +1815,11 @@ function bgOffset(camM) {
 function drawStack(c, face, off) {
   let prism = false;
   for (let i = 0; i < BG.n; i++) {
-    const g = SEGS[i], bottom = H + off - i * BG.step, top = bottom - BG.segH;
+    const g = SEGS[i], bottom = H + off - g.y0, top = bottom - g.h;
     if (bottom < 0 || top > H) continue;
     const multi = Array.isArray(g.n), im = multi ? (BG.imgs[g.n[face]] || BG.imgs[g.n[0]]) : BG.imgs[g.n];
     if (multi) prism = true;
-    if (im) c.drawImage(im, 0, top, W, BG.segH);
+    if (im) c.drawImage(im, 0, top, W, g.h);
   }
   return prism;
 }
@@ -1685,8 +1830,8 @@ function prismVisible() {                       // güncel kameraya göre (çizi
   const off = bgOffset(camMeters());
   for (let i = 0; i < BG.n; i++) {
     if (!Array.isArray(SEGS[i].n)) continue;
-    const bottom = H + off - i * BG.step;
-    if (bottom >= 0 && bottom - BG.segH <= H) return true;
+    const bottom = H + off - SEGS[i].y0;
+    if (bottom >= 0 && bottom - SEGS[i].h <= H) return true;
   }
   return false;
 }
@@ -1697,6 +1842,7 @@ function prismTurn(dir) {
   PRISM.from = PRISM.face; PRISM.face = to; PRISM.dir = dir; PRISM.t = 0;
   tone(180, 0.22, 'sine', 0.05, 420);
 }
+faceCv.peek = k => PRISM.cv[k];
 function faceCv(k) {
   const q = dpr * scale, w = Math.round(W * q), h = Math.round(H * q);
   let c = PRISM.cv[k];
@@ -1732,7 +1878,9 @@ function drawBackdrop() {
   ctx.fillStyle = `rgb(${NAVY.map(v => Math.round(v * nv)).join(',')})`; ctx.fillRect(0, 0, W, H);
   if (nv > 0) drawDeep(nv);
   const off = bgOffset(camM);
-  bgKeep(Math.floor((off - BG.segH) / BG.step), Math.floor((H + off) / BG.step) + 3);   // görünenler + bir altı + 3 üstü hazır
+  let i0 = 0, i1 = 0;                               // görünenler + bir altı + üstü (gökte 3) hazır
+  for (let i = 0; i < BG.n; i++) { const b = H + off - SEGS[i].y0; if (b - SEGS[i].h > H) { i0 = i; } if (b >= 0) i1 = i; }
+  bgKeep(i0, i1 + (i1 < WORLD.segs.length - 1 ? 1 : 3));   // uzun dünya dilimlerinde bir üstü yeter (bellek)
   const now = performance.now() / 1000, bdt = Math.min(0.05, now - (bgT || now)); bgT = now;
   if (PRISM.t < 1) {
     PRISM.t = Math.min(1, PRISM.t + bdt / 0.55);
@@ -1749,7 +1897,7 @@ function drawBackdrop() {
   drawLight(camM, now);
   ctx.fillStyle = `rgba(0,0,0,${0.4 - nv * 0.22})`; ctx.fillRect(0, 0, W, H);   // 1.2.1: arka plan geride, oyun öne çıksın
   if (!S.reduced) {
-    const sea = !!WORLD.sea && camM < WORLD.sea + 30;
+    const sea = underSea(camM - 30);
     ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(210,240,255,.7)'; ctx.lineWidth = 1;
     for (const m of MOTES) {
       if (sea) {                                    // su altı: zerreler yükselen kabarcık
@@ -1923,12 +2071,13 @@ function drawItem(it, now) {
 }
 
 function drawBall(now) {
+  if (P.popped) return;
   // hızla uzama + çarpma yönünden yaylı ezilme (hacim korunur gibi)
   const B = BODY, dq = B.dq, ca = Math.cos(B.da), sa = Math.sin(B.da);
   const st = (P.vy < 0 ? Math.min(.22, -P.vy / 5200) : Math.min(.12, P.vy / 9000)) * Math.max(0, 1 - Math.max(0, dq) * 6); // ezilirken uzama bekler
   const sx = 1 + P.sq * .5 - st * .45, sy = 1 - P.sq * .42 + st;
   const blink = iframes > 0 && Math.floor(iframes * 14) % 2 === 0;
-  const [c1, c2] = SKINS[S.skin] || SKINS.classic;
+  const ch = curChar(), spr = isSprite(ch), cy = spr ? (2 * R - CH_SZ) / 2 : 0, rr = spr ? CH_SZ / 2 + 4 : R + 6;
   // temas anında top birkaç kare çarptığı yerde ezik kalır, sonra yaylanıp yetişir (yalnız çizim; fizik aynı)
   let bx = P.x, by = P.y;
   if (B.hold > 0 && B.ax != null) { const k = B.hold / 0.1, w = k * k; bx += (B.ax - bx) * w; by += (B.ay - by) * w; }
@@ -1936,19 +2085,15 @@ function drawBall(now) {
   ctx.translate(ca * R * dq * 0.9, sa * R * dq * 0.9);           // temas tarafı yerinde kalır
   ctx.rotate(B.da); ctx.scale(1 - dq, 1 + dq * 0.75); ctx.rotate(-B.da);
   ctx.scale(sx, sy);
-  if (pows.length && !blink) { ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(0, 0, R + 7 + Math.sin(now * 6) * 1.5, 0, 7); ctx.fill(); }
-  if (!blink) {
-    const bg = ctx.createRadialGradient(-4, -5, 2, 0, 0, R + 2); bg.addColorStop(0, c1); bg.addColorStop(1, c2);
-    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
-    drawFace();
-  }
-  if (hasPow('shield')) { ctx.strokeStyle = 'rgba(127,208,255,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, R + 6, 0, 7); ctx.stroke(); }
+  if (pows.length && !blink) { ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(0, cy, rr + 1 + Math.sin(now * 6) * 1.5, 0, 7); ctx.fill(); }
+  if (!blink) drawBody(ctx, ch);
+  if (hasPow('shield')) { ctx.strokeStyle = 'rgba(127,208,255,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, cy, rr, 0, 7); ctx.stroke(); }
   ctx.restore();
 }
 // Yüz: bakan gözler, kırpma, nokta ağız; ifadeler: happy (gülümseme), joy (^^ + kocaman açık ağız), wow (iri göz + O ağız), sad (surat asma)
 function drawFace(c = ctx, o = null) {   // o: portre için {mood, gx, gy, blink}
   const B = o || BODY, ink = '#2a1840';
-  const low = hp < maxHp * 0.25, md = o ? o.mood : hurtT > 0 ? 'hurt' : B.mood || (low ? 'low' : '');
+  const low = false, md = o ? o.mood : hurtT > 0 ? 'hurt' : B.mood || (low ? 'low' : '');
   const fx0 = B.gx * 1.2, fy0 = B.gy * 0.9;                       // yüz bakış yönüne hafif kayar
   const EX = [-4 + fx0, 4.5 + fx0], EY = -2 + fy0;
   c.fillStyle = 'rgba(255,110,90,' + (md === 'joy' || md === 'happy' ? .65 : .45) + ')';
@@ -2027,9 +2172,9 @@ function draw() {
   }
 
   const inMenu = state === 'menu';
-  for (const p of plats) if ((!inMenu || p.type === 'g') && !p.gone) drawPlat(p, now);
+  for (const p of plats) if (!p.gone) drawPlat(p, now);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  if (!inMenu) for (const it of items) drawItem(it, now);
+  for (const it of items) drawItem(it, now);
 
   // hayalet: en iyi koşunun konumu (10 Hz kayıt)
   if (ghostPlay && state !== 'menu' && ghostPlay.length >= 2) {
@@ -2069,6 +2214,12 @@ function draw() {
   ctx.restore();
 
   if (hurtT > 0) { ctx.fillStyle = `rgba(255,40,60,${hurtT * 0.9})`; ctx.fillRect(0, 0, W, H); }
+  if (WT.t < 1) {                                  // mekân değişimi: eski kare → yeni kare küp dönüşü
+    const now2 = performance.now(); WT.t = Math.min(1, WT.t + (now2 - WT.last) / 1000 / 0.6); WT.last = now2;
+    const B = faceCv(3); B.getContext('2d').drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, W, H);
+    const u = WT.t, e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0); drawCube(faceCv.peek(2), B, e, WT.dir);
+  }
 }
 
 /* =====================================================================
@@ -2086,7 +2237,6 @@ function hud(dt) {
   $('timer').textContent = mode !== 'endless' ? fmt(elapsed) : score;
   const rl = recList();
   $('best').textContent = mode !== 'endless' ? (rl[0] ? t('record', { v: fmt(rl[0]) }) : t('noRecord')) : t('record', { v: S.best + ' m' });
-  $('hpTxt').textContent = 'HP ' + hp + ' / ' + maxHp; $('hpBar').style.width = hp / maxHp * 100 + '%';
   const sm = scoreMult();
   $('combo').textContent = combo >= 2 ? t('combo', { n: combo }) + (sm > 1 ? t('mult', { m: +sm.toFixed(2) }) : '') : '';
   $('cmeter').classList.toggle('on', combo >= 2); $('cbar').style.width = Math.max(0, comboT / 3) * 100 + '%';
@@ -2122,26 +2272,52 @@ function showCount() {
 /* =====================================================================
    15. EKRANLAR
    ===================================================================== */
-const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'records', 'settings', 'gamesScr'];
+const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'records', 'settings', 'gamesScr', 'storeScr'];
 function show(id) {
   SCREENS.forEach(s => $(s).classList.toggle('on', s === id));
   $('hud').style.display = $('pauseBtn').style.display = id ? 'none' : '';   // ekran açıkken oyun göstergesi arkada görünmesin
   if (id) { $('count').style.display = $('hint').style.display = 'none'; countShown = 0; clearTimeout(countTO); }
 }
 function menu() {
-  state = 'menu'; mode = 'endless'; reset(); show('menu'); windOn(false);
+  clearTimeout(goPlay.to); $('hud').classList.remove('enter'); $('pauseBtn').classList.remove('enter');
+  setWorld(S.wn); bgPinMenu();
+  state = 'menu'; mode = 'endless'; reset(); show('menu'); windOn(false); $('menu').classList.remove('go'); renderWorldSel();
   camY = -menuGround(); P.y = -R - 60; P.vy = 0; P.tx = W / 2;
   $('titleNote').textContent = S.titles.length ? '« ' + t(S.titles[S.titles.length - 1]) + ' »' : '';
   $('chipBest').textContent = S.best + ' m';
-  $('chipCoins').textContent = S.st.coins;
+  $('chipCoins').textContent = nfmt(S.bank);
 }
-function start(key) {
-  mode = 'endless';   // 1.3.0: tek mod (sonsuz tırmanış); yarış ve günün parkuru kalktı
-  setWorld(S.wn); S.wn = (S.wn + 1) % WORLDS.length;   // 1.3.1: her oyun sıradaki dünyada
-  reset(); state = 'count'; countT = 3; show(null);
+// Ana menü zaten oyunun başlangıç anı: dokununca top zıplar, alt düğmeler aşağı, üst kısım yukarı kayar, gösterge yukarıdan iner.
+function goPlay() {
+  if (state !== 'menu' || WT.t < 1 || !$('menu').classList.contains('on')) return;
+  mode = 'endless'; state = 'play'; windOn(true); BG.pin = null; camIntro = 0.9;
   S.st.runs++; save();
-  setTimeout(() => banner(t('w_' + WORLD.id)), 300);
-  $('barWrap').style.display = mode !== 'endless' ? '' : 'none';
+  P.vy = -JUMP * 1.1; P.sq = 0.4; P.tx = P.x; SFX.spring(); haptic('medium'); burst(P.x, P.y + R, '#ffd34d', 12); impact(0, 1, 0.8);
+  const mn = $('menu'), hd = $('hud'), pb = $('pauseBtn');
+  mn.classList.add('go'); hd.style.display = pb.style.display = ''; hd.classList.add('enter'); pb.classList.add('enter');
+  clearTimeout(goPlay.to);
+  goPlay.to = setTimeout(() => { mn.classList.remove('on', 'go'); hd.classList.remove('enter'); pb.classList.remove('enter'); }, S.reduced ? 0 : 560);
+}
+// Tekrar: aynı mekânda hemen yeniden (sayaçsız, zeminden zıplayarak)
+function start() {
+  mode = 'endless'; setWorld(S.wn); BG.pin = null;
+  reset(); state = 'play'; show(null); windOn(true); camIntro = 0;
+  S.st.runs++; save();
+}
+// Menüde mekân değişimi: önceki kare ile yeni mekân arasında küp dönüşü (arka plan + platformlar + efektler birlikte)
+const WT = { t: 1, dir: 1, last: 0 };
+function switchWorld(d) {
+  if (state !== 'menu' || WT.t < 1 || !$('menu').classList.contains('on')) return;
+  const A = faceCv(2); A.getContext('2d').drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, W, H);
+  S.wn = (S.wn + d + WORLDS.length) % WORLDS.length; save();
+  const x = P.x, y = P.y, vy = P.vy;
+  setWorld(S.wn); reset(); P.x = P.tx = x; P.y = y; P.vy = vy; camY = -menuGround();
+  WT.dir = d; WT.t = S.reduced ? 1 : 0; WT.last = performance.now();
+  renderWorldSel(); tone(180, 0.22, 'sine', 0.05, 420); haptic('light');
+}
+function renderWorldSel() {
+  $('wName').textContent = t('w_' + WORLD.id).toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en');
+  $('wDots').innerHTML = WORLDS.map(w => `<i class="${w === WORLD ? 'on' : ''}"></i>`).join('');
 }
 function togglePause() {
   if (state === 'play' || state === 'count') { state = 'paused'; show('pause'); windOn(false); flushTime(); }
@@ -2150,12 +2326,12 @@ function togglePause() {
 
 /* ---- dükkân ---- */
 function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = ''; show('shop'); buzz(20); windOn(false); }
-const GOODS = [...Object.keys(POW).map(id => ({ id, price: POW[id].price })), { id: 'heal', price: 5 }];
+const GOODS = Object.keys(POW).map(id => ({ id, price: POW[id].price }));
 const goodName = id => t('pw_' + id);
 const goodDesc = id => t('pw_' + id + '_d');
 function goodState(g) {
   const q = POW[g.id] && powOf(g.id);
-  return { own: !!q && q.left >= POW[g.id].n, full: !!POW[g.id] && !q && pows.length >= MAX_SLOTS, done: g.id === 'heal' && hp >= maxHp, poor: coins < g.price };
+  return { own: !!q && q.left >= POW[g.id].n, full: !!POW[g.id] && !q && pows.length >= MAX_SLOTS, done: false, poor: coins < g.price };
 }
 function renderShop() {
   $('shopCoins').textContent = coins;
@@ -2191,24 +2367,23 @@ function buy(id, price) {
   if (coins < price) return;
   if (POW[id] && !addPow(id, POW[id].n)) return;
   coins -= price; SFX.pickup(); mood('joy', 1.6);
-  if (id === 'heal') heal(300);
   save(); renderShop();
 }
 
 /* ---- 500 m ödülü ---- */
 function openUpgrade(m) {
   state = 'upgrade'; windOn(false); SFX.goal(); buzz([20, 30, 20]);
-  const pool = UPGRADES.slice().sort(() => Math.random() - .5).slice(0, 3);
+  const pool = UPGRADES.filter(u => !(u === 'coin' && upg.coin > 1)).sort(() => Math.random() - .5).slice(0, 3);
   $('upgTitle').textContent = t('upgTitle', { m });
   $('upgList').innerHTML = pool.map(u => `<button class="upg" data-upg="${u}"><img src="icons/up_${u}.png" alt=""><span>${t('u_' + u)}<small>${t('u_' + u + '_d')}</small></span></button>`).join('');
   show('upgrade');
 }
 function applyUpgrade(u) {
   mood('joy', 2.4);
-  if (u === 'hp') { maxHp += 100; heal(100); }
   if (u === 'bounce') upg.bounce *= 1.06;
   if (u === 'coin') upg.coin = 2;
-  if (u === 'armor') upg.armor *= 0.8;
+  if (u === 'magnet') upg.reach += 16;
+  if (u === 'cdr') upg.pow *= 1.25;
   show(null); state = 'play'; windOn(true);   // 1.2.1: sayaçsız, hemen devam
 }
 
@@ -2226,6 +2401,7 @@ let lastResult = null;
 function endRun(reason) {
   if (state === 'over') return;
   state = 'over'; windOn(false);
+  S.bank = (S.bank || 0) + coins;                    // turda kalan altın kasaya
   const m = Math.floor(-maxY / PX_PER_M), prevBest = S.best;
   let title, big, sub = '', list = null, me = null;
   if (reason === 'goal') {
@@ -2238,7 +2414,7 @@ function endRun(reason) {
     title = t('summit'); big = fmt(elapsed); sub = rank === 1 ? t('newRec') : rank ? t('rankN', { n: rank }) : '';
     me = v; SFX.goal(); buzz([30, 40, 30]); confetti();
   } else {
-    title = reason === 'retire' ? t('retired') : reason === 'fall' ? t('fell') : t('dead'); big = m + ' m';
+    title = reason === 'retire' ? t('retired') : reason === 'fall' ? t('fell') : reason === 'pop' ? t('popped') : t('dead'); big = m + ' m';
     if (mode === 'endless') { if (m > S.best) { S.best = m; sub = t('newRec'); saveGhost(); } }
   }
   if (mode === 'endless' && score > S.bestScore) S.bestScore = score;
@@ -2277,7 +2453,7 @@ function endRun(reason) {
 }
 let ovFaceId = 0;
 function ovFace(md) {
-  const c = $('ovFace').getContext('2d'), [c1, c2] = SKINS[S.skin] || SKINS.classic;
+  const c = $('ovFace').getContext('2d'), ch = curChar();
   const o = { mood: md, gx: 0, gy: md === 'sad' ? 0.5 : -0.3, blink: 0 };
   let tx = 0, ty = o.gy, nextLook = 0, nextBlink = performance.now() + 1200, last = performance.now();
   const id = ++ovFaceId;
@@ -2286,10 +2462,9 @@ function ovFace(md) {
     if (md !== 'joy' && now > nextLook) { tx = frnd(-0.8, 0.8); ty = md === 'sad' ? frnd(0.3, 0.9) : frnd(-0.6, 0.3); nextLook = now + frnd(900, 2200); }
     if (now > nextBlink) { o.blink = 0.13; nextBlink = now + frnd(2000, 4500); }
     o.blink = Math.max(0, o.blink - dt); o.gx += (tx - o.gx) * Math.min(1, dt * 10); o.gy += (ty - o.gy) * Math.min(1, dt * 10);
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 192, 192); c.setTransform(7, 0, 0, 7, 96, 96);
-    const g = c.createRadialGradient(-4, -5, 2, 0, 0, R + 2); g.addColorStop(0, c1); g.addColorStop(1, c2);
-    c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill();
-    drawFace(c, o);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 192, 192);
+    if (isSprite(ch)) c.setTransform(5, 0, 0, 5, 96, 96 - 5 * (2 * R - CH_SZ) / 2); else c.setTransform(7, 0, 0, 7, 96, 96);
+    drawBody(c, ch, o);
     if (state === 'over' && !S.reduced && id === ovFaceId) requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -2311,6 +2486,31 @@ function statTiles() {   // 1.3.0: sade — 4 kutu
     ['icons/mult.png', nfmt(S.bestScore), t('st_bestScore')], ['icons/up_bounce.png', nfmt(st.dist) + ' m', t('st_dist')],
     ['icons/m_race.png', nfmt(st.runs), t('st_runs')], ['icons/m_stats.png', fmtDur(st.time), t('st_time')]
   ];
+}
+// Karakter mağazası: kasadaki altınla al, alınanlar arasında seç
+function renderStore(flash) {
+  $('bankN').textContent = nfmt(S.bank);
+  const g = $('cgrid'); g.innerHTML = '';
+  for (const ch of CHARS) {
+    const own = S.chars.includes(ch.id), sel = S.char === ch.id, poor = !own && S.bank < ch.price;
+    const b = document.createElement('button');
+    b.className = 'ccard' + (sel ? ' sel' : own ? ' own' : '') + (poor ? ' poor' : '') + (flash === ch.id ? ' got' : '');
+    b.innerHTML = `<canvas width="156" height="156"></canvas><b>${t('ch_' + ch.id)}</b><small>${sel ? t('chosen') : own ? t('choose') : `<img src="icons/coin.png" alt="">${nfmt(ch.price)}`}</small>`;
+    const c = b.querySelector('canvas').getContext('2d'), spr = isSprite(ch);
+    if (spr) c.setTransform(4, 0, 0, 4, 78, 78 - 4 * (2 * R - CH_SZ) / 2); else c.setTransform(5.2, 0, 0, 5.2, 78, 78);
+    drawBody(c, ch, { mood: sel ? 'joy' : 'happy', gx: 0, gy: -0.2, blink: 0 });
+    b.onclick = () => pickChar(ch, b);
+    g.appendChild(b);
+  }
+}
+function pickChar(ch, el) {
+  if (S.chars.includes(ch.id)) { if (S.char !== ch.id) { S.char = ch.id; save(); SFX.skill(); haptic('select'); } renderStore(); return; }
+  if (S.bank < ch.price) {
+    el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); haptic('light');
+    el.querySelector('small').textContent = t('needCoins', { n: nfmt(ch.price - S.bank) }); return;
+  }
+  S.bank -= ch.price; S.chars.push(ch.id); S.char = ch.id; save();
+  SFX.pickup(); SFX.combo(); haptic('medium'); renderStore(ch.id);
 }
 function renderRecords() {
   flushTime();
@@ -2412,9 +2612,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   SFX.click(); haptic('select');
   const go = b.dataset.go;
-  if (go === 'endless') start();
+  if (go === 'endless') goPlay();
   else if (go === 'restart') start();
   else if (go === 'resume') togglePause();
+  else if (go === 'wprev' || go === 'wnext') switchWorld(go === 'wprev' ? -1 : 1);
   else if (go === 'askquit') show('confirm');
   else if (go === 'pauseback') show('pause');
   else if (go === 'home') menu();
@@ -2422,6 +2623,7 @@ document.addEventListener('click', e => {
   else if (go === 'share') share();
   else if (go === 'saveimg') saveImage();
   else if (go === 'records') { renderRecords(); show('records'); }
+  else if (go === 'store') { renderStore(); show('storeScr'); }
   else if (go === 'settings') { syncSettings(); show('settings'); }
   else if (go === 'resetrec') {
     if (!resetArm) { resetArm = true; b.textContent = t('sureQ'); return; }
@@ -2450,6 +2652,20 @@ addEventListener('pagehide', flushTime);
 /* =====================================================================
    16. DÖNGÜ (sabit adım 1/120 sn)
    ===================================================================== */
+// 1.3.2: yüklenemeyen arayüz resmini (ikon) birkaç kez yeniden dene; ilk istek düşse de "?" kalmasın
+const imgRetry = new Map();                     // adres → deneme sayısı (HUD öğeleri sık yeniden kurulur)
+document.addEventListener('error', e => {
+  const im = e.target; if (!(im instanceof HTMLImageElement)) return;
+  const base = im.src.split('?')[0], n = (imgRetry.get(base) || 0) + 1; if (n > 4) return;
+  imgRetry.set(base, n);
+  setTimeout(() => { if (im.isConnected) im.src = base + '?r=' + n; }, 200 * n);
+}, true);
+document.addEventListener('load', e => { if (e.target instanceof HTMLImageElement) imgRetry.delete(e.target.src.split('?')[0]); }, true);
+// Uygulama askıdan dönüp yerel sunucuyu yeniden kurunca çağırır: yüklenemeyen görselleri baştan iste
+window.__revived = () => {
+  imgRetry.clear(); BG.fail = {}; BG.busy = {};
+  for (const im of document.images) if (im.complete && !im.naturalWidth && im.src) { const b = im.src.split('?')[0]; im.src = b + '?v=' + Date.now(); }
+};
 setWorld(S.wn); applyLang(); applyA11y(); menu();
 let last = performance.now(), acc = 0; const DT = 1 / 120;
 function frame(now) {
@@ -2461,7 +2677,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // test kancası
-window.__zz = { get P() { return P; }, get plats() { return plats; }, get state() { return state; }, get hp() { return hp; },
+window.__zz = { get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
   bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; } };

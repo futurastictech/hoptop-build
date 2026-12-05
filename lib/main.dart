@@ -70,15 +70,23 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   }
 
   /// assets/game altındaki dosyaları yalnız bu cihaza (loopback) sunar.
-  Future<HttpServer> _serve() async {
+  /// [only]: yalnız bu portu dene (geri dönüşte aynı adres = aynı localStorage).
+  Future<HttpServer> _serve({int? only}) async {
     HttpServer? s;
-    for (final p in _ports) {
-      try {
-        s = await HttpServer.bind(InternetAddress.loopbackIPv4, p);
-        break;
-      } catch (_) {}
+    for (final p in only != null ? [only] : _ports) {
+      for (var i = 0; i < (only != null ? 8 : 1) && s == null; i++) {
+        try {
+          s = await HttpServer.bind(InternetAddress.loopbackIPv4, p);
+        } catch (_) {
+          if (only != null) await Future<void>.delayed(const Duration(milliseconds: 150));
+        }
+      }
+      if (s != null) break;
     }
-    s ??= await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    s ??= await HttpServer.bind(InternetAddress.loopbackIPv4, only ?? 0);
+    // 1.3.2: boştaki bağlantı kapatılmaz. Varsayılan 120 sn sonra kapanınca iOS WebView bayat bağlantıdan
+    // istek atıp düşüyordu (uzun oyunun ortasında ilk kez istenen ikon "?" çıkıyordu).
+    s.idleTimeout = null;
     s.listen((req) async {
       var path = Uri.decodeComponent(req.uri.path);
       if (path == '/' || path.isEmpty) path = '/index.html';
@@ -178,6 +186,43 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     // Arka plana geçince oyunun kendi duraklatması çalışsın (visibilitychange).
     if (s == AppLifecycleState.paused) {
       _web?.runJavaScript("try{document.dispatchEvent(new Event('visibilitychange'))}catch(e){}");
+    }
+    // iOS askıdaki uygulamanın dinleme soketini geri alabilir (Apple TN2277): dönüşte sunucu ölü kalır,
+    // oyunun o andan sonra istediği her görsel "?" olur. Öne gelince sunucuyu aynı portta yeniden kur.
+    if (s == AppLifecycleState.resumed) _revive();
+  }
+
+  bool _reviving = false;
+  Future<void> _revive() async {
+    final old = _server;
+    if (old == null || _reviving) return;
+    _reviving = true;
+    try {
+      if (await _alive(old.port)) return;
+      final port = old.port;
+      await old.close(force: true);
+      _server = await _serve(only: port);
+      debugPrint('sunucu yeniden kuruldu: ${_server!.port}');
+      await _web?.runJavaScript('try{window.__revived&&window.__revived()}catch(e){}');
+    } catch (e) {
+      debugPrint('revive: $e');
+    } finally {
+      _reviving = false;
+    }
+  }
+
+  /// Sunucu gerçekten yanıt veriyor mu? (askıdan dönüşte soket ölü olabilir)
+  Future<bool> _alive(int port) async {
+    final c = HttpClient()..connectionTimeout = const Duration(milliseconds: 800);
+    try {
+      final req = await c.getUrl(Uri.parse('http://127.0.0.1:$port/index.html')).timeout(const Duration(milliseconds: 900));
+      final res = await req.close().timeout(const Duration(milliseconds: 900));
+      await res.drain<void>();
+      return res.statusCode == 200;
+    } catch (_) {
+      return false;
+    } finally {
+      c.close(force: true);
     }
   }
 
