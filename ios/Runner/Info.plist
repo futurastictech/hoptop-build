@@ -20,6 +20,12 @@
 	<false/>
 	<key>UIRequiresFullScreen</key>
 	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Aynı Wi-Fi'daki Hoptop oyuncularını bulup onlarla yarışmak için. / To find Hoptop players on your Wi-Fi and race them.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_hoptop._tcp</string>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

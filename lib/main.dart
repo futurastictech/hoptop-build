@@ -7,6 +7,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import 'net.dart';
+
 /// Oyun tek bir HTML5 tuvali; cihazda, çevrimdışı, yerel bir HTTP sunucusundan
 /// açılır. Sabit port: localStorage (rekorlar, ayarlar) kaynağa bağlı olduğu için
 /// her açılışta aynı adres gerekir.
@@ -42,6 +44,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   WebViewController? _web;
   HttpServer? _server;
   bool _ready = false;
+  // yerel ağ yarışı (Bonjour + TCP): oyun HoptopApp kanalından {net:...} komutlarıyla sürer
+  late final LanNet _net = LanNet((js) => _web?.runJavaScript(js) ?? Future<void>.value());
 
   @override
   void initState() {
@@ -118,7 +122,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     return ContentType.binary;
   }
 
-  /// Oyundan gelen mesajlar: {haptic}, {open}, ya da paylaşım {text, img}.
+  /// Oyundan gelen mesajlar: {haptic}, {open}, {net}, ya da paylaşım {text, img}.
   Future<void> _onMessage(JavaScriptMessage m) async {
     Map<String, dynamic> j;
     try {
@@ -126,6 +130,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     } catch (_) {
       return;
     }
+    if (j['net'] is String) return _net.handle(j);
     final h = j['haptic'];
     if (h is String) return _haptic(h);
     final url = j['open'];
@@ -185,6 +190,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState s) {
     // Arka plana geçince oyunun kendi duraklatması çalışsın (visibilitychange).
     if (s == AppLifecycleState.paused) {
+      _net.handle({'net': 'off'});   // arka planda ağda görünme; oyun öne gelince yeniden açar
       _web?.runJavaScript("try{document.dispatchEvent(new Event('visibilitychange'))}catch(e){}");
     }
     // iOS askıdaki uygulamanın dinleme soketini geri alabilir (Apple TN2277): dönüşte sunucu ölü kalır,
@@ -230,6 +236,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _server?.close(force: true);
+    _net.off();
     super.dispose();
   }
 

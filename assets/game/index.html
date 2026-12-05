@@ -121,8 +121,9 @@
   body.reduced .screen.on > *, body.reduced .logo, body.reduced .play { animation: none !important; }
   h2 { font-size: 30px; font-weight: 900; letter-spacing: .3px; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
   .btn { font-weight: 800; border-radius: 18px; background: linear-gradient(180deg,#ffe27a,#ffc23d); }
-  .btn.ghost { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line); }
-  .btn.ghost:active { box-shadow: inset 0 0 0 1.5px var(--line); }
+  /* 5 Ara (Anıl: "butonlar eşit değil"): gri düğme de sarı gibi 4 px alt kalınlıkla, ikisi aynı boyda görünür */
+  .btn.ghost { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line), 0 4px 0 rgba(0,0,0,.38); }
+  .btn.ghost:active { box-shadow: inset 0 0 0 1.5px var(--line), 0 1px 0 rgba(0,0,0,.38); }
   .list { background: rgba(255,255,255,.06); border-radius: 16px; padding: 2px 14px; box-shadow: inset 0 0 0 1px var(--line); }
   .list div:last-child { border-bottom: 0; }
   .big { font-size: 46px; text-shadow: 0 4px 16px rgba(255,180,40,.35); }
@@ -274,8 +275,9 @@
   .prow .btn img { width: 28px; height: 28px; }
   .prow .btn svg { width: 22px; height: 22px; fill: currentColor; }
   .mtop { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .logo { width: min(86%, 340px); height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); animation: logoBob 3.4s ease-in-out infinite; }
-  @keyframes logoBob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-6px) rotate(1.2deg); } }
+  /* 5 Ara (Anıl): harfler ayrı; birbirine çarparak sekerler, beklerken domino dalgası (JS: logoStep) */
+  .logo { width: min(86%, 340px); display: flex; align-items: flex-end; justify-content: center; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); padding-top: 14px; }
+  .logo img { display: block; height: auto; transform-origin: 50% 92%; will-change: transform; pointer-events: auto; -webkit-user-select: none; user-select: none; }
   .ttl { font-size: 12px; font-weight: 800; color: #ffe9a8; letter-spacing: .6px; text-shadow: 0 1px 4px #000; min-height: 0; }
   .chips { display: flex; gap: 8px; }
   .chip { display: flex; align-items: center; gap: 5px; padding: 4px 11px 4px 5px; border-radius: 999px; background: rgba(8,6,26,.6);
@@ -327,14 +329,53 @@
     height: 66px; padding: 4px 0; white-space: nowrap; transition: transform .08s ease-out; }
   .nav img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
 
+  /* ---------- Yerel ağ yarışı (düello) ---------- */
+  .peers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .peers:empty { display: none; }
+  .peer { display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 14px 8px 10px; border: 0; border-radius: 999px; color: #fff;
+    background: linear-gradient(180deg, #7a4dff, #5229d6); box-shadow: 0 4px 0 rgba(0,0,0,.35), 0 0 18px rgba(140,100,255,.45); font-weight: 800; font-size: 15px;
+    animation: peerIn .4s cubic-bezier(.3,1.5,.5,1) both; transition: transform .08s ease-out; }
+  .peer:active { transform: scale(.96); }
+  .peer svg { width: 20px; height: 20px; flex: none; fill: var(--gold); }
+  .peer .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+  .peer small { font-size: 11px; font-weight: 700; opacity: .8; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.25); }
+  .peer.wait { background: linear-gradient(180deg, #5b5378, #3e3760); box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+  .peer.wait small { animation: blinkTxt 1s ease-in-out infinite; }
+  @keyframes peerIn { from { transform: scale(.6); opacity: 0; } }
+  @keyframes blinkTxt { 50% { opacity: .35; } }
+  #nick { width: 150px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: rgba(0,0,0,.3); color: #fff; font: inherit; font-weight: 700; text-align: center; }
+  .dAsk .dBolt { width: 64px; height: 64px; fill: var(--gold); filter: drop-shadow(0 4px 12px rgba(255,211,77,.5)); margin-bottom: 8px; animation: peerIn .5s cubic-bezier(.3,1.6,.5,1) both; }
+  .dAsk h2 { overflow-wrap: anywhere; }
+  .dRes .dT { font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #cbbcff; }
+  .dRes .dBig { margin: 6px 0 16px; font-size: 34px; font-weight: 900; line-height: 1.1; text-align: center; color: #fff; overflow-wrap: anywhere; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  #duelRes.won .dBig { color: var(--gold); }
+  #duelRes.final .dBig { font-size: 40px; animation: peerIn .5s cubic-bezier(.3,1.6,.5,1) both; }
+  .dBoard { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .dRow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 34px; grid-template-areas: "f n s" "f d s"; align-items: center; column-gap: 10px; row-gap: 5px;
+    padding: 9px 14px 9px 8px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .dRow .dFace { grid-area: f; } .dRow .dNick { grid-area: n; } .dRow .dDots { grid-area: d; } .dRow b { grid-area: s; }
+  .dRow.champ { box-shadow: inset 0 0 0 2px var(--gold), 0 0 22px rgba(255,211,77,.35); }
+  .dRow.champ .dFace { animation: champHop .9s cubic-bezier(.3,.6,.4,1) infinite; }
+  @keyframes champHop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.1, .9); } 45% { transform: translateY(-10px) scale(.95, 1.06); } }
+  .dFace { position: static; display: block; width: 52px; height: 52px; }
+  .dNick { font-weight: 800; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dDots { display: flex; gap: 4px; }
+  .dDots i { min-width: 46px; height: 24px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center; font-style: normal; font-size: 10.5px; font-weight: 800;
+    background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); color: rgba(255,255,255,.75); }
+  .dDots i.w { background: linear-gradient(180deg,#ffe27a,#ffc23d); color: #3a2600; box-shadow: none; }
+  .dDots i.d { background: rgba(127,208,255,.25); }
+  #dResAct.one { grid-template-columns: 1fr; max-width: 200px; }
+  .dRow b { font-size: 26px; font-weight: 900; text-align: center; color: var(--gold); }
+  body.reduced .peer, body.reduced .dRow.champ .dFace, body.reduced #duelRes.final .dBig, body.reduced .dAsk .dBolt, body.reduced .peer.wait small { animation: none !important; }
+
   /* ---------- Dükkân ---------- */
   /* 1.2.1: başlık yukarıda ve ferah; cepteki 3 beceri yuvası ekranın en büyük öğesi; alt düğmeler yan yana */
-  #shop { gap: 8px; }
-  #shop > :first-child { margin-top: 0; }
-  .shophead { width: 100%; max-width: 380px; display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  /* 5 Ara (Anıl: "çok yukarı yığılmışlar"): blok dikeyde ortada (.screen'in auto kenar boşlukları), gruplar arası ferah */
+  #shop { gap: 0; }
+  .shophead { width: 100%; max-width: 380px; display: flex; align-items: center; gap: 10px; }
   .shophead > img { width: 50px; height: 50px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
   .shophead h2 { flex: 1; margin: 0; text-align: left; font-size: 28px; line-height: 1; }
-  .slots { width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
+  .slots { width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 24px; }
   .slot { position: relative; height: 84px; border-radius: 22px; background: rgba(255,255,255,.05); border: 2px dashed rgba(255,255,255,.24);
     display: grid; place-items: center; }
   .slot.on { border: 2px solid rgba(93,255,154,.75); background: radial-gradient(circle at 50% 40%, rgba(93,255,154,.28), rgba(30,90,70,.35));
@@ -344,7 +385,7 @@
   .slot em { position: absolute; right: 6px; bottom: 5px; padding: 1px 7px; border-radius: 99px; font-style: normal; font-size: 13px; font-weight: 900;
     background: var(--gold); color: var(--ink); box-shadow: 0 2px 0 #c99a1e; }
   .slot:not(.on)::after { content: '+'; font-size: 30px; font-weight: 300; opacity: .28; }
-  .shAct { width: 100%; max-width: 380px; display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
+  .shAct { width: 100%; max-width: 380px; display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; }
   .shAct .btn { min-width: 0; height: 58px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; white-space: nowrap; }
   .shAct svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .wallet { display: flex; align-items: center; gap: 5px; padding: 4px 13px 4px 4px; border-radius: 999px; background: rgba(0,0,0,.45);
@@ -352,7 +393,7 @@
   .wallet img { width: 30px; height: 30px; }
   .wallet.bump { animation: bump .32s ease-out; }
   @keyframes bump { 40% { transform: scale(1.15); } }
-  .cards { width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .cards { width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .card { position: relative; display: flex; align-items: center; gap: 7px; padding: 7px 8px 7px 6px; border: 0; border-radius: 18px; color: #fff; text-align: left;
     background: linear-gradient(180deg, rgba(76,52,150,.92), rgba(34,24,78,.95)); box-shadow: inset 0 0 0 1.5px var(--line), 0 4px 0 rgba(0,0,0,.38);
     transition: transform .08s ease-out; }
@@ -401,12 +442,11 @@
   .ver { font-size: 11px; opacity: .45; }
 
   @media (max-height: 700px) {
-    #shop { gap: 6px; }
     .card { padding: 5px 7px 5px 4px; }
     .card > img { width: 40px; height: 40px; }
     .card .price { margin-top: 2px; }
     .shophead > img { width: 44px; height: 44px; }
-    .slots { margin: 8px 0 6px; } .slot { height: 68px; } .slot img { width: 50px; height: 50px; }
+    .slots { margin: 12px 0 12px; } .slot { height: 68px; } .slot img { width: 50px; height: 50px; }
     .shAct { margin-top: 4px; } .shAct .btn { height: 52px; }
     .info { min-height: 0; font-size: 12px; }
   }
@@ -439,7 +479,7 @@
 
   <div class="screen on" id="menu">
     <div class="mtop">
-      <img class="logo" src="art/logo.png" alt="HOPTOP">
+      <div class="logo" id="logo" role="img" aria-label="HOPTOP"><img src="art/lg0.png" alt="" draggable="false" style="width:15.01%"><img src="art/lg1.png" alt="" draggable="false" style="width:20.10%;margin-left:-1.24%"><img src="art/lg2.png" alt="" draggable="false" style="width:13.65%;margin-left:-1.24%"><img src="art/lg3.png" alt="" draggable="false" style="width:13.90%;margin-left:-1.24%"><img src="art/lg4.png" alt="" draggable="false" style="width:16.13%;margin-left:-1.24%"><img src="art/lg5.png" alt="" draggable="false" style="width:13.77%;margin-left:-1.24%"><img src="art/lg6.png" alt="" draggable="false" style="width:14.89%;margin-left:-1.24%"></div>
       <div class="ttl" id="titleNote"></div>
       <div class="chips">
         <span class="chip"><img src="icons/m_peak.png" alt=""><span id="chipBest"></span></span>
@@ -447,6 +487,7 @@
       </div>
     </div>
     <div class="mbot">
+      <div class="peers" id="peers"></div>
       <div class="tapgo">
         <div class="wsel"><button class="warr" data-go="wprev" aria-label="‹">‹</button><span id="wName"></span><button class="warr" data-go="wnext" aria-label="›">›</button></div>
         <div class="wdots" id="wDots"></div>
@@ -549,9 +590,29 @@
     </div>
   </div>
 
+  <div class="screen" id="duelAsk">
+    <div class="ov dAsk">
+      <svg class="dBolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+      <h2 id="dAskT"></h2>
+      <div class="info" data-t="duelAskSub"></div>
+      <div class="prow"><button class="btn ghost" data-go="duelno" data-t="duelNo"></button><button class="btn" data-go="duelyes" data-t="duelYes"></button></div>
+    </div>
+  </div>
+
+  <div class="screen" id="duelRes">
+    <div class="ov dRes">
+      <div class="dT" id="dResT"></div>
+      <div class="dBig" id="dResBig"></div>
+      <div class="dBoard" id="dBoard"></div>
+      <div class="info" id="dResNote"></div>
+      <div class="prow" id="dResAct" hidden><button class="btn ghost" data-go="duelhome" data-t="toMenu"></button><button class="btn" data-go="rematch" data-t="rematch"></button></div>
+    </div>
+  </div>
+
   <div class="screen" id="settings">
     <h2 data-t="settings"></h2>
     <div class="panel">
+      <div class="set"><span data-t="nick"></span> <input type="text" id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
       <div class="set"><span data-t="sound"></span> <button class="tog" id="tSound"></button></div>
       <div class="set"><span data-t="volume"></span> <input type="range" id="vol" min="0" max="1" step="0.05"></div>
       <div class="set"><span data-t="vibration"></span> <button class="tog" id="tVib"></button></div>
@@ -643,6 +704,11 @@ const TX = {
     combo: 'Kombo ×{n}', mult: ' · skor ×{m}', milestone: '{m} m!', comboMs: 'Kombo {n}!', hurt: '-{n}',
     perfect: 'Mükemmel!', perfectN: 'Mükemmel ×{n}', near: 'Kıl payı! +15', blocked: 'Engellendi',
     pocketMenu: 'Cebinde: {s}', pocketShieldMenu: 'Kalkanla başlayacaksın', shareText: 'Hoptop\'ta {v}! Sen de dene:',
+    nick: 'Takma ad', duelVs: 'Yarış', duelWait: 'Bekleniyor…', duelAsk: '{n} seni yarışa çağırıyor!', duelAskSub: '3 oyun · 300 m\'ye ilk çıkan oyunu alır',
+    duelYes: 'Kabul et', duelNo: 'Hayır', duelDeclined: '{n} şimdi oynamak istemiyor', duelBusy: '{n} şu an meşgul', duelUnreach: 'Rakibe ulaşılamadı',
+    duelVsT: '{n} ile yarış', duelStarting: 'Hazırlan!', duelRound: '{n}. oyun', duelYouWon: 'Sen kazandın!', duelWonBy: '{n} kazandı!', duelDraw: 'Berabere',
+    duelNext: 'Sonraki oyun {s} sn içinde', duelOppPlaying: '{n} hâlâ oynuyor · {m} m', duelChamp: 'Yarış bitti', duelLost: 'Bağlantı koptu', duelLeft: '{n} yarıştan çıktı',
+    rematch: 'Rövanş', you: 'Sen',
     ghost: 'hayalet', newPlat: 'Yeni: {s}', w_sehir: 'Şehir', w_orman: 'Orman', w_col: 'Çöl', w_deniz: 'Deniz', newSkin: 'Yeni görünüm: {s}', newTitle: 'Unvan: {s}',
     st_time: 'Oyun süresi', gTitle: 'Diğer Oyunlarımız', statsShare: 'Hoptop istatistiklerim: {t} oyun, {m} m tırmanış!',
     st_dist: 'Toplam tırmanış', st_bounces: 'Toplam zıplama', st_maxCombo: 'En uzun kombo', st_runs: 'Oynanan tur',
@@ -704,6 +770,11 @@ const TX = {
     combo: 'Combo ×{n}', mult: ' · score ×{m}', milestone: '{m} m!', comboMs: 'Combo {n}!', hurt: '-{n}',
     perfect: 'Perfect!', perfectN: 'Perfect ×{n}', near: 'Close call! +15', blocked: 'Blocked',
     pocketMenu: 'In your pocket: {s}', pocketShieldMenu: 'You start with a shield', shareText: 'I got {v} in Hoptop! Try it:',
+    nick: 'Nickname', duelVs: 'Race', duelWait: 'Waiting…', duelAsk: '{n} wants to race you!', duelAskSub: 'Best of 3 · first to 300 m takes the game',
+    duelYes: 'Accept', duelNo: 'No', duelDeclined: '{n} doesn\'t want to play now', duelBusy: '{n} is busy right now', duelUnreach: 'Couldn\'t reach the other player',
+    duelVsT: 'Race with {n}', duelStarting: 'Get ready!', duelRound: 'Game {n}', duelYouWon: 'You won!', duelWonBy: '{n} won!', duelDraw: 'Draw',
+    duelNext: 'Next game in {s} s', duelOppPlaying: '{n} is still playing · {m} m', duelChamp: 'Race over', duelLost: 'Connection lost', duelLeft: '{n} left the race',
+    rematch: 'Rematch', you: 'You',
     ghost: 'ghost', newPlat: 'New: {s}', w_sehir: 'City', w_orman: 'Forest', w_col: 'Desert', w_deniz: 'Sea', newSkin: 'New look: {s}', newTitle: 'Title: {s}',
     st_time: 'Play time', gTitle: 'Our Other Games', statsShare: 'My Hoptop stats: {t} played, {m} m climbed!',
     st_dist: 'Total climbed', st_bounces: 'Total bounces', st_maxCombo: 'Longest combo', st_runs: 'Runs played',
@@ -832,7 +903,10 @@ const SFX = {
   goo: () => tone(160, 0.22, 'sine', 0.13, 110),
   unstick: () => tone(260, 0.12, 'triangle', 0.1, 620),
   puff: () => tone(700, 0.14, 'sine', 0.07, 1100),
-  click: () => tone(900, 0.03, 'square', 0.04, 700)
+  click: () => tone(900, 0.03, 'square', 0.04, 700),
+  stomp: () => { tone(520, 0.07, 'square', 0.08, 180); tone(1050, 0.12, 'triangle', 0.1, 1600, 0.05); },
+  hiss: () => tone(2400, 0.16, 'sawtooth', 0.04, 1800),
+  bonk: () => { tone(300, 0.1, 'sine', 0.12, 140); tone(700, 0.06, 'triangle', 0.05, 400, 0.02); }
 };
 // Titreşim: uygulamada Flutter'ın dokunsal geri bildirimi (iOS + Android), tarayıcıda navigator.vibrate.
 function haptic(level) {
@@ -883,7 +957,7 @@ function openUrl(u) {
 function openLink(k) {
   const u = LINKS[k]; if (!u) return; return openUrl(u);
 }
-const VERSION = '1.3.2';
+const VERSION = '1.3.3';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
@@ -942,6 +1016,7 @@ const isSprite = ch => { const im = CHIMG[ch.id]; return !!(im && im.complete &&
 const charCols = () => curChar().c || SKINS[S.skin] || SKINS.classic;
 // gövde + yüz (top merkezi 0,0; R birimi). o: drawFace'in yüz durumu (yoksa oyundaki BODY)
 function drawBody(c, ch, o) {
+  if (!o && isSprite(ch) && CHAR_DRAW[ch.id] && CHIMG[ch.id].complete) { CHAR_DRAW[ch.id](c, ch, CHIMG[ch.id]); return; }
   if (isSprite(ch)) {
     c.drawImage(CHIMG[ch.id], -CH_SZ / 2, R - CH_SZ, CH_SZ, CH_SZ);
     c.save(); c.translate(0, R - CH_SZ + ch.fy * CH_SZ - 1); c.scale(ch.fs, ch.fs); drawFace(c, o); c.restore();
@@ -951,6 +1026,15 @@ function drawBody(c, ch, o) {
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill();
     drawFace(c, o);
   }
+}
+// hayalet siluet: karakter görselinin beyaz dolgulu kopyası (karakter başına bir kez, 3x çözünürlük)
+const GHOST_SIL = {};
+function ghostSil(ch) {
+  if (GHOST_SIL[ch.id]) return GHOST_SIL[ch.id];
+  const n = CH_SZ * 3, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'); x.drawImage(CHIMG[ch.id], 0, 0, n, n);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, n, n);
+  return (GHOST_SIL[ch.id] = c);
 }
 const SKINS = { classic: ['#fff3a8', '#ffb52e'], mint: ['#d8fff0', '#2fcf94'], rose: ['#ffe0ea', '#ff5c8e'], nebula: ['#ecdfff', '#8a5cff'], gold: ['#fff8d6', '#e0a400'] };
 const SKIN_ORDER = ['classic', 'mint', 'rose', 'nebula', 'gold'];
@@ -980,15 +1064,16 @@ let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapB
 let upg, shakeA, freezeT, ghostRec, ghostPlay, runTypes;
 
 function reset() {
-  flushTime();
+  flushTime(); dropSt = 0; if (CA) CA.reset();
   if (mode === 'daily') {
     const seed = +todayStr().replace(/-/g, '');
     rngP = mulberry32(seed); rngI = mulberry32(seed * 7 + 13);
-  } else { rngP = Math.random; rngI = Math.random; }
+  } else if (mode === 'duel') { rngP = mulberry32(duel.seed); rngI = mulberry32(duel.seed * 7 + 13); }   // iki telefonda aynı parkur
+  else { rngP = Math.random; rngI = Math.random; }
   P = { x: W / 2, y: -R, vy: -JUMP, tx: W / 2, mx: 0, px: W / 2, vxm: 0, sq: 0, look: 0, peakY: -R,
         face: 1, onIce: false, stick: 0, stickV: 0, stickY: 0, stickP: null, wet: 0 };
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
-  items = []; parts = []; popups = []; waves = []; trail = [];
+  items = []; parts = []; popups = []; waves = []; trail = []; fishes = []; fishT = 3; fishCD = 0; fishSave = 0;
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
   upg = { bounce: 1, coin: 1, reach: 0, pow: 1 };
   combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0;
@@ -996,7 +1081,8 @@ function reset() {
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true;
   nextMilestone = 100; nextShopM = SHOP_EVERY; nextUpgM = UPG_EVERY; nextCosM = 1000;
   shakeA = 0; freezeT = 0; runTypes = {}; PRISM.face = 0; PRISM.t = 1; PRISM.q.length = 0;
-  ghostRec = []; ghostPlay = loadGhost();
+  ghostRec = []; ghostPlay = mode === 'duel' ? null : loadGhost();
+  if (mode === 'duel') nextUpgM = Infinity;                  // yarışta seçim ekranı oyunu durdurmasın
   genUpTo(camY - H);
 }
 
@@ -1037,6 +1123,147 @@ function maybeItem(p) {
     items.push({ type: wpick(tb, rngI), x: p.x + p.w / 2, y: p.y - 26, on: p, bob: fx(0, 6) });
   }
 }
+// 5 Ara (Anıl): çölde bazı platformlarda yılan/akrep, ormanda yeşil engerek — nadiren. Üstüne inilirse ölür
+// (ters dönüp düşer), yanına inilirse hamle yapıp sokar (diken gibi: kalkan bir kez korur).
+// Ayrı RNG (rngI): platform dizilimi değişmesin.
+const FOES = { col: ['yilan', 'akrep'], orman: ['engerek'] }, FOE_IM = {};
+for (const k of ['yilan', 'akrep', 'engerek']) { const im = new Image(); im.src = `foe/${k}.png`; FOE_IM[k] = im; }
+const FOE_HW = 10;                                    // gövdenin yarım genişliği (ezme alanı)
+function maybeFoe(row, hm) {
+  const ks = FOES[WORLD.id];
+  if (!ks || hm < 40 || state === 'menu') return;
+  if (rngI() > 0.07) return;
+  const ok = row.filter(p => 'nc'.includes(p.type) && p.w >= 56 && !items.some(it => it.on === p));
+  if (!ok.length) return;
+  const p = ok[Math.floor(rngI() * ok.length)];
+  p.foe = { k: ks[Math.floor(rngI() * ks.length)], u: (rngI() < 0.5 ? -1 : 1) * (p.w / 2 - 13), st: 'idle', a: 0, ph: rngI() * 6, face: 1 };
+}
+function foeX(p) { return p.x + p.w / 2 + p.foe.u; }
+function foeDie(p, hx) {
+  const f = p.foe; if (!f || f.st === 'dead') return;
+  f.st = 'dead'; f.a = 0; f.x0 = foeX(p); f.y0 = p.y; f.vx = (f.x0 < hx ? -1 : 1) * 70;
+}
+// iniş: üstüne → ezilir; yanına → sokar
+function foeLand(p) {
+  const f = p.foe; if (!f || f.st === 'dead') return;
+  const im = FOE_IM[f.k]; if (!im.complete || !im.naturalWidth) return;   // görünmeyen düşman sokmasın (Codex)
+  const d = P.x - foeX(p);
+  if (Math.abs(d) < FOE_HW + R * 0.6) {
+    foeDie(p, P.x); SFX.stomp(); buzz(15); mood('happy', 0.8); shake(2);
+    score += 50; popup(P.x, P.y - 34, '+50', '#ffd34d'); burst(foeX(p), p.y - 10, f.k === 'engerek' ? '#7ed957' : '#e0a060', 10);
+    P.vy -= 120;                                    // ezince biraz daha yükseğe sek
+  } else if (Math.abs(d) < 62) {
+    f.st = 'strike'; f.a = 0; f.face = d < 0 ? -1 : 1; SFX.hiss();
+    spikeHit();
+  }
+}
+// düşman canlandırması oyun zamanıyla ilerler: duraklatmada/dükkânda donar (Codex)
+function foeTick(dt) {
+  for (const p of plats) {
+    const f = p.foe; if (!f) continue;
+    if (f.st === 'idle' && (p.gone || p.broken)) foeDie(p, p.x + p.w / 2);
+    else if (f.st !== 'idle') { f.a += dt; if (f.st === 'strike' && f.a > 0.42) f.st = 'idle'; }
+  }
+}
+function drawFoe(p, now) {
+  const f = p.foe, im = FOE_IM[f.k];
+  if (!im || !im.complete || !im.naturalWidth) return;
+  const h = 30, w = h * im.naturalWidth / im.naturalHeight, red = S.reduced;
+  let x, y, rot = 0, sx = 1, sy = 1, face = f.face, a = 1;
+  if (f.st === 'dead') {
+    const t = f.a;
+    if (red) { if (t > 0.4) return; x = f.x0; y = f.y0 - 15; rot = Math.PI; a = 1 - t / 0.4; }   // az hareket: savrulmadan ters döner, söner
+    else {
+      if (t > 1.6) return;
+      x = f.x0 + f.vx * t; y = f.y0 - 260 * t + 0.5 * 1500 * t * t;
+      rot = Math.min(1, t / 0.28) * Math.PI * (f.vx > 0 ? 1 : -1); a = Math.max(0, 1 - Math.max(0, t - 1.1) / 0.5);
+    }
+  } else {
+    if (p.gone || p.broken) return;
+    x = foeX(p); y = p.y + 2;
+    if (state === 'play' || state === 'count') face = f.face = P.x < x ? -1 : 1;   // topa bakar
+    const k = red ? 0 : 1, b = Math.sin(now * 3.2 + f.ph);
+    sy = 1 + 0.04 * b * k; sx = 1 - 0.025 * b * k; rot = 0.05 * Math.sin(now * 1.7 + f.ph) * k;
+    if (f.st === 'strike') {
+      if (red) sx *= 1.15;                                  // az hareket: sabit hamle pozu
+      else { const e = Math.sin(Math.min(1, f.a / 0.42) * Math.PI); x += face * 11 * e; sx *= 1 + 0.3 * e; sy *= 1 - 0.12 * e; rot += face * 0.25 * e; }
+    }
+  }
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+  if (f.st !== 'dead') { ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(0, -1, w * 0.4, 2.5, 0, 0, 7); ctx.fill(); }
+  ctx.rotate(rot); ctx.scale(face * sx, sy);
+  if (f.st === 'dead') ctx.drawImage(im, -w / 2, -h / 2, w, h);   // ters dönerken merkezden
+  else ctx.drawImage(im, -w / 2, -h, w, h);
+  ctx.restore();
+}
+// 5 Ara (Anıl): denizde (su altındayken) ara ara yandan balık geçer: soldan ya da sağdan girer, iki platform sırasının
+// arasındaki boş bantta tahtalara değmeden karşıya geçer. Top birine çarparsa aşağı savrulur; ölmez.
+// FISH_W: tür başına ekrandaki genişlik (px); boy görsel oranından. Sıra: palyaço, cerrah, kelebek, kirpi, melek, köpek balığı, ay balığı, kılıç, ton, fener
+const FISH_W = [38, 42, 38, 36, 38, 56, 36, 64, 50, 44], FISH_IM = FISH_W.map((_, i) => { const im = new Image(); im.src = `fish/f${i}.png`; return im; });
+let fishes = [], fishT = 3, fishCD = 0, fishSave = 0;   // fishSave: çarpmadan sonra ekrandan düşerse kurtarma süresi
+// ekranda, topun üstünde, platformlardan (ve duvarlardan) uzak yatay bir bant bulur; yoksa null
+function fishLane(hh) {
+  const lo = camY + 50, hi = Math.min(camY + H * 0.78, P.y - 40);
+  if (hi - lo < 2 * hh) return null;
+  const occ = [];
+  for (const p of plats) {
+    if (p.broken || p.gone) continue;
+    if (p.type === 'w') occ.push([p.y - 8, p.y + p.h + 8]);
+    else occ.push([p.y - 16, p.y + 24]);                  // taş/tahta görseli + üstündeki yosun/mercan
+  }
+  for (const f of fishes) occ.push([f.y - f.h, f.y + f.h]);   // iki balık üst üste binmesin
+  occ.sort((a, b) => a[0] - b[0]);
+  const gaps = []; let y = lo;
+  for (const [a, b] of occ) { if (a > y && Math.min(a, hi) - y >= 2 * hh + 6) gaps.push([y, Math.min(a, hi)]); y = Math.max(y, b); if (y >= hi) break; }
+  if (hi - y >= 2 * hh + 6) gaps.push([y, hi]);
+  if (!gaps.length) return null;
+  const [a, b] = gaps[Math.floor(Math.random() * gaps.length)];
+  return (a + b) / 2;
+}
+function stepFish(dt, camM) {
+  fishCD = Math.max(0, fishCD - dt); fishSave = Math.max(0, fishSave - dt);
+  if (WORLD.id !== 'deniz') { fishes.length = 0; return; }
+  if (state === 'play' && underSea(camM)) {
+    fishT -= dt;
+    if (fishT <= 0 && fishes.length < 2) {
+      fishT = fx(2.6, 5.2);
+      const k = Math.floor(Math.random() * FISH_W.length), im = FISH_IM[k];
+      if (im.complete && im.naturalWidth) {
+        const w = FISH_W[k], h = w * im.naturalHeight / im.naturalWidth, y = fishLane(h / 2 + 2);
+        if (y != null) { const dir = Math.random() < 0.5 ? 1 : -1; fishes.push({ k, w, h, y, dir, x: dir > 0 ? -w : W + w, vx: dir * fx(70, 135), t: Math.random() * 6, hit: 0 }); }
+        else fishT = 0.6;                                   // bant yoksa az sonra yeniden dene
+      }
+    }
+  }
+  for (const f of fishes) {
+    f.t += dt; f.hit = Math.max(0, f.hit - dt);
+    f.x += f.vx * (f.hit > 0 ? 1.8 : 1) * dt;              // çarpınca ürküp hızlanır
+    if (!S.reduced && Math.random() < dt * 2.4) pfx(f.x - f.dir * f.w * 0.45, f.y - 2, { k: 'puff', vx: 0, vy: -30, g: -60, l: 0.8, l0: 0.8, s: fx(1.5, 3), c: 'rgba(210,240,255,.6)' });   // kabarcık (oyun zamanıyla)
+    if (state !== 'play' || fishCD > 0 || f.hit > 0) continue;
+    const ex = (P.x - f.x) / (f.w * 0.42 + R * 0.8), ey = (P.y - f.y) / (f.h * 0.38 + R * 0.8);
+    if (ex * ex + ey * ey < 1) fishBump(f);
+  }
+  fishes = fishes.filter(f => f.x > -f.w - 20 && f.x < W + f.w + 20 && f.y < camY + H + 60);
+}
+// çarpma: top aşağı savrulur (ölmez), balık kaçar
+function fishBump(f) {
+  f.hit = 0.6; fishCD = 0.5; fishSave = 2.2;
+  P.stick = 0; P.vy = Math.max(P.vy, 0) + 420; P.mx += f.vx * 0.9; chain = 0;
+  P.sq = Math.max(P.sq, 0.35);
+  SFX.bonk(); buzz(25); shake(3); mood('sad', 1);
+  burst(P.x, P.y, '#bfe8ff', 8);
+}
+function drawFish(now) {
+  for (const f of fishes) {
+    const im = FISH_IM[f.k]; if (!im.complete || !im.naturalWidth) continue;
+    const red = S.reduced ? 0 : 1, sw = Math.sin(f.t * (f.hit > 0 ? 22 : 9));
+    ctx.save(); ctx.translate(f.x, f.y + Math.sin(f.t * 2.1) * 3 * red);
+    ctx.rotate(0.06 * sw * red); ctx.scale(f.dir * (1 + 0.04 * sw * red), 1 - 0.03 * sw * red);
+    if (f.hit > 0 && red) ctx.globalAlpha = 0.75 + 0.25 * Math.sin(f.t * 40);
+    ctx.drawImage(im, -f.w / 2, -f.h / 2, f.w, f.h);
+    ctx.restore();
+  }
+}
 function genUpTo(yTop) {
   while (topGen > yTop) {
     const h = -topGen / PX_PER_M, D = diffAt(h);
@@ -1060,6 +1287,7 @@ function genUpTo(yTop) {
     for (const p of row) plats.push(p);
     const safe = row.filter(p => 'nbq'.includes(p.type));
     if (safe.length) maybeItem(safe[Math.floor(rngP() * safe.length)]);
+    maybeFoe(row, hm);
   }
 }
 
@@ -1123,6 +1351,7 @@ function shockwave(x, y, r, breakFragile) {
     const cx = p.x + p.w / 2;
     if (Math.hypot(cx - x, p.y - y) > r) continue;
     if (p.type === 'x') { p.type = 'n'; burst(cx, p.y, '#ff5a6a', 8); }
+    if (p.foe) foeDie(p, x);
     if (breakFragile && (p.type === 'c' || p.type === 'd') && !p.broken) { if (p.type === 'c') shatter(p, x); else p.broken = true; }
   }
   for (const it of items) if (it.type === 'coin' && Math.hypot(it.x - x, it.y - y) < r) collect(it);
@@ -1134,17 +1363,38 @@ function shockwave(x, y, r, breakFragile) {
 // Kaydırma (1.2.1): her parmak ayrı izlenir. Eskiden tek "drag" vardı: kaydırırken ikinci parmakla dokununca
 // ilk parmağın hareketi kopuyor, parmak kaldırılana kadar sağa-sola gitmiyordu ("takılma").
 // Geri sayımda da kaydırma işlenir (eskiden yalnız 'play'de), böylece tur başında ilk hareket kaybolmaz.
+// 5 Ara (Anıl: "bazen sağ-sol kaydırırken takılıyor, istediğim yere gitmiyor"; Codex incelemesi):
+// - yalnız bir parmak yönlendirir (steer); diğerleri dokunma için izlenir, devirde referans güncel konumdan başlar
+// - yön değişince topun önünde birikmiş hedef silinir (eskiden sola çekerken top hâlâ sağa gidiyordu)
+// - hedef toptan en çok TX_GAP uzaklaşır; ters yöne kaydırma buz/bant ivmesini frenler
 const drags = new Map();
 const keys = {};
+let steerId = null;
+const TX_GAP = 100;                                   // hedef toptan en çok bu kadar önde (px)
+function dropDrags() { for (const id of drags.keys()) { try { game.releasePointerCapture(id); } catch (_) {} } drags.clear(); steerId = null; }
 game.addEventListener('pointerdown', e => {
   if (e.target.closest('button,input,label')) return;
-  drags.set(e.pointerId, { x: e.clientX, y: e.clientY, lx: e.clientX, t: performance.now(), moved: 0 });
+  drags.set(e.pointerId, { x: e.clientX, y: e.clientY, lx: e.clientX, t: performance.now(), moved: 0, far: 0 });
+  if (steerId == null || !drags.has(steerId)) steerId = e.pointerId;
   try { game.setPointerCapture(e.pointerId); } catch (_) {}
 });
 function dragMove(e) {
   const drag = drags.get(e.pointerId); if (!drag) return;
   const dx = e.clientX - drag.lx; drag.lx = e.clientX; drag.moved += Math.abs(dx);
-  if (state === 'play' || state === 'count') { P.tx += dx / scale * S.sens; if (Math.abs(dx) > 1) P.face = Math.sign(dx); }
+  drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y));
+  if (e.pointerId !== steerId || !dx) return;
+  if (state === 'play' || state === 'count') {
+    const d = dx / scale * S.sens, gap = P.tx - P.x;
+    if (gap * d < 0) P.tx = P.x;                                   // yön döndü: eski yöndeki birikmiş hedefi at
+    if (P.mx * d < 0) P.mx *= 0.5;                                 // ters yöne kaydırma kayma ivmesini frenler
+    P.tx += d;
+    P.tx = Math.max(P.x - TX_GAP, Math.min(P.x + TX_GAP, P.tx));
+    if (Math.abs(dx) > 1) P.face = Math.sign(dx);
+  }
+}
+function steerHandoff() {                                          // yönlendiren parmak kalktı: kalan parmak devralır
+  steerId = null;
+  for (const [id, d] of drags) { steerId = id; break; }
 }
 game.addEventListener('pointermove', e => {
   if (e.getCoalescedEvents && drags.has(e.pointerId)) { const ev = e.getCoalescedEvents(); if (ev.length > 1) { for (const c of ev) dragMove(c); return; } }
@@ -1152,23 +1402,24 @@ game.addEventListener('pointermove', e => {
 });
 game.addEventListener('pointerup', e => {
   const drag = drags.get(e.pointerId); if (!drag) return;
-  drags.delete(e.pointerId);
+  dragMove(e);                                                     // son konumdaki hareket kaybolmasın
+  drags.delete(e.pointerId); if (e.pointerId === steerId) steerHandoff();
   const dt = performance.now() - drag.t, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (state === 'menu') {                         // 1.3.2: kaydır (yalnız ana menü açıkken; Ayarlar/Rekorlar üstteyse değil)
     if (!$('menu').classList.contains('on')) return;
     // kaydır → mekân değişir, dokun → oyun başlar
     if (dt < 600 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) switchWorld(dx < 0 ? 1 : -1);
-    else if (dt < 400 && drag.moved < 14 && Math.abs(dy) < 30) goPlay();
+    else if (dt < 400 && drag.far < 14) goPlay();
     return;
   }
   if (state === 'play') {
     if (dt < 320 && Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.4) {
       if (dy > 0 && gt - lastLandT > 0.08) { P.vy = Math.max(P.vy, 950); burst(P.x, P.y - R, '#fff', 5); }
-    } else if (dt < 220 && drag.moved < 12) onTap();
+    } else if (dt < 220 && drag.far < 12) onTap();
   }
 });
-game.addEventListener('pointercancel', e => drags.delete(e.pointerId));
-game.addEventListener('lostpointercapture', e => drags.delete(e.pointerId));
+game.addEventListener('pointercancel', e => { drags.delete(e.pointerId); if (e.pointerId === steerId) steerHandoff(); });
+game.addEventListener('lostpointercapture', e => { drags.delete(e.pointerId); if (e.pointerId === steerId) steerHandoff(); });
 addEventListener('keydown', e => {
   if (keys[e.key]) return;
   keys[e.key] = true;
@@ -1213,6 +1464,8 @@ function menuStep(dt) {
   camY = -menuGround();
   P.vy += G * dt; P.y += P.vy * dt;
   P.sq += (0 - P.sq) * Math.min(1, dt * 12);
+  dropStep(dt);                                    // menüde de damla hıza göre uzar (Codex P3)
+  charStep(dt);
   P.px = P.x; P.x += (P.tx - P.x) * Math.min(1, dt * 2.2);
   P.look += ((P.x - P.px) / dt / 300 - P.look) * Math.min(1, dt * 10);
   if (P.y > -R && P.vy > 0) {
@@ -1255,11 +1508,12 @@ function faceStep(dt) {
 }
 function step(dt) {
   faceStep(dt);
+  if (state === 'play' || state === 'pop') { foeTick(dt); stepFish(dt, camMeters()); }   // oyun zamanı: duraklatmada donar
   if (state === 'menu') return menuStep(dt);
-  if (state === 'count') { countT -= dt; showCount(); if (countT <= 0) { state = 'play'; windOn(true); } }
+  if (state === 'count') { countT -= dt; showCount(); hStep(dt); if (countT <= 0) { state = 'play'; windOn(true); } return; }
   if (state === 'pop') return popStep(dt);
   if (state !== 'play') return;
-  if (freezeT > 0) { freezeT -= dt; return; }              // vuruş duraksaması
+  if (freezeT > 0) { freezeT -= dt; hStep(dt); return; }   // vuruş duraksaması: dünya durur, parmağın kontrolü durmaz
   gt += dt;
   elapsed += dt;
   playT += dt;
@@ -1269,7 +1523,14 @@ function step(dt) {
   if (hasPow('feather')) usePow('feather', dt);
   if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
 
-  // yatay: hedef takibi + momentum (buz, bant, atılma)
+  hStep(dt);
+  stepVertical(dt);
+  if (mode === 'duel' && duel.on && state === 'play' && gt - duel.posT >= 0.1) {   // rakibe konum (10 Hz)
+    duel.posT = gt; duelSend({ t: 'pos', n: duel.round, x: Math.round(P.x), y: Math.round(P.y), m: Math.floor(-maxY / PX_PER_M) });
+  }
+}
+// yatay: hedef takibi + momentum (buz, bant, atılma)
+function hStep(dt) {
   const k = (keys.ArrowLeft || keys.a ? -1 : 0) + (keys.ArrowRight || keys.d ? 1 : 0);
   P.tx += k * 420 * dt + P.mx * dt;
   P.mx *= Math.exp(-dt * (P.onIce ? 0.9 : 2.6));
@@ -1280,7 +1541,8 @@ function step(dt) {
   if (Math.abs(P.vxm) > 30) P.face = Math.sign(P.vxm);
   if (P.x < -R) { P.x += W + 2 * R; P.tx += W + 2 * R; prismTurn(-1); }   // 1.3.0: prizma bölgesinde arka plan döner
   if (P.x > W + R) { P.x -= W + 2 * R; P.tx -= W + 2 * R; prismTurn(1); }
-
+}
+function stepVertical(dt) {
   // dikey
   if (P.stick > 0) {
     const sp = P.stickP;
@@ -1299,6 +1561,7 @@ function step(dt) {
   P.y += P.vy * dt;
   P.peakY = Math.min(P.peakY, P.y);
   P.sq += (0 - P.sq) * Math.min(1, dt * 12);
+  dropStep(dt); charStep(dt);
 
   if (P.wet > 0) { P.wet -= dt; if (!S.reduced && Math.random() < dt * 14) pfx(P.x + fx(-8, 8), P.y + 4, { k: 'drop', vx: fx(-20, 20), vy: fx(0, 60), l: .5, s: 1.6, c: '#8fd4ff' }); }
   for (const p of plats) {
@@ -1317,7 +1580,7 @@ function step(dt) {
     }
     // mıknatıs platformu topu ortasına çeker
     if (p.type === 'a' && P.vy > 0 && P.y < p.y && p.y - P.y < 170 && Math.abs(P.x - (p.x + p.w / 2)) < 120) {
-      P.tx += (p.x + p.w / 2 - P.tx) * Math.min(1, dt * 3);
+      P.tx += (p.x + p.w / 2 - P.tx) * Math.min(1, dt * (drags.size ? 0.8 : 3));   // parmak sürüklerken çekim zayıf
     }
     if (P.vy > 0 && prevY + R <= p.y + 2 && P.y + R >= p.y && P.x > p.x - R * 0.7 && P.x < p.x + p.w + R * 0.7) land(p);
   }
@@ -1366,6 +1629,11 @@ function step(dt) {
   if (gt * 10 >= ghostRec.length / 2 && ghostRec.length < 40000) ghostRec.push(Math.round(P.x), Math.round(P.y));
 
   // düşüş (1.2.1): ekranın altına düşen top boşluğa gider, tur biter. Can yalnız dikenlerde azalır.
+  // balık çarpmasıyla düşen top ölmez (Anıl: "aşağı düşsün, ölmesin"): ekranın dibinden kabarcıkla yukarı fırlar
+  if (fishSave > 0 && P.y + R > camY + H - 10 && P.vy > 0) {
+    fishSave = 0; P.y = camY + H - 10 - R; P.vy = -JUMP * 1.15; P.sq = 0.4; SFX.splash(); buzz(20); mood('wow', 0.8);
+    for (let i = 0; i < (S.reduced ? 4 : 12); i++) pfx(P.x + fx(-14, 14), P.y + fx(0, 14), { k: 'puff', vx: fx(-40, 40), vy: -fx(60, 160), g: -80, l: 0.9, l0: 0.9, s: fx(2, 4.5), c: 'rgba(210,240,255,.7)' });
+  }
   if (P.y - R > camY + H + 20) { SFX.hurt(); buzz(60); mood('sad', 3); endRun('fall'); }
 }
 
@@ -1375,7 +1643,7 @@ function land(p) {
   // zıplama gücü: platform türü × yükseltme + çarpma hızından küçük katkı
   let v = JUMP * PT[p.type].f * jumpMul() + Math.min(80, impact * 0.05);
   P.onIce = p.type === 'i';
-  if (p.type === 'i') P.mx = P.vxm * 0.9 + (P.face || 1) * 70;
+  if (p.type === 'i') P.mx = Math.max(-260, Math.min(260, P.vxm * 0.9 + (P.face || 1) * 70));   // buz kayması sınırlı (eskiden ~250 px sürüklüyordu)
   else if (p.type === 'v') P.mx += p.dir * 280;
   else P.mx *= 0.5;
   if (p.type === 'q') { P.mx = 0; P.wet = 1.4; }
@@ -1399,6 +1667,7 @@ function land(p) {
   if (p.type === 'c') { p.hp--; SFX.crack(); if (p.hp <= 0) shatter(p, P.x); else splinter(p, P.x, 5); }
   if (p.type === 'd') { p.fade = 0.001; glassBreak(p); }
   if (p.type === 'x') spikeHit();
+  if (p.foe) foeLand(p);
 
   // kıl payı
   const edge = Math.min(P.x - p.x, p.x + p.w - P.x);
@@ -1515,6 +1784,10 @@ function drawPart(q) {
       ctx.restore(); break; }
     case 'rub': ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.globalAlpha = Math.min(1, q.l / q.l0 * 2.5);
       ctx.strokeStyle = q.c; ctx.lineCap = 'round'; ctx.lineWidth = q.s * 0.6; ctx.beginPath(); ctx.arc(0, q.s * 0.4, q.s, -2.3, -0.8); ctx.stroke(); ctx.restore(); break;
+    case 'spine': {                                   // diken: uçuş yönüne bakan ince sivri üçgen
+      const an = Math.atan2(q.vy, q.vx), s = q.s; ctx.globalAlpha = Math.min(1, q.l / q.l0 * 2);
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * 0.6, -1.1); ctx.lineTo(-s * 0.6, 1.1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-s * 0.4, -0.35, s * 1.1, 0.5); ctx.restore(); break; }
     case 'stick': ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-q.s, -0.9, q.s * 2, 1.8); ctx.restore(); break;
     case 'snow': ctx.beginPath(); ctx.arc(q.x + Math.sin(q.l * 9) * 2, q.y, q.s, 0, 7); ctx.fill(); break;
     default:
@@ -1526,7 +1799,8 @@ function drawPart(q) {
 // Platform görselleri (ChatGPT, game/plat/*.png): üç parçalı çizim (iki uç sabit, orta esner).
 // surf: görseldeki basılan yüzeyin satırı (saydamlıktan ölçülür) — top tam o çizgiye konar.
 const PLAT = {}, PLAT_K = 0.28;
-for (const k of 'nbcmpiaxdvjuqs') {
+const WPLAT = { orman: { x: 'xo' }, col: { n: 'nc' }, deniz: { n: 'nd' } };
+for (const k of [...'nbcmpiaxdvjuqs', 'xo', 'nc', 'nd']) {
   const im = new Image();
   im.onload = () => {
     let surf = Math.round(im.height * 0.2);
@@ -1943,7 +2217,8 @@ function drawPlat(p, now) {
     if (WALL.complete && WALL.naturalWidth) return drawWall(p);
     ctx.fillStyle = '#5b6470'; rr(p.x, p.y, p.w, p.h, 5); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(p.x + 2, p.y + 3, 2, p.h - 6); return;
   }
-  const sp = PLAT[p.type];
+  // dünyaya özel platform görselleri (5 Ara, Anıl): ormanda dikenli = tahta üstü dikenler; çölde taş = yosunsuz kumtaşı
+  const alt = (WPLAT[WORLD.id] || {})[p.type], sp = PLAT[alt && PLAT[alt] ? alt : p.type];
   if (sp) return drawPlatRich(p, sp, now);
   if (p.type === 's') {
     const cx = p.x + p.w / 2;
@@ -2070,17 +2345,187 @@ function drawItem(it, now) {
   else { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(it.x, y, 11, 0, 7); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ITEM_GLYPH[it.type], it.x, y + 1); }
 }
 
+// Damla (5 Ara, Anıl: "kısa zıplamada az, uzun/hızlı zıplamada çok uzasın, tepeye varırken toparlansın"):
+// yükselirken uzama hızın üssüyle büyür (kısa 440 → ~%12, normal 750 → ~%25, yay 1290 → ~%55), tepeye yaklaşırken hızla söner.
+// Kalkışta birden fırlamasın diye hedefe kısa bir yayla yetişir.
+var dropSt = 0;                                     // var: reset() betik başında çağrılsa da erişilebilir
+function dropStep(dt) {
+  const s = P.vy < 0 ? Math.min(.6, 0.6 * Math.pow(-P.vy / 1300, 1.5)) : Math.min(.1, P.vy / 9000);
+  dropSt += (s - dropSt) * Math.min(1, dt * (s > dropSt ? 22 : 14));
+}
+/* ---------------------------------------------------------------------
+   Karakter canlandırmaları (5 Ara, Anıl: "güzel animasyonlar yapacağız, değişik değişik").
+   Görseller tek parça PNG; el/ayak/dokunaç bölgeleri kaynak dikdörtgenleriyle kesilip eklemlerinden
+   ayrı ayrı döndürülür/uzatılır. Durum oyun adımında (charStep) ilerler, çizim yalnız okur.
+   --------------------------------------------------------------------- */
+var CA = {
+  t: 0,                         // oyun saatiyle ilerleyen süre (duraklatmada durur)
+  ph: 0, amp: 0.1,              // jöle: el-ayak sallama fazı ve şiddeti
+  rot: 0,                       // yıldız: yuvarlanma açısı
+  tail: [],                     // yıldız: kuyruklu yıldız izi
+  puffT: 9, puffPk: 0,          // pofuduk: kalkıştan beri süre, son tepe
+  oct: 0,                       // ahtapot: dokunaç uzaması
+  cbAx: 'x', cbP: 0, cbSg: 1,   // buzi: küp dönüşü ekseni, ilerleme (0 = dönmüyor), yön
+  prevVy: 0,
+  reset() { this.tail.length = 0; this.puffT = 9; this.oct = 0; this.cbP = 0; this.rot = 0; this.prevVy = 0; }
+};
+function charStep(dt) {
+  // menüde P.vxm güncellenmez: yatay hızı konumdan al (Codex P3)
+  const ch = curChar(), id = ch.id, vy = P.vy, vx = state === 'menu' ? (P.x - P.px) / Math.max(dt, 1e-4) : (P.vxm || 0), red = S.reduced ? 0.35 : 1;
+  CA.t += dt;
+  const takeoff = vy < -280 && CA.prevVy > -60; CA.prevVy = vy;
+  const up = Math.max(0, -vy);
+  // tüm karakterlerin durumu yürür (karakter değişince takılı kalmasın), maliyet önemsiz
+  for (const q of CA.tail) q.l -= dt;
+  while (CA.tail.length && CA.tail[0].l <= 0) CA.tail.shift();
+  if (id === 'jole') {
+    const sp = Math.min(1.3, Math.hypot(vx, vy) / 900);
+    CA.amp += (0.12 + sp * 0.85 - CA.amp) * Math.min(1, dt * 6);
+    CA.ph += dt * (4 + sp * 12);
+  } else if (id === 'yildiz') {
+    if (Math.abs(vx) > 25) CA.rot += vx * dt / 38;                       // sağa: saat yönü, sola: tersi
+    else { const k = Math.PI * 2 / 5, tg = Math.round(CA.rot / k) * k; CA.rot += (tg - CA.rot) * Math.min(1, dt * 5); }  // durunca yıldız dik oturur
+    if (vy < -120 && !S.reduced) CA.tail.push({ x: P.x, y: P.y + R * 0.15, l: 0.42, l0: 0.42, w: (Math.random() - 0.5) * 3, f: Math.min(1, up / 900) });
+    if (CA.tail.length > 70) CA.tail.shift();
+  } else if (id === 'bulut') {
+    if (takeoff) { CA.puffT = 0; CA.puffPk = 0; }
+    if (CA.puffT < 9) {
+      const t0 = CA.puffT; CA.puffT += dt;
+      const pk = Math.floor((CA.puffT - 0.11) * 2.4);                     // her şişme tepesinde puf bulutu
+      if (CA.puffT < 1.3 && t0 >= 0.11 && pk > CA.puffPk - 1 && pk >= CA.puffPk) {
+        CA.puffPk = pk + 1;
+        const n = Math.round(5 * red) + 1;
+        for (let i = 0; i < n; i++) { const a = Math.random() * 6.28; pfx(P.x + Math.cos(a) * 12, P.y - 4 + Math.sin(a) * 10, { k: 'puff', vx: Math.cos(a) * 60, vy: Math.sin(a) * 50, g: -20, dr: 4, l: 0.5, s: 3 + Math.random() * 2.5, c: 'rgba(255,225,240,.9)' }); }
+      }
+    }
+  } else if (id === 'cilek') {
+    const f = Math.min(1.4, up / 1000);
+    const col = () => ['#ff2f55', '#ff6f9a', '#e8323c', '#ff9ec0'][Math.floor(Math.random() * 4)];
+    const drop = () => pfx(P.x + (Math.random() - 0.5) * 12, P.y + R * 0.4, { k: 'drop', vx: -vx * 0.15 + (Math.random() - 0.5) * 70, vy: 40 + Math.random() * 90, g: 650, l: 0.5 + Math.random() * 0.45, s: 1.8 + Math.random() * 1.6 * (0.6 + f), c: col() });
+    if (takeoff) { const n = Math.round((5 + f * f * 16) * red); for (let i = 0; i < n; i++) drop(); }
+    if (vy < -150) { let m = dt * 70 * f * f * red; while (m > 0) { if (Math.random() < m) drop(); m -= 1; } }
+  } else if (id === 'kaktus') {                                        // zıplayınca etrafa sivri gri dikenler saçar
+    if (takeoff) {
+      const f = Math.min(1.4, up / 1000), n = Math.round((7 + f * 9) * (S.reduced ? 0.5 : 1));
+      for (let i = 0; i < n; i++) {
+        const a = Math.PI * 2 * i / n + (Math.random() - 0.5) * 0.5, v = 170 + Math.random() * 120 + f * 110;
+        pfx(P.x + Math.cos(a) * 11, P.y - 4 + Math.sin(a) * 11, { k: 'spine', vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 420, dr: 2.2, l: 0.45 + Math.random() * 0.3, s: 4 + Math.random() * 2.5, c: ['#9aa3ad', '#c4cad1', '#7c848e'][i % 3] });
+      }
+    }
+  } else if (id === 'ahtapot') {
+    const tg = vy < 0 ? Math.min(1, Math.max(0, (up - 380) / 650)) : 0;  // uzun zıplayışta kollar çıkar, tepede toplanır
+    CA.oct += (tg - CA.oct) * Math.min(1, dt * (tg > CA.oct ? 9 : 7));
+  } else if (id === 'buz') {
+    const air = Math.abs(vy) > 60 || CA.cbP > 0;
+    const side = Math.abs(vx) > 70;
+    if (CA.cbP > 0 || (air && side)) {
+      if (CA.cbP === 0) CA.cbSg = Math.sign(vx) || CA.cbSg;
+      CA.cbP += dt / 0.24;
+      if (CA.cbP >= 1) {                                                // çeyrek tur bitti: eksen değişir (x ↔ z), sürüyorsa yeniden
+        CA.cbP = 0; CA.cbAx = CA.cbAx === 'x' ? 'z' : 'x';
+        if (air && side && Math.abs(vy) > 60) { CA.cbSg = Math.sign(vx) || CA.cbSg; CA.cbP = 1e-4; }
+      }
+    }
+  }
+}
+// yıldızın kuyruğu: başta kalın ve parlak, geride incelip duman gibi dağılır
+function drawCharFx() {
+  if (!CA.tail.length || curChar().id !== 'yildiz' || P.popped) return;
+  const n = CA.tail.length;
+  for (let i = 0; i < n; i++) {
+    const q = CA.tail[i], f = Math.max(0, q.l / q.l0), age = 1 - f;
+    const r = R * (0.25 + 0.75 * Math.pow(f, 1.3)) * (0.6 + 0.4 * q.f) + age * 3;  // geride hem incelir hem dağılır
+    ctx.globalAlpha = 0.16 * f * (0.5 + 0.5 * q.f);
+    ctx.fillStyle = '#b58cff'; ctx.beginPath(); ctx.arc(q.x + q.w * age * 4, q.y + age * 6, r * 1.35, 0, 7); ctx.fill();
+    ctx.globalAlpha = 0.28 * f * f;
+    ctx.fillStyle = '#fff2c4'; ctx.beginPath(); ctx.arc(q.x, q.y, r * 0.5, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+// kaynak görselden (192 px) bir bölgeyi eklem noktası etrafında döndürüp/ölçekleyip çizer
+const CK = () => CH_SZ / 192;
+function chPart(c, im, sx, sy, sw, sh, px, py, ang = 0, kx = 1, ky = 1) {
+  const k = CK();
+  c.save(); c.translate(-CH_SZ / 2 + px * k, R - CH_SZ + py * k); if (ang) c.rotate(ang); if (kx !== 1 || ky !== 1) c.scale(kx, ky);
+  c.drawImage(im, sx, sy, sw, sh, (sx - px) * k, (sy - py) * k, sw * k, sh * k); c.restore();
+}
+// görselden türetilen önbellekli tuvaller: el-ayak bölgeleri silinmiş gövde, küp yüzü dokusu
+const CH_CV = {};
+function chCv(key, im, fn) {
+  if (CH_CV[key]) return CH_CV[key];
+  const c = document.createElement('canvas'); c.width = c.height = 192; const g = c.getContext('2d'); fn(g, im); return (CH_CV[key] = c);
+}
+function chFace(c, ch) { c.save(); c.translate(0, R - CH_SZ + ch.fy * CH_SZ - 1); c.scale(ch.fs, ch.fs); drawFace(c); c.restore(); }
+const CHAR_DRAW = {
+  jole(c, ch, im) {                    // el-ayak sallar, hız arttıkça hızlı ve geniş
+    const a = CA.amp, s1 = Math.sin(CA.ph), s2 = Math.sin(CA.ph + Math.PI);
+    chPart(c, im, 38, 166, 58, 26, 68, 166, s2 * a * 0.6);                // sol ayak (gövde altından, piksel ölçüsüyle)
+    chPart(c, im, 96, 166, 58, 26, 122, 166, s1 * a * 0.6);               // sağ ayak
+    const body = chCv('jole', im, (g, im) => { g.drawImage(im, 0, 0); g.clearRect(0, 98, 15, 41); g.clearRect(177, 98, 15, 41); g.clearRect(0, 166, 192, 26); });
+    chPart(c, body, 0, 0, 192, 192, 96, 96);                              // gövde (kol/ayak kökleri silinmiş)
+    chPart(c, im, 0, 98, 15, 41, 15, 118, (0.35 + s1 * 1.0) * a, 1 + a * 0.3, 1 + a * 0.3);         // sol kol: gövde kenarının (x 14) dışı; artı açı yukarı
+    chPart(c, im, 177, 98, 15, 41, 177, 118, -(0.35 + s2 * 1.0) * a, 1 + a * 0.3, 1 + a * 0.3);     // sağ kol
+    chFace(c, ch);
+  },
+  yildiz(c, ch, im) {                  // yuvarlanarak döner; yüz dik kalır
+    const k = CK(), cy = R - CH_SZ + 104 * k;                             // yıldızın ağırlık merkezi
+    c.save(); c.translate(0, cy); c.rotate(CA.rot); c.drawImage(im, -CH_SZ / 2, -104 * k, CH_SZ, CH_SZ); c.restore();
+    chFace(c, ch);
+  },
+  bulut(c, ch, im) {                   // kalkıştan sonra puf puf şişip söner
+    const t = CA.puffT, e = t < 1.4 ? Math.exp(-t * 1.9) * (0.5 - 0.5 * Math.cos(Math.max(0, t - 0.06) * Math.PI * 2 * 2.4)) : 0;
+    const sc = 1 + 0.3 * e, cy = R - CH_SZ / 2;
+    c.save(); c.translate(0, cy); c.scale(sc * (1 + 0.04 * e), sc); c.translate(0, -cy);
+    c.drawImage(im, -CH_SZ / 2, R - CH_SZ, CH_SZ, CH_SZ); chFace(c, ch); c.restore();
+  },
+  ahtapot(c, ch, im) {                 // kollar aşağı uzar ve açılır, tepede toplanır
+    const o = CA.oct, wig = Math.sin(CA.t * 13) * o * 0.12;
+    c.save();
+    const k = CK(); c.translate(-CH_SZ / 2 + 96 * k, R - CH_SZ + 118 * k); c.transform(1, 0, wig, 1, 0, 0); c.scale(1 + o * 0.3, 1 + o * 1.1);
+    c.drawImage(im, 0, 112, 192, 80, -96 * k, -6 * k, 192 * k, 80 * k); c.restore();
+    chPart(c, im, 0, 0, 192, 126, 96, 60);                                // kafa dokunaçların üstünü örter
+    chFace(c, ch);
+  },
+  buz(c, ch, im) {                     // x ve z ekseninde sırayla çeyrek tur: gerçek küp
+    if (CA.cbP <= 0) { c.drawImage(im, -CH_SZ / 2, R - CH_SZ, CH_SZ, CH_SZ); chFace(c, ch); return; }
+    const u = CA.cbP, e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, th = e * Math.PI / 2 * CA.cbSg;
+    const h = CH_SZ * 0.43, cy = R - h - 1, cs = Math.cos(th), sn = Math.sin(th);
+    const rot = CA.cbAx === 'x' ? ([x, y, z]) => [x, y * cs - z * sn, y * sn + z * cs] : ([x, y, z]) => [x * cs - y * sn, x * sn + y * cs, z];
+    // yüz: köşe0, köşe(+u), köşe(+v), normal
+    const F = [[[-1, -1, 1], [1, -1, 1], [-1, 1, 1], [0, 0, 1]], [[-1, -1, -1], [1, -1, -1], [-1, -1, 1], [0, -1, 0]], [[-1, 1, 1], [1, 1, 1], [-1, 1, -1], [0, 1, 0]],
+      [[1, -1, -1], [-1, -1, -1], [1, 1, -1], [0, 0, -1]], [[-1, -1, -1], [-1, -1, 1], [-1, 1, -1], [-1, 0, 0]], [[1, -1, 1], [1, -1, -1], [1, 1, 1], [1, 0, 0]]];
+    const T = 192, tex = chCv('buzKup', im, (g, im) => {                  // opak buz yüzü: gövdenin iç karesi + parlak kenar
+      g.drawImage(im, 30, 28, 132, 128, 0, 0, 192, 192);
+      g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#7fd0f6'; g.fillRect(0, 0, 192, 192); g.globalCompositeOperation = 'source-over';
+      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 10; g.strokeRect(5, 5, 182, 182);
+    });
+    for (const [a, b, d, nrm] of F) {
+      const nz = rot(nrm)[2]; if (nz <= 0.02) continue;
+      const A = rot(a), Bp = rot(b), D = rot(d);
+      c.save(); c.translate(0, cy);
+      c.transform((Bp[0] - A[0]) * h / T, (Bp[1] - A[1]) * h / T, (D[0] - A[0]) * h / T, (D[1] - A[1]) * h / T, A[0] * h, A[1] * h);
+      c.drawImage(tex, 0, 0);
+      c.fillStyle = `rgba(20,60,110,${(1 - nz) * 0.45})`; c.fillRect(0, 0, T, T);
+      c.restore();
+    }
+  }
+};
 function drawBall(now) {
   if (P.popped) return;
   // hızla uzama + çarpma yönünden yaylı ezilme (hacim korunur gibi)
-  const B = BODY, dq = B.dq, ca = Math.cos(B.da), sa = Math.sin(B.da);
-  const st = (P.vy < 0 ? Math.min(.22, -P.vy / 5200) : Math.min(.12, P.vy / 9000)) * Math.max(0, 1 - Math.max(0, dq) * 6); // ezilirken uzama bekler
-  const sx = 1 + P.sq * .5 - st * .45, sy = 1 - P.sq * .42 + st;
+  const ch = curChar(), drop = ch.id === 'damla', ice = ch.id === 'buz';
+  // damlada iniş titreşimi kısık: yoksa her zıplamada aynı büyük sarsıntı hız uzamasını örtüyor (ölçüm: normal ve yay aynı görünüyordu)
+  // buz sert: küp dönerken yassılıp uzamasın
+  const B = BODY, dq = B.dq * (drop ? 0.3 : ice ? 0.2 : 1), ca = Math.cos(B.da), sa = Math.sin(B.da);
+  const wait = Math.max(0, 1 - Math.max(0, dq) * 6); // ezilirken uzama bekler
+  const st = ice ? 0 : drop ? dropSt * wait : (P.vy < 0 ? Math.min(.22, -P.vy / 5200) : Math.min(.12, P.vy / 9000)) * wait;
+  const sq = P.sq * (ice ? 0.25 : 1), sx = 1 + sq * .5 - st * (drop ? .5 : .45), sy = 1 - sq * .42 + st;
   const blink = iframes > 0 && Math.floor(iframes * 14) % 2 === 0;
-  const ch = curChar(), spr = isSprite(ch), cy = spr ? (2 * R - CH_SZ) / 2 : 0, rr = spr ? CH_SZ / 2 + 4 : R + 6;
+  const spr = isSprite(ch), cy = spr ? (2 * R - CH_SZ) / 2 : 0, rr = spr ? CH_SZ / 2 + 4 : R + 6;
   // temas anında top birkaç kare çarptığı yerde ezik kalır, sonra yaylanıp yetişir (yalnız çizim; fizik aynı)
   let bx = P.x, by = P.y;
-  if (B.hold > 0 && B.ax != null) { const k = B.hold / 0.1, w = k * k; bx += (B.ax - bx) * w; by += (B.ay - by) * w; }
+  // yalnız dikeyde temas noktasında tutulur; yatayda tutmak kaydırırken her inişte takılma gibi görünüyordu (Codex)
+  if (B.hold > 0 && B.ax != null) { const k = B.hold / 0.1, w = k * k; by += (B.ay - by) * w; }
   ctx.save(); ctx.translate(bx, by + R * (1 - sy));
   ctx.translate(ca * R * dq * 0.9, sa * R * dq * 0.9);           // temas tarafı yerinde kalır
   ctx.rotate(B.da); ctx.scale(1 - dq, 1 + dq * 0.75); ctx.rotate(-B.da);
@@ -2172,7 +2617,9 @@ function draw() {
   }
 
   const inMenu = state === 'menu';
+  drawFish(now);                                   // platformların arkasından geçer
   for (const p of plats) if (!p.gone) drawPlat(p, now);
+  for (const p of plats) if (p.foe) drawFoe(p, now);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const it of items) drawItem(it, now);
 
@@ -2183,13 +2630,21 @@ function draw() {
     const gx = ghostPlay[i0 * 2] + (ghostPlay[i1 * 2] - ghostPlay[i0 * 2]) * u, gy = ghostPlay[i0 * 2 + 1] + (ghostPlay[i1 * 2 + 1] - ghostPlay[i0 * 2 + 1]) * u;
     const ga = Math.min(1, Math.max(0, (Math.hypot(gx - P.x, gy - P.y) - R) / (R * 3)));
     if (ga > 0.02) {
-      ctx.globalAlpha = .35 * ga; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx, gy, R, 0, 7); ctx.fill();
-      ctx.globalAlpha = .6 * ga; ctx.font = '9px system-ui'; ctx.fillText(t('ghost'), gx, gy - 20); ctx.globalAlpha = 1;
+      // 5 Ara (Anıl): hayalet seçili karakterin siluetinde (yuvarlak değil); top seçiliyse zaten yuvarlak
+      const ch = curChar(), sil = isSprite(ch) ? ghostSil(ch) : null;
+      ctx.globalAlpha = .35 * ga;
+      if (sil) ctx.drawImage(sil, gx - CH_SZ / 2, gy + R - CH_SZ, CH_SZ, CH_SZ);
+      else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx, gy, R, 0, 7); ctx.fill(); }
+      const ly = sil ? gy + R - CH_SZ - 6 : gy - 20;
+      ctx.globalAlpha = .6 * ga; ctx.font = '9px system-ui'; ctx.fillText(t('ghost'), gx, ly); ctx.globalAlpha = 1;
     }
   }
 
+  if (mode === 'duel' && state !== 'menu') drawOpp();
+
   // iz: mükemmel zincir uzadıkça uzar ve maviye döner
   const hot = Math.min(1, chain / 4);
+  if (!(hot === 0 && curChar().id === 'yildiz'))      // yıldızın kendi kuyruğu var; zincir yoksa sarı iz üstüne binmesin
   for (let i = 0; i < trail.length; i++) {
     const q = trail[i], a = i / trail.length;
     ctx.fillStyle = `rgba(${Math.round(255 - hot * 128)},${Math.round(190 + hot * 42)},${Math.round(70 + hot * 185)},${a * (0.3 + hot * 0.3)})`;
@@ -2203,6 +2658,7 @@ function draw() {
   }
   for (const q of parts) drawPart(q);
   ctx.globalAlpha = 1;
+  drawCharFx();
   drawBall(now);
 
   ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2272,13 +2728,15 @@ function showCount() {
 /* =====================================================================
    15. EKRANLAR
    ===================================================================== */
-const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'records', 'settings', 'gamesScr', 'storeScr'];
+const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'records', 'settings', 'gamesScr', 'storeScr', 'duelAsk', 'duelRes'];
 function show(id) {
+  try { dropDrags(); } catch (_) {}                 // ekran değişince süren dokunuşlar yeni duruma taşınmasın (Codex)
   SCREENS.forEach(s => $(s).classList.toggle('on', s === id));
   $('hud').style.display = $('pauseBtn').style.display = id ? 'none' : '';   // ekran açıkken oyun göstergesi arkada görünmesin
   if (id) { $('count').style.display = $('hint').style.display = 'none'; countShown = 0; clearTimeout(countTO); }
 }
 function menu() {
+  duelLeave();
   clearTimeout(goPlay.to); $('hud').classList.remove('enter'); $('pauseBtn').classList.remove('enter');
   setWorld(S.wn); bgPinMenu();
   state = 'menu'; mode = 'endless'; reset(); show('menu'); windOn(false); $('menu').classList.remove('go'); renderWorldSel();
@@ -2286,10 +2744,12 @@ function menu() {
   $('titleNote').textContent = S.titles.length ? '« ' + t(S.titles[S.titles.length - 1]) + ' »' : '';
   $('chipBest').textContent = S.best + ' m';
   $('chipCoins').textContent = nfmt(S.bank);
+  renderPeers(); netSync();
 }
 // Ana menü zaten oyunun başlangıç anı: dokununca top zıplar, alt düğmeler aşağı, üst kısım yukarı kayar, gösterge yukarıdan iner.
 function goPlay() {
   if (state !== 'menu' || WT.t < 1 || !$('menu').classList.contains('on')) return;
+  if (duel.inv) { duel.inv = null; renderPeers(); }
   mode = 'endless'; state = 'play'; windOn(true); BG.pin = null; camIntro = 0.9;
   S.st.runs++; save();
   P.vy = -JUMP * 1.1; P.sq = 0.4; P.tx = P.x; SFX.spring(); haptic('medium'); burst(P.x, P.y + R, '#ffd34d', 12); impact(0, 1, 0.8);
@@ -2320,6 +2780,7 @@ function renderWorldSel() {
   $('wDots').innerHTML = WORLDS.map(w => `<i class="${w === WORLD ? 'on' : ''}"></i>`).join('');
 }
 function togglePause() {
+  if (mode === 'duel') { if (state === 'play' || state === 'count') show('confirm'); return; }   // yarışta zaman durmaz
   if (state === 'play' || state === 'count') { state = 'paused'; show('pause'); windOn(false); flushTime(); }
   else if (state === 'paused') { show(null); state = 'count'; countT = 1.5; }
 }
@@ -2399,6 +2860,7 @@ function saveGhost() { S.ghosts[ghostKey()] = { d: todayStr(), pts: ghostRec }; 
 /* ---- sonuç ---- */
 let lastResult = null;
 function endRun(reason) {
+  if (mode === 'duel') return duelDone(reason);
   if (state === 'over') return;
   state = 'over'; windOn(false);
   S.bank = (S.bank || 0) + coins;                    // turda kalan altın kasaya
@@ -2599,12 +3061,246 @@ function syncSettings() {
   $('ver').textContent = 'Hoptop v' + VERSION + ' · Futurastic';
   $('resetBtn').textContent = t('resetRec'); resetArm = false;
   $('tLang').textContent = S.lang === 'tr' ? 'Türkçe' : 'English';
+  $('nick').value = S.nick;
   $('tSkin').textContent = t('skin_' + S.skin);
   $('sens').value = S.sens; $('vol').value = S.vol;
 }
 
 /* ---- düğmeler ---- */
 let resetArm = false;
+/* =====================================================================
+   15b. YEREL AĞ YARIŞI (düello) — 5 Ara 2026 (Anıl)
+   Aynı Wi-Fi'daki iki telefon menüde birbirinin takma adını düğme olarak görür. İlk dokunan davet eder, öbürü kabul
+   edince aynı tohumla (aynı platform dizilimi) 3 oyunluk yarış: 300 m'ye ilk çıkan oyunu alır, kimse çıkamazsa en yükseğe
+   çıkan. 2 olan kazanır; 1-1 ya da beraberlikte 3. oyun. Ağ uygulamada Flutter'da (lib/net.dart: Bonjour + TCP, sunucu yok);
+   tarayıcıda deneme için BroadcastChannel (aynı tarayıcının sekmeleri). Gelen her şey yabancı veri: ad yalnız textContent.
+   ===================================================================== */
+const DUEL_GOAL = 300, NATIVE = !!window.HoptopApp;
+const cleanNick = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+if (!S.nid) { S.nid = Math.random().toString(36).slice(2, 10); save(); }
+if (!cleanNick(S.nick)) { S.nick = (S.lang === 'tr' ? 'Zıpçı' : 'Hopper') + Math.floor(100 + Math.random() * 900); save(); }
+const NET = { peers: new Map(), bc: null };
+let duel = { on: false, opp: null, inv: null, ask: null, round: 0, wins: [0, 0], res: [], me: null, op: null, seed: 1, lastRx: 0, nextTO: 0, sentT: 0 };
+const advertise = () => state === 'menu' || state === 'duelover';
+function netSync() {
+  const adv = advertise() && !duel.on;
+  if (NATIVE) { try { window.HoptopApp.postMessage(JSON.stringify({ net: 'on', adv, id: S.nid, nick: S.nick, ch: S.char })); } catch (_) {} }
+  else if ('BroadcastChannel' in window) {
+    if (!NET.bc) { NET.bc = new BroadcastChannel('hoptop-net'); NET.bc.onmessage = e => netIn(e.data); }
+    if (adv) NET.bc.postMessage({ t: 'hello', id: S.nid, nick: S.nick, ch: S.char });
+    const now = performance.now(); let ch = false;
+    for (const [id, p] of NET.peers) if (now - p.seen > 6000) { NET.peers.delete(id); ch = true; }
+    if (ch) renderPeers();
+  }
+  if (duel.on) {
+    const now = performance.now();
+    if (now - duel.sentT > 1000) duelSend({ t: 'hb' });
+    if (now - duel.lastRx > 8000) duelBroken('duelLost');
+  }
+  if (duel.inv && (performance.now() - duel.inv.t > 15000 || !advertise())) { duel.inv = null; renderPeers(); }
+  if (duel.ask && performance.now() - duel.ask.t > 12000) {      // cevapsız davet: gönderen 15 sn'de vazgeçmeden kapanır (Codex)
+    duel.ask = null; if ($('duelAsk').classList.contains('on')) show(state === 'duelover' ? 'duelRes' : 'menu'); }
+}
+function duelSend(m, to) {
+  const id = to || (duel.opp && duel.opp.id); if (!id) return;
+  m.from = S.nid; m.nick = S.nick; m.ch = S.char; duel.sentT = performance.now();
+  if (NATIVE) { try { window.HoptopApp.postMessage(JSON.stringify({ net: 'send', to: id, m })); } catch (_) {} }
+  else if (NET.bc) NET.bc.postMessage({ t: 'msg', to: id, m });
+}
+window.__net = o => { try { netIn(o); } catch (e) { console.warn('net', e); } };
+function netIn(o) {
+  if (!o || typeof o !== 'object') return;
+  if (o.t === 'peers' && Array.isArray(o.list)) {                 // uygulama: Bonjour'da görünen güncel liste
+    NET.peers.clear();
+    for (const p of o.list.slice(0, 8)) if (p && p.id && p.id !== S.nid) NET.peers.set(String(p.id), { id: String(p.id), nick: cleanNick(p.nick) || '?', ch: String(p.ch || 'top') });
+    renderPeers();
+  } else if (o.t === 'hello') {                                    // tarayıcı: komşu sekme
+    if (!o.id || o.id === S.nid) return;
+    const had = NET.peers.has(o.id);
+    NET.peers.set(String(o.id), { id: String(o.id), nick: cleanNick(o.nick) || '?', ch: String(o.ch || 'top'), seen: performance.now() });
+    if (!had) renderPeers();
+  } else if (o.t === 'msg') {
+    if (o.to && o.to !== S.nid) return;
+    if (o.m && typeof o.m === 'object' && o.m.from && o.m.from !== S.nid) duelMsg(o.m);
+  } else if (o.t === 'err' || o.t === 'gone') {
+    if (duel.on && duel.opp && o.id === duel.opp.id) duelBroken('duelLost');
+    else if (duel.inv && o.id === duel.inv.id) { duel.inv = null; renderPeers(); banner(t('duelUnreach')); }
+  }
+}
+function renderPeers() {
+  const el = $('peers'); if (!el) return;
+  el.textContent = '';
+  for (const p of NET.peers.values()) {
+    const b = document.createElement('button'), wait = duel.inv && duel.inv.id === p.id;
+    b.className = 'peer' + (wait ? ' wait' : ''); b.dataset.go = 'invite'; b.dataset.id = p.id;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="pn"></span><small></small>';
+    b.querySelector('.pn').textContent = p.nick; b.querySelector('small').textContent = wait ? t('duelWait') : t('duelVs');
+    el.appendChild(b);
+  }
+}
+function duelInvite(id) {
+  const p = NET.peers.get(id); if (!p || duel.on || state !== 'menu' && state !== 'duelover') return;
+  duel.inv = { id, nick: p.nick, t: performance.now() }; renderPeers(); duelSend({ t: 'inv' }, id);
+}
+function duelMsg(m) {
+  const from = String(m.from), nick = cleanNick(m.nick) || '?', ch = String(m.ch || 'top');
+  if (duel.on && duel.opp && from === duel.opp.id) { duel.lastRx = performance.now(); duel.opp.nick = nick; duel.opp.ch = ch; }
+  switch (m.t) {
+    case 'inv':
+      if (duel.on || !advertise() || duel.ask) return duelSend({ t: 'busy' }, from);
+      if (duel.inv && duel.inv.id === from) {                    // ikisi aynı anda davet etti: küçük kimlik ev sahibi
+        duel.inv = null; duelBegin({ id: from, nick, ch }, S.nid < from); return; }
+      duel.ask = { id: from, nick, ch, t: performance.now() }; $('dAskT').textContent = t('duelAsk', { n: nick }); show('duelAsk'); SFX.combo(); haptic('medium');
+      return;
+    case 'acc':
+      if (duel.inv && duel.inv.id === from && !duel.on && advertise()) { duel.inv = null; duelBegin({ id: from, nick, ch }, true); }
+      else duelSend({ t: 'bye' }, from);                           // süresi dolmuş/oyundayken gelen kabul: karşı taraf beklemesin (Codex)
+      return;
+    case 'no': case 'busy':
+      if (duel.inv && duel.inv.id === from) { duel.inv = null; renderPeers(); banner(t(m.t === 'no' ? 'duelDeclined' : 'duelBusy', { n: nick })); } return;
+  }
+  if (!duel.on || !duel.opp || from !== duel.opp.id) return;     // aşağısı yalnız eşleşmiş rakipten
+  switch (m.t) {
+    case 'round':
+      if (!duel.host && +m.n === duel.round + 1) {
+        const r = { n: +m.n, seed: m.seed >>> 0, world: Math.abs(m.world | 0) % WORLDS.length };
+        if (duel.round && duel.res.length < duel.round) duel.pending = r;   // önceki oyunun sonucu henüz işlenmedi (Codex)
+        else { duelSend({ t: 'go', n: r.n }); duelRound(r); }
+      } break;
+    case 'go': if (duel.host && duel.waitGo && +m.n === duel.waitGo.n) { const r = duel.waitGo; duel.waitGo = null; duelRound(r); } break;
+    case 'pos': if (+m.n === duel.round) { const o = duel.opp; o.pos = { x: +m.x || 0, y: +m.y || 0, m: m.m | 0 }; if (!o.d) o.d = { ...o.pos }; } break;
+    case 'done':
+      if (+m.n !== duel.round || duel.op) break;
+      duel.op = { m: Math.max(0, m.m | 0), time: +m.time || 0, goal: !!m.goal };
+      if (duel.op.goal && !duel.me && ['play', 'count', 'paused', 'pop', 'shop', 'upgrade'].includes(state)) duelDone('beaten');   // rakip zirvede: oyun bitti
+      duelCheck(); break;
+    case 'bye': duelBroken('duelLeft'); break;
+  }
+}
+function duelBegin(opp, host) {
+  clearTimeout(duel.nextTO);
+  duel = { on: true, host, opp, inv: null, ask: null, round: 0, wins: [0, 0], res: [], me: null, op: null, seed: 1, lastRx: performance.now(), nextTO: 0, sentT: 0, pending: null, waitGo: null, waitT: 0 };
+  netSync(); renderPeers();
+  dResShow({ title: t('duelVsT', { n: opp.nick }), big: t('duelStarting'), note: '', final: false });
+  if (host) duel.nextTO = setTimeout(duelHostNext, 1600);
+}
+function duelHostNext() {
+  if (!duel.on || !duel.host) return;
+  const r = { n: duel.round + 1, seed: (Math.random() * 4294967295) >>> 0, world: S.wn };
+  duel.waitGo = r; duelSend({ t: 'round', ...r });                // misafir başlayınca 'go' döner: iki sayaç aynı anda (Codex)
+  clearTimeout(duel.nextTO); duel.nextTO = setTimeout(() => { if (duel.on && duel.waitGo === r) duelBroken('duelLost'); }, 6000);
+}
+function duelRound(r) {
+  clearTimeout(duel.nextTO); clearTimeout(goPlay.to);
+  duel.round = r.n; duel.seed = r.seed || 1; duel.me = duel.op = null; duel.waitT = 0; duel.opp.pos = duel.opp.d = null; duel.posT = 0;
+  $('menu').classList.remove('go'); $('hud').classList.remove('enter'); $('pauseBtn').classList.remove('enter');
+  mode = 'duel'; GOALM = DUEL_GOAL; setWorld(r.world); BG.pin = null; reset();
+  show(null); state = 'count'; countT = 3; countShown = 0; camIntro = 0; windOn(false);
+  banner(t('duelRound', { n: r.n }));
+}
+// koşu bitti (zirve, düşüş, patlama ya da rakip zirveye çıktı)
+function duelDone(reason) {
+  if (duel.me || !duel.on) return;
+  state = 'duelwait'; windOn(false); S.bank = (S.bank || 0) + coins; flushTime(); save();
+  duel.me = { m: Math.min(DUEL_GOAL, Math.floor(-maxY / PX_PER_M)), time: +elapsed.toFixed(2), goal: reason === 'goal' };
+  duelSend({ t: 'done', n: duel.round, ...duel.me });
+  if (reason === 'goal') { SFX.goal(); buzz([30, 40, 30]); }
+  setTimeout(duelCheck, reason === 'goal' ? 700 : 350);
+}
+const roundWin = (a, b) => a.goal && b.goal ? (a.time < b.time ? 0 : a.time > b.time ? 1 : -1) : a.goal ? 0 : b.goal ? 1 : a.m > b.m ? 0 : a.m < b.m ? 1 : -1;
+const rv = r => r.goal ? fmt(r.time) : r.m + ' m';
+function duelCheck() {
+  if (!duel.on || !duel.me || state !== 'duelwait') return;
+  if (!duel.op) {                                                 // rakip hâlâ oynuyor
+    const o = duel.opp.pos;
+    if (!duel.waitT) duel.waitT = performance.now();
+    if (performance.now() - duel.waitT > 150000) return duelBroken('duelLost');   // 2,5 dk sonuç gelmedi (Codex)
+    dResShow({ title: t('duelRound', { n: duel.round }), big: rv(duel.me), note: t('duelOppPlaying', { n: duel.opp.nick, m: o ? Math.max(0, Math.floor(-(o.y + R) / PX_PER_M)) : 0 }), final: false });
+    clearTimeout(duel.nextTO); duel.nextTO = setTimeout(duelCheck, 400); return;
+  }
+  if (duel.res.length >= duel.round) return;
+  const w = roundWin(duel.me, duel.op);
+  duel.res.push({ me: duel.me, op: duel.op, w }); if (w >= 0) duel.wins[w]++;
+  const done = duel.wins[0] >= 2 || duel.wins[1] >= 2 || duel.round >= 3;
+  if (done) return duelFinal();
+  if (duel.pending) { const r = duel.pending; duel.pending = null; clearTimeout(duel.nextTO);   // ev sahibi çoktan sonraki oyunu açtı
+    duel.nextTO = setTimeout(() => { if (duel.on) { duelSend({ t: 'go', n: r.n }); duelRound(r); } }, 1500); }
+  state = 'duelwait';
+  const head = w < 0 ? t('duelDraw') : w === 0 ? t('duelYouWon') : t('duelWonBy', { n: duel.opp.nick });
+  w === 0 ? (SFX.combo(), mood('joy', 2)) : w === 1 ? SFX.hurt() : SFX.click();
+  let left = 5;
+  const tick = () => {
+    if (!duel.on || state !== 'duelwait') return;
+    dResShow({ title: t('duelRound', { n: duel.round }), big: head, note: t('duelNext', { s: left }), final: false, win: w });
+    if (left-- <= 0) { if (duel.host) duelHostNext(); return; }
+    if (duel.pending) return;
+    duel.nextTO = setTimeout(tick, 1000);
+  };
+  tick();
+}
+function duelFinal() {
+  const [a, b] = duel.wins, sm = duel.res.reduce((s, r) => s + r.me.m, 0), so = duel.res.reduce((s, r) => s + r.op.m, 0);
+  const w = a > b ? 0 : a < b ? 1 : sm > so ? 0 : sm < so ? 1 : -1;
+  state = 'duelover'; duel.on = false; clearTimeout(duel.nextTO); netSync();
+  dResShow({ title: t('duelChamp'), big: w < 0 ? t('duelDraw') : w === 0 ? t('duelYouWon') : t('duelWonBy', { n: duel.opp.nick }), note: '', final: true, win: w });
+  if (w === 0) { SFX.goal(); buzz([30, 40, 30]); confetti(); } else if (w === 1) SFX.hurt();
+}
+function duelBroken(key) {
+  if (!duel.on) return;
+  const nick = duel.opp ? duel.opp.nick : '';
+  duel.on = false; clearTimeout(duel.nextTO);
+  if (['play', 'count', 'paused', 'pop', 'duelwait'].includes(state) || $('duelRes').classList.contains('on')) { state = 'duelover'; windOn(false); }
+  else if (state !== 'duelover') { netSync(); return; }
+  dResShow({ title: t('duelChamp'), big: t(key, { n: nick }), note: '', final: true, win: -2 });
+  netSync();
+}
+function duelLeave() {
+  if (duel.on) duelSend({ t: 'bye' });
+  clearTimeout(duel.nextTO); duel.on = false; duel.ask = null;
+}
+// ara puanlama ve kazanan ekranı (aynı ekran): skor tahtası 3 oyunluk noktalarla
+function dResShow(o) {
+  $('dResT').textContent = o.title; $('dResBig').textContent = o.big; $('dResNote').textContent = o.note || '';
+  const sc = $('duelRes'); sc.classList.toggle('final', !!o.final); sc.classList.toggle('won', o.win === 0); sc.classList.toggle('lost', o.win === 1);
+  $('dResAct').hidden = false; $('dResAct').classList.toggle('one', !o.final); $('dResAct').querySelector('[data-go=rematch]').hidden = !o.final;
+  const board = $('dBoard'); board.textContent = '';
+  const opp = duel.opp || { nick: '?', ch: 'top' };
+  [[S.nick || t('you'), S.char, 0], [opp.nick, opp.ch, 1]].forEach(([nick, ch, k]) => {
+    const row = document.createElement('div'); row.className = 'dRow' + (o.final && o.win === k ? ' champ' : '');
+    const cv = document.createElement('canvas'); cv.width = cv.height = 96; cv.className = 'dFace'; drawMini(cv, ch, o.final ? (o.win === k ? 'joy' : o.win === 1 - k ? 'sad' : 'happy') : 'happy');
+    const nm = document.createElement('span'); nm.className = 'dNick'; nm.textContent = nick;
+    const dots = document.createElement('span'); dots.className = 'dDots';
+    for (let i = 0; i < 3; i++) { const r = duel.res[i], d = document.createElement('i');
+      d.className = !r ? '' : r.w === k ? 'w' : r.w < 0 ? 'd' : 'l'; if (r) d.textContent = rv(k ? r.op : r.me); dots.appendChild(d); }
+    const n = document.createElement('b'); n.textContent = duel.wins[k];
+    row.append(cv, nm, dots, n); board.appendChild(row);
+  });
+  if (!$('duelRes').classList.contains('on')) show('duelRes');
+}
+function drawMini(cv, chId, md) {
+  const c = cv.getContext('2d'), ch = CHARS.find(x => x.id === chId) || CHARS[0];
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 96, 96);
+  if (isSprite(ch)) c.setTransform(2.5, 0, 0, 2.5, 48, 48 - 2.5 * (2 * R - CH_SZ) / 2); else c.setTransform(3.4, 0, 0, 3.4, 48, 48);
+  drawBody(c, ch, { mood: md, gx: 0, gy: md === 'sad' ? 0.5 : -0.3, blink: 0 });
+}
+// rakip: canlı silueti, adı ve yüksekliği; ekran dışındaysa kenarda ok
+function drawOpp() {
+  const o = duel.opp; if (!o || !o.pos || !o.d) return;
+  o.d.x += (o.pos.x - o.d.x) * 0.25; o.d.y += (o.pos.y - o.d.y) * 0.25;
+  const ch = CHARS.find(x => x.id === o.ch) || CHARS[0], sil = isSprite(ch) ? ghostSil(ch) : null;
+  const top = camY + 132, bot = camY + H - 30, y = Math.max(top, Math.min(bot, o.d.y)), off = y !== o.d.y, x = o.d.x;
+  ctx.save(); ctx.globalAlpha = off ? 0.35 : 0.5;
+  if (sil) ctx.drawImage(sil, x - CH_SZ / 2, y + R - CH_SZ, CH_SZ, CH_SZ);
+  else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 0.95; ctx.font = '800 10px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const lab = o.nick + ' · ' + Math.max(0, Math.floor(-(o.pos.y + R) / PX_PER_M)) + ' m' + (off ? (o.d.y < y ? ' ▲' : ' ▼') : '');
+  const ly = y + R - (sil ? CH_SZ : 2 * R) - 8, tw = ctx.measureText(lab).width + 10;
+  ctx.fillStyle = 'rgba(20,12,50,.6)'; rr(x - tw / 2, ly - 7, tw, 14, 7); ctx.fill();
+  ctx.fillStyle = '#ffd34d'; ctx.fillText(lab, x, ly);
+  ctx.restore();
+}
+setInterval(netSync, 2000); netSync();
+
 document.addEventListener('click', e => {
   const bb = e.target.closest('[data-buy]'); if (bb) return tryBuy(bb);
   const ub = e.target.closest('[data-upg]'); if (ub) { SFX.click(); return applyUpgrade(ub.dataset.upg); }
@@ -2617,8 +3313,12 @@ document.addEventListener('click', e => {
   else if (go === 'resume') togglePause();
   else if (go === 'wprev' || go === 'wnext') switchWorld(go === 'wprev' ? -1 : 1);
   else if (go === 'askquit') show('confirm');
-  else if (go === 'pauseback') show('pause');
-  else if (go === 'home') menu();
+  else if (go === 'pauseback') show(mode === 'duel' ? null : 'pause');
+  else if (go === 'home' || go === 'duelhome') menu();
+  else if (go === 'invite') duelInvite(b.dataset.id);
+  else if (go === 'duelyes') { const a = duel.ask; duel.ask = null; if (a) { duelSend({ t: 'acc' }, a.id); duelBegin(a, false); } else show('menu'); }
+  else if (go === 'duelno') { const a = duel.ask; duel.ask = null; if (a) duelSend({ t: 'no' }, a.id); if (state === 'duelover') show('duelRes'); else show('menu'); }
+  else if (go === 'rematch') { if (duel.opp) { duelInvite(duel.opp.id); $('dResNote').textContent = t('duelWait'); } }
   else if (go === 'leaveshop') { show(null); state = 'play'; windOn(true); }   // 1.2.1: sayaçsız, hemen devam
   else if (go === 'share') share();
   else if (go === 'saveimg') saveImage();
@@ -2637,6 +3337,8 @@ document.addEventListener('click', e => {
   else if (['rate', 'privacy', 'support'].includes(go)) openLink(go);
 });
 $('pauseBtn').onclick = togglePause;
+$('nick').onchange = $('nick').onblur = e => { const v = cleanNick(e.target.value); if (v) { S.nick = v; save(); netSync(); } e.target.value = S.nick; };
+$('nick').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 $('tSound').onclick = () => { S.sound = !S.sound; save(); syncSettings(); if (!S.sound) windOn(false); SFX.pickup(); };
 $('tVib').onclick = () => { S.vib = !S.vib; save(); syncSettings(); haptic('heavy'); };
 $('tLang').onclick = () => { S.lang = S.lang === 'tr' ? 'en' : 'tr'; save(); applyLang(); syncSettings(); };
@@ -2677,10 +3379,59 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // test kancası
-window.__zz = { get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, goPlay, switchWorld, get WT() { return WT; },
+// Logo harfleri (5 Ara, Anıl: "harfler ayrı ayrı, hafif hafif birbirine çarparak bounce; beklerken sıralı domino; esnesinler").
+// Her harf: dikey zıplama (yerçekimi) + iniş ezilmesi (yaylı sönüm) + yatay yay; komşuya değince hız aktarır (çarpışma).
+const LOGO = (() => {
+  const el = document.getElementById('logo'); if (!el) return null;
+  const L = [...el.children].map((im, i) => ({ im, y: 0, vy: 0, q: 0, qv: 0, x: 0, vx: 0, base: i === 6 ? -16 : 0, st: i === 6 }));
+  const G = 1500;
+  let last = 0, waveT = 1.2, dir = 1, hopT = 0.8, kicks = [], on = false;
+  const hop = (l, v) => { if (l.y > -1 && l.vy >= 0) l.vy = -v; };
+  L.forEach((l, i) => l.im.addEventListener('pointerdown', e => { e.stopPropagation(); hop(l, 300); l.vx += (Math.random() - .5) * 60; try { SFX.click(); } catch {} }));
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const vis = el.offsetParent !== null && !document.hidden;
+    if (!vis || S.reduced) { if (on) { on = false; L.forEach(l => l.im.style.transform = l.base ? `translateY(${l.base}%) scale(.8)` : ''); } last = t; return; }
+    on = true;
+    const dt = Math.min(0.033, (t - (last || t)) / 1000); last = t;
+    step(dt);
+  }
+  function step(dt) {
+    // domino dalgası: sırayla, yön her dalgada döner
+    if ((waveT -= dt) <= 0) { waveT = 3.4 + Math.random() * 0.8; dir = -dir; L.forEach((l, i) => kicks.push({ l, t: (dir > 0 ? i : 6 - i) * 0.1, v: l.st ? 260 : 210, vx: dir * 80 })); }
+    // dalga arası: rastgele bir harf hafifçe zıplar
+    if ((hopT -= dt) <= 0) { hopT = 0.7 + Math.random() * 0.9; if (waveT > 1.2) hop(L[Math.floor(Math.random() * 7)], 110 + Math.random() * 50); }
+    kicks = kicks.filter(k => { if ((k.t -= dt) > 0) return true; hop(k.l, k.v); k.l.vx += k.vx; return false; });
+    for (let i = 0; i < 7; i++) {
+      const l = L[i];
+      if (l.y < 0 || l.vy < 0) {
+        l.vy += G * dt; l.y += l.vy * dt;
+        if (l.y >= 0 && l.vy > 0) {                       // iniş: ez, komşuları dürt
+          const imp = l.vy; l.y = 0; l.vy = 0; l.qv -= imp * 0.018;
+          if (L[i - 1]) L[i - 1].vx -= imp * 0.22; if (L[i + 1]) L[i + 1].vx += imp * 0.22;
+        }
+      }
+      l.qv += (-520 * l.q - 13 * l.qv) * dt; l.q += l.qv * dt;   // ezilme/esneme yayı (sönümlü, biraz sallanır)
+      l.vx += (-260 * l.x - 9 * l.vx) * dt; l.x += l.vx * dt;    // yatay yay
+    }
+    for (let i = 0; i < 6; i++) {                          // komşu çarpışması: birbirine giren ikili hızlarını takas eder
+      const a = L[i], b = L[i + 1];
+      if (a.x - b.x > 2.5 && a.vx > b.vx) { const t = a.vx; a.vx = b.vx * 0.85; b.vx = t * 0.85; b.qv -= 1.6; a.qv -= 0.8; }
+    }
+    for (const l of L) {
+      const st = l.vy < 0 ? Math.min(0.16, -l.vy / 1800) : 0;   // yükselirken uzar
+      const s = Math.max(-0.3, Math.min(0.3, l.q + st)), sy = 1 + s, sx = 1 - s * 0.7;
+      const tilt = l.vx * 0.04;
+      l.im.style.transform = `translate(${l.x.toFixed(1)}px,${(l.y).toFixed(1)}px)${l.base ? ` translateY(${l.base}%) scale(.8)` : ''} rotate(${tilt.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    }
+  }
+  requestAnimationFrame(frame);
+  return { L, step };
+})();
+window.__zz = { LOGO, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
-  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; } };
+  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };
 })();
 </script>
 </body>
