@@ -34,10 +34,12 @@
   .cmeter i { display: block; height: 100%; background: #7fe0d0; }
   .coins { position: absolute; right: 60px; top: calc(env(safe-area-inset-top) + 32px); font-size: 14px; font-weight: 700; color: #ffd34d; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
   #buffs { position: absolute; left: 14px; top: calc(env(safe-area-inset-top) + 62px); display: flex; flex-direction: column; gap: 5px; }
-  .buff { display: flex; align-items: center; gap: 5px; font-size: 13px; }
-  .buff img, .ico { width: 20px; height: 20px; object-fit: contain; }
-  .buff b { display: block; width: 44px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
-  .buff b i { display: block; height: 100%; background: #c9a7ff; }
+  .buff { display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; border-radius: 99px; background: rgba(20,14,48,.55);
+    font-size: 12.5px; font-weight: 900; font-variant-numeric: tabular-nums; transition: opacity .3s; }
+  .buff img, .ico { width: 26px; height: 26px; object-fit: contain; }
+  .buff.low { animation: lowP .6s ease-in-out infinite alternate; }
+  @keyframes lowP { to { opacity: .45; } }
+  .buff .dots { display: flex; gap: 3px; } .buff .dots i { width: 7px; height: 7px; border-radius: 50%; background: #7fd0ff; box-shadow: 0 0 4px #7fd0ff; }
   #pauseBtn { position: absolute; right: 12px; top: calc(env(safe-area-inset-top) + 24px);
     width: 38px; height: 38px; border-radius: 12px; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 16px; }
   #skills { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px);
@@ -198,6 +200,7 @@
   .stHead h2 { margin: 0; }
   .stHero { width: 100%; margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; text-align: left;
     background: linear-gradient(135deg, rgba(255,211,77,.22), rgba(255,138,92,.12)); box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.45); }
+  .stHero img { width: 52px; height: 52px; flex: none; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
   .stHero svg { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .stHero small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; opacity: .7; }
   .stHero b { display: block; font-size: 30px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -253,11 +256,11 @@
     box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .chip img { width: 22px; height: 22px; }
   .mbot { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px; }
-  .play { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border: 0; border-radius: 24px; color: var(--ink); text-align: left;
+  .play { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px 18px; border: 0; border-radius: 28px; color: var(--ink); min-height: 84px;
     background: linear-gradient(180deg,#ffe98a,#ffb833); box-shadow: 0 5px 0 #c27a12, 0 12px 26px rgba(255,170,40,.32);
     animation: pulse 2.6s ease-in-out infinite; transition: transform .08s ease-out; }
-  .play img { width: 54px; height: 54px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
-  .play b { display: block; font-size: 22px; font-weight: 900; line-height: 1.1; }
+  .play img { width: 60px; height: 60px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); transform: rotate(-8deg); }
+  .play b { display: block; font-size: 34px; font-weight: 900; line-height: 1; letter-spacing: 1.5px; }
   .play small { display: block; font-size: 12.5px; font-weight: 800; opacity: .62; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .play i { margin-left: auto; font-style: normal; font-size: 17px; width: 42px; height: 42px; border-radius: 50%;
     background: rgba(27,20,51,.14); display: grid; place-items: center; }
@@ -272,7 +275,7 @@
   .mode:active, .nav button:active, .lnk:active { transform: translateY(3px) scale(.97); }
   .pocket { font-size: 12px; text-align: center; color: #d8ccff; min-height: 0; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
   .pocket img { width: 22px; height: 22px; vertical-align: middle; }
-  .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .nav button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: #fff; font-size: 11.5px; font-weight: 800;
     padding: 4px 0; transition: transform .08s ease-out; }
   .nav img { width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
@@ -291,10 +294,10 @@
     box-shadow: 0 0 18px rgba(93,255,154,.25), 0 4px 0 rgba(0,0,0,.35); }
   .slot img { width: 62px; height: 62px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
   .slot.on.got { animation: got .45s ease-out; }
-  .slot em { position: absolute; right: 7px; bottom: 6px; padding: 1px 7px; border-radius: 99px; font-style: normal; font-size: 13px; font-weight: 900;
+  .slot em { position: absolute; right: 6px; bottom: 5px; padding: 1px 7px; border-radius: 99px; font-style: normal; font-size: 13px; font-weight: 900;
     background: var(--gold); color: var(--ink); box-shadow: 0 2px 0 #c99a1e; }
   .slot:not(.on)::after { content: '+'; font-size: 30px; font-weight: 300; opacity: .28; }
-  .shAct { width: 100%; max-width: 380px; display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; margin-top: 10px; }
+  .shAct { width: 100%; max-width: 380px; display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
   .shAct .btn { min-width: 0; height: 58px; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; white-space: nowrap; }
   .shAct svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .wallet { display: flex; align-items: center; gap: 5px; padding: 4px 13px 4px 4px; border-radius: 999px; background: rgba(0,0,0,.45);
@@ -362,7 +365,7 @@
   }
 
   /* Büyük arayüz */
-  body.bigui .hud, body.bigui #skills { zoom: 1.22; }
+  body.bigui .hud { zoom: 1.22; }
   body.bigui .screen { font-size: 18px; }
   body.bigui .btn { font-size: 20px; padding: 16px 22px; }
   body.bigui .list, body.bigui .set { font-size: 18px; max-width: 340px; }
@@ -384,7 +387,6 @@
     <div id="buffs"></div>
   </div>
   <button id="pauseBtn" aria-label="pause">❚❚</button>
-  <div id="skills"></div>
   <div id="banner"></div>
   <div class="hint" id="hint"></div>
   <div id="count"></div>
@@ -399,16 +401,9 @@
       </div>
     </div>
     <div class="mbot">
-      <div class="pocket" id="pocketNote"></div>
-      <button class="play" data-go="race1000"><img src="icons/m_race.png" alt=""><span><b data-t="race1000"></b><small id="playSub"></small></span><i>▶</i></button>
-      <div class="modes">
-        <button class="mode" data-go="endless"><img src="icons/m_endless.png" alt=""><span data-t="endlessShort"></span><small id="subEndless"></small></button>
-        <button class="mode" data-go="daily"><img src="icons/m_daily.png" alt=""><span data-t="dailyShort"></span><small id="dailyBtn"></small></button>
-        <button class="mode" data-go="race2000"><img src="icons/m_peak.png" alt=""><span data-t="race2000"></span><small id="sub2000"></small></button>
-      </div>
+      <button class="play" data-go="endless"><img src="icons/m_race.png" alt=""><b data-t="start"></b></button>
       <nav class="nav">
         <button data-go="records"><img src="icons/m_records.png" alt=""><span data-t="records"></span></button>
-        <button data-go="stats"><img src="icons/m_stats.png" alt=""><span data-t="stats"></span></button>
         <button data-go="games"><img src="icons/m_games.png" alt=""><span data-t="otherGames"></span></button>
         <button data-go="settings"><img src="icons/m_settings.png" alt=""><span data-t="settings"></span></button>
       </nav>
@@ -419,7 +414,6 @@
     <h2 data-t="paused"></h2>
     <button class="btn" data-go="resume" data-t="resume"></button>
     <button class="btn ghost" data-go="restart" data-t="restart"></button>
-    <button class="btn ghost" data-go="retire" id="retireBtn" data-t="retire"></button>
     <button class="btn ghost" data-go="askquit" data-t="toMenu"></button>
   </div>
 
@@ -442,7 +436,6 @@
     <div class="cards" id="goods"></div>
     <div class="info" id="shopNote"></div>
     <div class="shAct">
-      <button class="btn ghost" data-go="retire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span data-t="retire"></span></button>
       <button class="btn" data-go="leaveshop"><span data-t="leaveShop"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
@@ -450,13 +443,6 @@
   <div class="screen" id="upgrade">
     <h2 id="upgTitle"></h2>
     <div class="goods" id="upgList"></div>
-  </div>
-
-  <div class="screen" id="retireScr">
-    <h2 data-t="pocketQ"></h2>
-    <div class="chk" id="pocketChk"></div>
-    <button class="btn" data-go="doretire" data-t="retireOk"></button>
-    <button class="btn ghost" data-go="retireback" data-t="never"></button>
   </div>
 
   <div class="screen" id="over">
@@ -480,17 +466,10 @@
   </div>
 
   <div class="screen" id="records">
-    <h2 data-t="records"></h2>
-    <div class="list" id="recList"></div>
-    <button class="btn ghost" data-go="home" data-t="back"></button>
-  </div>
-
-  <div class="screen" id="stats">
     <div class="stx">
-      <div class="stHead"><img src="icons/m_stats.png" alt=""><h2 data-t="stats"></h2></div>
-      <div class="stHero"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg><div><small data-t="st_time"></small><b id="stTime"></b></div></div>
-      <div class="stGrid" id="statList"></div>
-      <div class="stTitles" id="stTitles"></div>
+      <div class="stHead"><img src="icons/m_records.png" alt=""><h2 data-t="records"></h2></div>
+      <div class="stHero"><img src="icons/m_peak.png" alt=""><div><small data-t="bestHeight"></small><b id="recBest"></b></div></div>
+      <div class="stGrid" id="recGrid"></div>
       <div class="ovAct">
         <button class="btn ovMain" data-go="sharestats" id="shareStatsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share"></span></button>
         <button class="ovLink" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back"></span></button>
@@ -556,7 +535,8 @@ if (!S.daily) S.daily = { d: '', list: [] };
 if (!S.ghosts) S.ghosts = {};
 if (!S.skins) S.skins = ['classic'];
 if (!S.titles) S.titles = [];
-S.pocket = (S.pocket || []).filter(id => id !== 'leap');
+if (!S.seenT) S.seenT = [];
+S.pocket = []; S.pocketShield = false;   // 1.3.0: güçler sonraki tura taşınmaz
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
 
 /* =====================================================================
@@ -564,11 +544,11 @@ const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } 
    ===================================================================== */
 const TX = {
   tr: {
-    race1000: '1000 m Yarışı', race2000: '2000 m', endless: 'Sonsuz Tırmanış', daily: 'Günün Parkuru · {d}',
+    start: 'BAŞLA', bestHeight: 'En yüksek tırmanış', st_bestScore: 'En iyi skor', race1000: '1000 m Yarışı', race2000: '2000 m', endless: 'Sonsuz Tırmanış', daily: 'Günün Parkuru · {d}',
     records: 'Rekorlar', stats: 'İstatistik', settings: 'Ayarlar', testBuild: '',
     endlessShort: 'Sonsuz', dailyShort: 'Günün Parkuru', otherGames: 'Diğer Oyunlar', rateUs: 'Puan ver',
     support: 'Destek', privacy: 'Gizlilik', sureQ: 'Emin misin?', play: 'Oyna', bestAt: 'En iyi {v}', firstRun: 'İlk tırmanışın',
-    shopHint: 'Dokun ve al. Beceriler <b>3 yuvaya</b> takılır.', cantAfford: '{n} altın daha lazım', slotFull: 'Yuvalar dolu',
+    shopHint: 'Dokun ve al. Beceriler <b>3 yuvaya</b> takılır.', cantAfford: '{n} altın daha lazım', slotFull: '3 güç dolu',
     tagPassive: 'PASİF', tagItem: 'EŞYA',
     ss_dj: '+3 hava zıplaması', ss_shield: '4 sn hasarsız', ss_charge: 'Bas-tut, uç', ss_dash: 'Yana atıl',
     ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
@@ -585,7 +565,7 @@ const TX = {
     bigUi: 'Büyük arayüz', reduced: 'Az hareket', skin: 'Görünüm',
     on: 'Açık', off: 'Kapalı', resetRec: 'Rekorları sil', deleted: 'Silindi',
     record: 'Rekor {v}', noRecord: 'Rekor —',
-    hint: 'Sağa-sola kaydır · inmeden hemen önce dokun: mükemmel zıplama · havada dokun: çift zıplama · aşağı fırlat: dalış',
+    hint: 'Sağa-sola kaydır · inmeden hemen önce dokun: mükemmel zıplama · aşağı fırlat: dalış',
     fell: 'Düştün!', dead: 'Can bitti!', summit: 'Zirve! 🎉', retired: 'Bıraktın',
     newRec: 'Yeni rekor!', rankN: '{n}. sıradasın', left: '{m} m kalmıştı',
     ovCombo: 'Kombo', ovPerfect: 'Mükemmel', ovRec: 'Rekor {v}', ovGoal: 'Hedef {m} m',
@@ -593,8 +573,8 @@ const TX = {
     combo: 'Kombo ×{n}', mult: ' · skor ×{m}', milestone: '{m} m!', comboMs: 'Kombo {n}!', hurt: '-{n}',
     perfect: 'Mükemmel!', perfectN: 'Mükemmel ×{n}', near: 'Kıl payı! +15', blocked: 'Engellendi',
     pocketMenu: 'Cebinde: {s}', pocketShieldMenu: 'Kalkanla başlayacaksın', shareText: 'Hoptop\'ta {v}! Sen de dene:',
-    ghost: 'hayalet', newSkin: 'Yeni görünüm: {s}', newTitle: 'Unvan: {s}',
-    st_time: 'Toplam oyun süresi', gTitle: 'Diğer Oyunlarımız', statsShare: 'Hoptop istatistiklerim: {t} oyun, {m} m tırmanış!',
+    ghost: 'hayalet', newPlat: 'Yeni: {s}', newSkin: 'Yeni görünüm: {s}', newTitle: 'Unvan: {s}',
+    st_time: 'Oyun süresi', gTitle: 'Diğer Oyunlarımız', statsShare: 'Hoptop istatistiklerim: {t} oyun, {m} m tırmanış!',
     st_dist: 'Toplam tırmanış', st_bounces: 'Toplam zıplama', st_maxCombo: 'En uzun kombo', st_runs: 'Oynanan tur',
     st_coins: 'Toplanan altın', st_pickups: 'Toplanan eşya', st_perfects: 'Mükemmel zıplama', st_fav: 'En sevdiğin platform', st_titles: 'Unvanlar',
     sk_dj: 'Çift zıplama', sk_dj_d: 'Havadayken dokun, bir kez daha zıpla (3 hak)',
@@ -605,6 +585,12 @@ const TX = {
     sk_flick: 'Fırlatma', sk_flick_d: 'Havada yukarı fırla (8 sn)',
     sk_cling: 'Duvara tutunma', sk_cling_d: 'Pasif: duvarlara kısa süre tutunup sıçrarsın',
     sk_echo: 'Yankı', sk_echo_d: 'Pasif: her 5. zıplamada şok dalgası; dikenleri söker, altın çeker',
+    pw_shield: 'Kalkan', pw_shield_s: '2 diken darbesi', pw_shield_d: 'İki diken darbesini emer.',
+    pw_spring: 'Yaylı ayakkabı', pw_spring_s: '25 zıplama +%18', pw_spring_d: '25 zıplama boyunca daha yükseğe zıplarsın.',
+    pw_magnet: 'Mıknatıs', pw_magnet_s: '300 m çekim', pw_magnet_d: '300 m boyunca altın ve eşyalar sana gelir.',
+    pw_feather: 'Tüy', pw_feather_s: '20 sn süzül', pw_feather_d: '20 saniye daha yavaş düşersin.',
+    pw_echo: 'Yankı', pw_echo_s: '40 zıplama', pw_echo_d: 'Her 5. zıplamada şok dalgası; yakındaki dikenleri söker.',
+    pw_heal: 'Can iksiri', pw_heal_s: '+300 can', pw_heal_d: '+300 can.', i_spring: 'Yaylı ayakkabı!',
     g_heal: 'Can iksiri', g_heal_d: '+300 can', g_pshield: 'Cep kalkanı', g_pshield_d: 'Sonraki tırmanışa kalkanla başla',
     passive: 'PASİF',
     i_heart: '+{n} can', i_shield: 'Kalkan!', i_crystal: '+1 çift zıplama', i_feather: 'Süzülme!', i_magnet: 'Mıknatıs!',
@@ -621,11 +607,11 @@ const TX = {
     pt_x: 'Dikenli', pt_d: 'Kaybolan', pt_v: 'Yürüyen bant', pt_s: 'Dükkân', pt_g: 'Zemin', pt_j: 'Bal', pt_u: 'Bulut', pt_q: 'Su birikintisi'
   },
   en: {
-    race1000: '1000 m Race', race2000: '2000 m', endless: 'Endless Climb', daily: 'Daily Run · {d}',
+    start: 'START', bestHeight: 'Highest climb', st_bestScore: 'Best score', race1000: '1000 m Race', race2000: '2000 m', endless: 'Endless Climb', daily: 'Daily Run · {d}',
     records: 'Records', stats: 'Stats', settings: 'Settings', testBuild: '',
     endlessShort: 'Endless', dailyShort: 'Daily Run', otherGames: 'More Games', rateUs: 'Rate us',
     support: 'Support', privacy: 'Privacy', sureQ: 'Are you sure?', play: 'Play', bestAt: 'Best {v}', firstRun: 'Your first climb',
-    shopHint: 'Tap to buy. Skills fit in <b>3 slots</b>.', cantAfford: 'Need {n} more coins', slotFull: 'Slots are full',
+    shopHint: 'Tap to buy. Skills fit in <b>3 slots</b>.', cantAfford: 'Need {n} more coins', slotFull: '3 powers full',
     tagPassive: 'PASSIVE', tagItem: 'ITEM',
     ss_dj: '+3 air jumps', ss_shield: '4 s no damage', ss_charge: 'Hold, then soar', ss_dash: 'Side burst',
     ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
@@ -642,7 +628,7 @@ const TX = {
     bigUi: 'Large UI', reduced: 'Reduced motion', skin: 'Look',
     on: 'On', off: 'Off', resetRec: 'Delete records', deleted: 'Deleted',
     record: 'Best {v}', noRecord: 'Best —',
-    hint: 'Slide left-right · tap just before landing: perfect bounce · tap in mid-air: double jump · flick down: dive',
+    hint: 'Slide left-right · tap just before landing: perfect bounce · flick down: dive',
     fell: 'You fell!', dead: 'Out of HP!', summit: 'Summit! 🎉', retired: 'Retired',
     newRec: 'New record!', rankN: 'You are #{n}', left: '{m} m to go',
     ovCombo: 'Combo', ovPerfect: 'Perfect', ovRec: 'Best {v}', ovGoal: 'Goal {m} m',
@@ -650,8 +636,8 @@ const TX = {
     combo: 'Combo ×{n}', mult: ' · score ×{m}', milestone: '{m} m!', comboMs: 'Combo {n}!', hurt: '-{n}',
     perfect: 'Perfect!', perfectN: 'Perfect ×{n}', near: 'Close call! +15', blocked: 'Blocked',
     pocketMenu: 'In your pocket: {s}', pocketShieldMenu: 'You start with a shield', shareText: 'I got {v} in Hoptop! Try it:',
-    ghost: 'ghost', newSkin: 'New look: {s}', newTitle: 'Title: {s}',
-    st_time: 'Total play time', gTitle: 'Our Other Games', statsShare: 'My Hoptop stats: {t} played, {m} m climbed!',
+    ghost: 'ghost', newPlat: 'New: {s}', newSkin: 'New look: {s}', newTitle: 'Title: {s}',
+    st_time: 'Play time', gTitle: 'Our Other Games', statsShare: 'My Hoptop stats: {t} played, {m} m climbed!',
     st_dist: 'Total climbed', st_bounces: 'Total bounces', st_maxCombo: 'Longest combo', st_runs: 'Runs played',
     st_coins: 'Coins collected', st_pickups: 'Items collected', st_perfects: 'Perfect bounces', st_fav: 'Favourite platform', st_titles: 'Titles',
     sk_dj: 'Double jump', sk_dj_d: 'Tap in mid-air to jump again (3 uses)',
@@ -662,6 +648,12 @@ const TX = {
     sk_flick: 'Flick', sk_flick_d: 'Launch upward in mid-air (8 s)',
     sk_cling: 'Wall cling', sk_cling_d: 'Passive: briefly stick to walls, then spring off',
     sk_echo: 'Echo bounce', sk_echo_d: 'Passive: every 5th bounce sends a shockwave; removes spikes, pulls coins',
+    pw_shield: 'Shield', pw_shield_s: 'Blocks 2 spikes', pw_shield_d: 'Absorbs two spike hits.',
+    pw_spring: 'Spring shoes', pw_spring_s: '25 jumps +18%', pw_spring_d: 'Jump higher for 25 bounces.',
+    pw_magnet: 'Magnet', pw_magnet_s: '300 m pull', pw_magnet_d: 'Coins and items come to you for 300 m.',
+    pw_feather: 'Feather', pw_feather_s: '20 s glide', pw_feather_d: 'Fall slower for 20 seconds.',
+    pw_echo: 'Echo', pw_echo_s: '40 jumps', pw_echo_d: 'Every 5th bounce sends a shockwave that clears nearby spikes.',
+    pw_heal: 'Health potion', pw_heal_s: '+300 HP', pw_heal_d: '+300 HP.', i_spring: 'Spring shoes!',
     g_heal: 'Health potion', g_heal_d: '+300 HP', g_pshield: 'Pocket shield', g_pshield_d: 'Start your next climb with a shield',
     passive: 'PASSIVE',
     i_heart: '+{n} HP', i_shield: 'Shield!', i_crystal: '+1 double jump', i_feather: 'Slow fall!', i_magnet: 'Magnet!',
@@ -682,7 +674,6 @@ const t = (k, v = {}) => (TX[S.lang][k] || TX.tr[k] || k).replace(/\{(\w+)\}/g, 
 function applyLang() {
   document.documentElement.lang = S.lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  $('dailyBtn').textContent = todayStr().slice(5).split('-').reverse().join('.');
 }
 
 /* =====================================================================
@@ -712,8 +703,7 @@ if (window.visualViewport) visualViewport.addEventListener('resize', resize);
    4. GÖRSELLER: eşya ikonları (icons/*.png) + zirve kartı (art/goal.jpg)
    ===================================================================== */
 const ICON = {};
-['heart', 'shield', 'magnet', 'feather', 'crystal', 'mult', 'freeze', 'extender', 'lucky', 'coin', 'shop',
- 'sk_dj', 'sk_shield', 'sk_charge', 'sk_dash', 'sk_pound', 'sk_flick', 'sk_cling', 'sk_echo', 'g_heal', 'g_pshield'].forEach(k => {
+['heart', 'shield', 'magnet', 'feather', 'coin', 'shop', 'sk_shield', 'sk_echo', 'up_bounce', 'g_heal'].forEach(k => {
   const im = new Image(); im.onload = () => ICON[k] = im; im.src = `icons/${k}.png`;
 });
 const GOAL_ART = new Image();
@@ -828,7 +818,7 @@ function openUrl(u) {
 function openLink(k) {
   const u = LINKS[k]; if (!u) return; return openUrl(u);
 }
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 
 /* =====================================================================
    6. RASTGELE: günlük parkur için tohumlu üreteç
@@ -854,32 +844,31 @@ const PT = {
   v: { col: '#ffa94d', f: 1 },     s: { col: '#ffd34d', f: 1 },    g: { col: '#6fd3a8', f: 1 },
   j: { col: '#ffc23d', f: 1.04 },  u: { col: '#f4f8ff', f: 1.24 }, q: { col: '#5ab8ff', f: 0.93 }
 };
-const SKILLS = {
-  dj:     { icon: '⤒', cd: 0,  charges: 3, price: 6 },
-  shield: { icon: '🛡', cd: 20, price: 8 },
-  charge: { icon: '⇈', cd: 12, price: 8 },
-  dash:   { icon: '➜', cd: 4,  price: 6 },
-  pound:  { icon: '⤓', cd: 10, price: 8 },
-  flick:  { icon: '↟', cd: 8,  price: 6 },
-  cling:  { icon: '✋', passive: true, price: 5 },
-  echo:   { icon: '◎', passive: true, price: 7 }
+// 1.3.0 (Codex ile kararlaştırıldı): düğmeli beceri yok. Pasif güçler, en çok 3 aynı anda, her birinin tek bitiş koşulu:
+// hit = diken darbesi, jump = zıplama, m = alındıktan sonraki yeni irtifa, sec = oyun süresi. Aynı güç yeniden alınırsa
+// kalan, paketin miktarına tamamlanır (birikmez). Kalkansız diken yalnız can götürür, güçleri bozmaz. Sonraki tura taşınmaz.
+const POW = {
+  shield:  { n: 2,   u: 'hit',  price: 14, item: 1,   icon: 'shield', col: '#7fd0ff' },
+  spring:  { n: 25,  u: 'jump', price: 12, item: 12,  icon: 'up_bounce', col: '#5dff9a' },
+  magnet:  { n: 300, u: 'm',    price: 8,  item: 150, icon: 'magnet',    col: '#ff9a5c' },
+  feather: { n: 20,  u: 'sec',  price: 8,  item: 10,  icon: 'feather',   col: '#ffffff' },
+  echo:    { n: 40,  u: 'jump', price: 16,              icon: 'sk_echo',   col: '#c9a7ff' }
 };
-const ITEM_GLYPH = { heart: '♥', shield: '◈', magnet: '⊂', feather: '☁', crystal: '◆', mult: '×2', freeze: '⧗', extender: '⟷', lucky: '☘' };
-const ITEM_COL = { heart: '#ff6b7a', shield: '#7fd0ff', magnet: '#ff9a5c', feather: '#ffffff', crystal: '#b98aff', mult: '#ffd34d', freeze: '#7fe8ff', extender: '#d9a066', lucky: '#6fdc6f' };
-const BUFF_ICON = { shield: 'shield', slow: 'feather', magnet: 'magnet', mult: 'mult', freeze: 'freeze', luck: 'lucky' };
+const ITEM_COL = { heart: '#ff6b7a', shield: '#7fd0ff', magnet: '#ff9a5c', feather: '#ffffff', spring: '#5dff9a' };
+const ITEM_GLYPH = { heart: '♥', shield: '◈', magnet: '⊂', feather: '☁', spring: '↟' };
 const SKINS = { classic: ['#fff3a8', '#ffb52e'], mint: ['#d8fff0', '#2fcf94'], rose: ['#ffe0ea', '#ff5c8e'], nebula: ['#ecdfff', '#8a5cff'], gold: ['#fff8d6', '#e0a400'] };
 const SKIN_ORDER = ['classic', 'mint', 'rose', 'nebula', 'gold'];
-const UPGRADES = ['hp', 'bounce', 'magnet', 'cdr', 'coin', 'armor'];
+const UPGRADES = ['hp', 'bounce', 'coin', 'armor'];
 
-// zorluk eğrisi (h: metre). Sıralar dikeyde seyrek (1.2.1), her sırada 1-3 platform seçeneği.
+// zorluk eğrisi (h: metre). 1.3.0: sıralar daha seyrek ve sade (çoğu sırada 1-2 platform).
 // Boşluk üst sınırı en zayıf zıplamanın (su ×0,93 → ~166 px) altında kalır.
 function diffAt(h) {
   const k = Math.min(1, h / 1500);
   return {
     k,
-    gapMin: 86 + Math.min(24, h * 0.016),
-    gapMax: Math.min(146, 112 + h * 0.03),   // + sıra içi ±6 px = en çok 158 < su zıplaması ~166
-    special: Math.min(0.6, 0.12 + h / 1500),
+    gapMin: 104 + Math.min(20, h * 0.02),
+    gapMax: Math.min(144, 126 + h * 0.022),  // + iki sıranın ±6 px sapması = en çok 156 < su zıplaması ~163 (Codex hesabı)
+    special: h < UNLOCK[0][1] ? 0 : Math.min(0.42, 0.14 + h / 3000),
     dmg: 1 + h / 3000
   };
 }
@@ -887,14 +876,12 @@ function diffAt(h) {
 /* =====================================================================
    8. KOŞU DURUMU
    ===================================================================== */
-let mode = 'race', GOALM = 1000, startKey = 'race1000', state = 'menu';
+let mode = 'endless', GOALM = 1000, state = 'menu';
 let P, plats, items, parts, popups, waves, trail, camY, maxY, topGen, elapsed, gt, countT, playT = 0;
 function flushTime() { if (playT > 0) { S.st.time = (S.st.time || 0) + playT; playT = 0; save(); } }   // toplam oyun süresi (sn)
-let hp, maxHp, combo, comboT, bestCombo, score, coins, buffs, skills, iframes, hurtT, lastLandY;
+let hp, maxHp, combo, comboT, bestCombo, score, coins, pows, iframes, hurtT, lastLandY;
 let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapBuf, lastLandT, lastLandV, landedPerfect;
-let upg, shakeA, freezeT, extendN, ghostRec, ghostPlay, runTypes;
-
-function makeSkill(id) { return { id, cd: 0, ch: SKILLS[id].charges || 0 }; }
+let upg, shakeA, freezeT, ghostRec, ghostPlay, runTypes;
 
 function reset() {
   flushTime();
@@ -903,18 +890,16 @@ function reset() {
     rngP = mulberry32(seed); rngI = mulberry32(seed * 7 + 13);
   } else { rngP = Math.random; rngI = Math.random; }
   P = { x: W / 2, y: -R, vy: -JUMP, tx: W / 2, mx: 0, px: W / 2, vxm: 0, sq: 0, look: 0, peakY: -R,
-        cling: 0, clingDir: 0, pound: false, charge: null, face: 1, onIce: false, stick: 0, stickV: 0, stickY: 0, stickP: null, wet: 0 };
+        face: 1, onIce: false, stick: 0, stickV: 0, stickY: 0, stickP: null, wet: 0 };
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
   items = []; parts = []; popups = []; waves = []; trail = [];
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
-  upg = { bounce: 1, magnet: 0, cdr: 1, coin: 1, armor: 1 };
+  upg = { bounce: 1, coin: 1, armor: 1 };
   maxHp = BASE_HP; hp = maxHp; combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0;
-  buffs = []; iframes = 0; hurtT = 0; lastLandY = 0; chain = 0; perfects = 0; bounces = 0;
+  pows = []; iframes = 0; hurtT = 0; lastLandY = 0; chain = 0; perfects = 0; bounces = 0;
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true;
   nextMilestone = 100; nextShopM = SHOP_EVERY; nextUpgM = UPG_EVERY; nextCosM = 1000;
-  shakeA = 0; freezeT = 0; extendN = 0; runTypes = {};
-  const ids = ['dj', ...S.pocket.filter(id => id !== 'dj' && id !== 'cling' && SKILLS[id])].slice(0, MAX_SLOTS);
-  skills = ids.map(makeSkill);
+  shakeA = 0; freezeT = 0; runTypes = {}; PRISM.face = 0; PRISM.t = 1; PRISM.q.length = 0;
   ghostRec = []; ghostPlay = loadGhost();
   genUpTo(camY - H);
 }
@@ -922,25 +907,17 @@ function reset() {
 /* =====================================================================
    9. PLATFORM ÜRETİMİ — nadir türler yükseldikçe açılır
    ===================================================================== */
+// 1.3.0: özel platformlar birer birer açılır (oynadıkça keşif). Yeni açılan tür ilk 120 m'de öne çıkar.
+const UNLOCK = [['b', 60], ['c', 130], ['m', 210], ['x', 290], ['p', 380], ['q', 470], ['i', 570], ['j', 670], ['u', 780], ['d', 890], ['v', 1000], ['a', 1120]];
+const TYPE_W = { b: 3, c: 3, m: 2.5, x: 2.2, p: 1.6, q: 2, i: 2, j: 2, u: 2, d: 2, v: 2, a: 1.5 };
 function pickType(h) {
-  const tb = { b: 3 };
-  if (h > 40) tb.p = 2;
-  if (h > 60) tb.m = 3;
-  if (h > 80) tb.x = 2;
-  if (h > 150) tb.c = 3;
-  if (h > 200) tb.i = 2;
-  if (h > 250) tb.d = 2;
-  if (h > 300) tb.a = 1.5;
-  if (h > 350) tb.v = 2;
-  if (h > 100) tb.q = 2;
-  if (h > 120) tb.u = 2;
-  if (h > 180) tb.j = 2;
-  return wpick(tb, rngP);
+  const tb = {};
+  for (const [k, m] of UNLOCK) if (h >= m) tb[k] = TYPE_W[k] * (h - m < 120 ? 3 : 1);
+  return Object.keys(tb).length ? wpick(tb, rngP) : 'n';
 }
 function makePlat(y, h, safe) {
   const D = diffAt(h);
   let w = rnd(58, 78) - D.k * 16;
-  if (extendN > 0) { w = Math.min(W - 20, w * 1.6); extendN--; }
   const p = { x: rnd(8, W - w - 8), y, w, type: 'n', vx: 0, t: 0, hp: 1, uses: 3, dir: 1, fade: 0, broken: false };
   if (safe) return p;
   if (rngP() < D.special) p.type = pickType(h);
@@ -957,12 +934,10 @@ function addBackup(p, y, h) {
 }
 function maybeItem(p) {
   if (!'nmbq'.includes(p.type)) return;
-  const luck = hasBuff('luck') ? 1 : 0;
   const r = rngI();
-  if (r < 0.34 + luck * 0.15) items.push({ type: 'coin', x: p.x + p.w / 2, y: p.y - 24, on: p, bob: fx(0, 6) });
-  else if (r < 0.405 + luck * 0.21) {
-    const tb = { heart: 2, shield: 1.1, magnet: 1.2, feather: 1.1, crystal: 1.4, mult: 1, extender: 0.9, lucky: 0.6 };
-    if (mode !== 'endless') tb.freeze = 1;
+  if (r < 0.36) items.push({ type: 'coin', x: p.x + p.w / 2, y: p.y - 24, on: p, bob: fx(0, 6) });
+  else if (r < 0.41) {
+    const tb = { heart: 2, shield: 1.2, magnet: 1.2, feather: 1.1, spring: 1.1 };
     items.push({ type: wpick(tb, rngI), x: p.x + p.w / 2, y: p.y - 26, on: p, bob: fx(0, 6) });
   }
 }
@@ -977,7 +952,7 @@ function genUpTo(yTop) {
       continue;
     }
     // sıra: yatayda 1-3 seçenek (yükseldikçe tek platformlu sıralar artar); her platform kendi şeridinde, üst üste binmez
-    const r = rngP(), n = r < 0.12 + D.k * 0.18 ? 1 : r < 0.86 - D.k * 0.2 ? 2 : 3;
+    const r = rngP(), n = r < 0.34 + D.k * 0.26 ? 1 : r < 0.95 - D.k * 0.05 ? 2 : 3;
     const row = [], lane = W / n;
     for (let j = 0; j < n; j++) {
       const p = makePlat(topGen + (j ? rnd(-6, 6) : 0), hm);
@@ -995,22 +970,31 @@ function genUpTo(yTop) {
 /* =====================================================================
    10. CAN, KOMBO, BUFF, BECERİ, ŞOK DALGASI
    ===================================================================== */
-const hasBuff = k => buffs.some(b => b.type === k);
-function addBuff(type, dur, extra) {
-  const b = buffs.find(x => x.type === type);
-  if (b) { b.t = Math.max(b.t, dur); b.max = Math.max(b.max, dur); if (extra) b.v = extra; }
-  else buffs.push({ type, t: dur, max: dur, v: extra });
+const powOf = id => pows.find(q => q.id === id);
+const hasPow = id => !!powOf(id);
+function addPow(id, n) {                       // false: 3 yuva dolu
+  const q = powOf(id);
+  const m0 = Math.floor(-maxY / PX_PER_M);
+  if (q) { if (POW[id].u === 'm') { q.m0 = m0; q.max = q.left = Math.max(q.left, n); } else { q.left = Math.max(q.left, n); q.max = Math.max(q.max, n); } return true; }
+  if (pows.length >= MAX_SLOTS) return false;
+  pows.push({ id, left: n, max: n, m0, k: 0 }); return true;   // k: yankının beşli döngüsü (yenilemede sıfırlanmaz)
+}
+function usePow(id, amount) {                  // sayaç düşür; bitince sönme efektiyle kalkar
+  const q = powOf(id); if (!q) return;
+  q.left -= amount;
+  if (q.left <= 0) { pows = pows.filter(x => x !== q); burst(P.x, P.y, POW[id].col, 8); }
 }
 function takeDamage(n, fall) {
   if (iframes > 0 && !fall) return;
-  if (hasBuff('shield')) { popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); iframes = 0.5; mood('wow', 0.6); return; }
+  if (hasPow('shield')) { usePow('shield', 1); popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); iframes = 0.5; mood('wow', 0.6); return; }
   n = Math.round(n * upg.armor);
   hp = Math.max(0, hp - n); hurtT = 0.35; iframes = 1; mood('sad', 1.5); combo = 0; comboT = 0; chain = 0;
   popup(P.x, P.y - 22, t('hurt', { n }), '#ff6b7a'); SFX.hurt(); buzz(60); shake(Math.min(10, 3 + n / 40));
   if (hp <= 0) endRun('hp');
 }
 const heal = n => { hp = Math.min(maxHp, hp + n); };
-const scoreMult = () => Math.min(3, 1 + Math.floor(combo / 10) * 0.5) * (hasBuff('mult') ? buffs.find(b => b.type === 'mult').v : 1);
+const scoreMult = () => Math.min(3, 1 + Math.floor(combo / 10) * 0.5);
+const jumpMul = () => Math.min(1.3, upg.bounce * (hasPow('spring') ? 1.18 : 1));   // Codex: toplam bonus en çok +%30
 function shake(a) { if (!S.reduced) shakeA = Math.max(shakeA, a); }
 function hitStop(s) { if (!S.reduced) freezeT = Math.max(freezeT, s); }
 
@@ -1021,44 +1005,9 @@ function shockwave(x, y, r, breakFragile) {
     const cx = p.x + p.w / 2;
     if (Math.hypot(cx - x, p.y - y) > r) continue;
     if (p.type === 'x') { p.type = 'n'; burst(cx, p.y, '#ff5a6a', 8); }
-    if (breakFragile && (p.type === 'c' || p.type === 'd') && !p.broken) p.broken = true;
+    if (breakFragile && (p.type === 'c' || p.type === 'd') && !p.broken) { if (p.type === 'c') shatter(p, x); else p.broken = true; }
   }
   for (const it of items) if (it.type === 'coin' && Math.hypot(it.x - x, it.y - y) < r) collect(it);
-}
-
-const skillIndex = id => skills.findIndex(s => s.id === id);
-const skillCd = id => (SKILLS[id].cd || 0) * upg.cdr;
-function useSkill(i) {
-  if (state !== 'play') return;
-  const s = skills[i]; if (!s) return;
-  const def = SKILLS[s.id];
-  if (def.passive || s.id === 'charge') return;           // yüklü sıçrama basılı tut-bırak ile çalışır
-  if (s.id === 'dj') {
-    if (s.ch <= 0 || gt - lastLandT < 0.08) return;
-    P.vy = -JUMP * upg.bounce; s.ch--; P.sq = 0.3; burst(P.x, P.y + R, '#ffd34d', 8);
-  } else {
-    if (s.cd > 0) return;
-    if (s.id === 'shield') addBuff('shield', 4);
-    if (s.id === 'flick') { P.vy = Math.min(P.vy, -JUMP * 0.95); burst(P.x, P.y + R, '#7fe0d0', 8); }
-    if (s.id === 'dash') { const d = P.face || 1; P.mx += d * 520; for (let k = 0; k < 10; k++) parts.push({ x: P.x - d * k * 4, y: P.y + fx(-4, 4), vx: -d * 60, vy: 0, g: 0, l: .3, c: '#7fe0d0' }); }
-    if (s.id === 'pound') { P.vy = 1400; P.pound = true; }
-    s.cd = skillCd(s.id);
-  }
-  SFX.skill(); buzz(15); renderSkills();
-}
-function chargeStart() {
-  const i = skillIndex('charge'); if (i < 0 || state !== 'play' || skills[i].cd > 0) return;
-  P.charge = 0;
-}
-function chargeRelease() {
-  if (P.charge == null) return;
-  const i = skillIndex('charge');
-  P.vy = -JUMP * (0.8 + P.charge * 0.9) * upg.bounce;
-  burst(P.x, P.y + R, '#ffd34d', 10 + Math.round(P.charge * 12));
-  shake(2 + P.charge * 4);
-  P.charge = null;
-  if (i >= 0) skills[i].cd = skillCd('charge');
-  SFX.spring(); renderSkills();
 }
 
 /* =====================================================================
@@ -1092,8 +1041,7 @@ game.addEventListener('pointerup', e => {
   }
   if (state === 'play') {
     if (dt < 320 && Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.4) {
-      if (dy < 0) { const i = skillIndex('flick'); if (i >= 0) useSkill(i); }
-      else if (gt - lastLandT > 0.08) { P.vy = Math.max(P.vy, 950); burst(P.x, P.y - R, '#fff', 5); }
+      if (dy > 0 && gt - lastLandT > 0.08) { P.vy = Math.max(P.vy, 950); burst(P.x, P.y - R, '#fff', 5); }
     } else if (dt < 220 && drag.moved < 12) onTap();
   }
 });
@@ -1105,16 +1053,12 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' || e.key === 'p') togglePause();
   if (e.key === ' ' || e.key === 'ArrowUp') onTap();
   if (e.key === 'ArrowDown' && state === 'play' && gt - lastLandT > 0.08) P.vy = Math.max(P.vy, 950);
-  if (['1', '2', '3'].includes(e.key)) { const s = skills && skills[+e.key - 1]; if (s && s.id === 'charge') chargeStart(); else useSkill(+e.key - 1); }
   if (P && (e.key === 'ArrowLeft' || e.key === 'a')) P.face = -1;
   if (P && (e.key === 'ArrowRight' || e.key === 'd')) P.face = 1;
 });
-addEventListener('keyup', e => {
-  keys[e.key] = false;
-  if (['1', '2', '3'].includes(e.key)) { const s = skills && skills[+e.key - 1]; if (s && s.id === 'charge') chargeRelease(); }
-});
+addEventListener('keyup', e => { keys[e.key] = false; });
 
-// Dokunma: inişten hemen önce → tampon; inişten hemen sonra (coyote) → geç mükemmel; havada → çift zıplama
+// Dokunma: inişten hemen önce → tampon; inişten hemen sonra (coyote) → geç mükemmel (1.3.0: çift zıplama yok)
 function onTap() {
   if (state !== 'play') return;
   if (gt - lastLandT < COYOTE && !landedPerfect) return makePerfect(true);
@@ -1126,7 +1070,6 @@ function onTap() {
     }
     if (best < Math.max(45, P.vy * PERFECT_BUF)) { tapBuf = gt; return; }
   }
-  useSkill(skillIndex('dj'));
 }
 function makePerfect(late) {
   chain++; perfects++; landedPerfect = true;
@@ -1194,16 +1137,13 @@ function step(dt) {
   if (state !== 'play') return;
   if (freezeT > 0) { freezeT -= dt; return; }              // vuruş duraksaması
   gt += dt;
-  if (!hasBuff('freeze')) elapsed += dt;
+  elapsed += dt;
   playT += dt;
   iframes = Math.max(0, iframes - dt); hurtT = Math.max(0, hurtT - dt);
   shakeA *= Math.exp(-dt * 10);
 
-  for (const b of buffs) b.t -= dt;
-  buffs = buffs.filter(b => b.t > 0);
-  for (const s of skills) if (s.cd > 0) s.cd = Math.max(0, s.cd - dt);
+  if (hasPow('feather')) usePow('feather', dt);
   if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
-  if (P.charge != null) P.charge = Math.min(1, P.charge + dt / 0.8);
 
   // yatay: hedef takibi + momentum (buz, bant, atılma)
   const k = (keys.ArrowLeft || keys.a ? -1 : 0) + (keys.ArrowRight || keys.d ? 1 : 0);
@@ -1214,8 +1154,8 @@ function step(dt) {
   P.vxm = (P.x - P.px) / dt;
   P.look += (P.vxm / 300 - P.look) * Math.min(1, dt * 10);
   if (Math.abs(P.vxm) > 30) P.face = Math.sign(P.vxm);
-  if (P.x < -R) { P.x += W + 2 * R; P.tx += W + 2 * R; }
-  if (P.x > W + R) { P.x -= W + 2 * R; P.tx -= W + 2 * R; }
+  if (P.x < -R) { P.x += W + 2 * R; P.tx += W + 2 * R; prismTurn(-1); }   // 1.3.0: prizma bölgesinde arka plan döner
+  if (P.x > W + R) { P.x -= W + 2 * R; P.tx -= W + 2 * R; prismTurn(1); }
 
   // dikey
   if (P.stick > 0) {
@@ -1228,12 +1168,9 @@ function step(dt) {
   if (P.stick > 0) {                                        // bal: top kısa süre yapışır, sonra kopar
     P.stick -= dt; P.y = P.stickY; P.sq = Math.max(P.sq, 0.45);
     if (P.stick <= 0) { P.vy = P.stickV; SFX.unstick(); honeyStrings(P.x, P.y + R); }
-  } else if (P.cling > 0) {
-    P.cling -= dt; P.vy = 30;
-    if (P.cling <= 0) { P.vy = -JUMP * 0.95 * upg.bounce; P.mx += P.clingDir * 260; burst(P.x, P.y, '#fff', 6); }
   } else {
-    P.vy += G * (hasBuff('slow') && P.vy > 0 ? 0.45 : 1) * dt;
-    if (hasBuff('slow') && P.vy > 400) P.vy = 400;
+    P.vy += G * (hasPow('feather') && P.vy > 0 ? 0.75 : 1) * dt;   // tüy: düşüş %25 yavaş, kontrol aynı
+    if (hasPow('feather') && P.vy > 620) P.vy = 620;
   }
   P.y += P.vy * dt;
   P.peakY = Math.min(P.peakY, P.y);
@@ -1251,7 +1188,6 @@ function step(dt) {
         const side = P.x < p.x + p.w / 2 ? -1 : 1;
         if (BODY.dq < 0.05 && BODY.dqv < 1) impact(-side, 0, Math.min(1, 0.35 + Math.abs(P.vxm) / 700));
         P.x = side < 0 ? p.x - R : p.x + p.w + R; P.tx = P.x; P.mx = 0;
-        if (skillIndex('cling') >= 0 && P.cling <= 0 && P.vy > -200) { P.cling = 0.6; P.clingDir = side; }
       }
       continue;
     }
@@ -1263,7 +1199,7 @@ function step(dt) {
   }
 
   // eşyalar (mıknatıs / çekim alanı)
-  const pull = (hasBuff('magnet') ? 170 : 0) + upg.magnet;
+  const pull = hasPow('magnet') ? 170 : 0;
   for (const it of items) {
     if (it.on && !it.on.broken) it.x += (it.on.x + it.on.w / 2 - it.x) * Math.min(1, dt * 20);
     const dx = P.x - it.x, dy = P.y - it.y, d = Math.hypot(dx, dy) || 1;
@@ -1277,6 +1213,7 @@ function step(dt) {
   maxY = Math.min(maxY, P.y + R);
   const m = Math.floor(-maxY / PX_PER_M);
   if (m > oldM) { score += Math.round((m - oldM) * scoreMult()); S.st.dist += m - oldM; }
+  { const q = powOf('magnet'); if (q && m > q.m0) { usePow('magnet', m - q.m0); q.m0 = m; } }   // yalnız alındıktan sonraki yeni irtifa
   if (m >= nextMilestone) { banner(t('milestone', { m: nextMilestone })); SFX.combo(); mood('joy', 1.2); hitStop(0.06); nextMilestone += 100; }
   if (m >= nextCosM) { unlockCosmetic(nextCosM / 1000); nextCosM += 1000; }
   if (mode !== 'endless' && m >= GOALM) return endRun('goal');
@@ -1287,6 +1224,8 @@ function step(dt) {
   if (target < camY) camY += (target - camY) * Math.min(1, dt * 8);
   genUpTo(camY - 60);
   plats = plats.filter(p => p.y < camY + H + 120);
+  // yeni platform türü ilk kez görününce kısa tanıtım (yalnız bir kez, kayıtlı)
+  for (const p of plats) if (TYPE_W[p.type] && p.y > camY + 40 && !S.seenT.includes(p.type)) { S.seenT.push(p.type); save(); banner(t('newPlat', { s: t('pt_' + p.type) })); break; }
 
   // iz, parçacık, yazı, dalga, hayalet kaydı
   const tl = 12 + Math.min(16, chain * 3);
@@ -1307,8 +1246,7 @@ function land(p) {
   const impact = P.vy, ft = p.type;
   P.y = p.y - R;
   // zıplama gücü: platform türü × yükseltme + çarpma hızından küçük katkı
-  let v = JUMP * PT[p.type].f * upg.bounce + Math.min(80, impact * 0.05);
-  if (P.pound) { v *= 1.3; P.pound = false; shockwave(P.x, p.y, 150, true); }
+  let v = JUMP * PT[p.type].f * jumpMul() + Math.min(80, impact * 0.05);
   P.onIce = p.type === 'i';
   if (p.type === 'i') P.mx = P.vxm * 0.9 + (P.face || 1) * 70;
   else if (p.type === 'v') P.mx += p.dir * 280;
@@ -1316,7 +1254,7 @@ function land(p) {
   if (p.type === 'q') { P.mx = 0; P.wet = 1.4; }
   landFx(p, impact);
   p.squish = 1;
-  if (p.type === 'p') { v = JUMP * 1.7 * upg.bounce; p.uses--; SFX.spring(); mood('wow', 0.7); buzz(20); shake(3); if (p.uses <= 0) p.type = 'n'; }
+  if (p.type === 'p') { v = JUMP * 1.7 * jumpMul(); p.uses--; SFX.spring(); mood('wow', 0.7); buzz(20); shake(3); if (p.uses <= 0) p.type = 'n'; }
   else if (p.type === 'b') SFX.spring();
   else if (p.type === 'q') SFX.splash();
   else if (p.type === 'j') { SFX.goo(); buzz(12); }
@@ -1331,7 +1269,7 @@ function land(p) {
   else if (gt - tapBuf > 0.6) chain = 0;
   if (ft === 'j') { P.stick = 0.34; P.stickV = P.vy; P.stickY = P.y; P.stickP = p; P.vy = 0; P.mx = 0; }
 
-  if (p.type === 'c') { p.hp--; SFX.crack(); if (p.hp <= 0) p.broken = true; }
+  if (p.type === 'c') { p.hp--; SFX.crack(); if (p.hp <= 0) shatter(p, P.x); else splinter(p, P.x, 5); }
   if (p.type === 'd') { p.fade = 0.001; glassBreak(p); }
   if (p.type === 'x') takeDamage(Math.round(SPIKE_DMG * diffAt(-p.y / PX_PER_M).dmg));
 
@@ -1346,7 +1284,8 @@ function land(p) {
   }
   lastLandY = p.y;
   bounces++; runTypes[p.type] = (runTypes[p.type] || 0) + 1;
-  if (skillIndex('echo') >= 0 && bounces % 5 === 0) shockwave(P.x, p.y, 160, false);
+  if (hasPow('echo')) { const q = powOf('echo'); if (++q.k % 5 === 0) shockwave(P.x, p.y, 160, false); usePow('echo', 1); }
+  if (hasPow('spring')) usePow('spring', 1);
   if (p.type === 's' && !p.used) { p.used = true; openShop(); }
 }
 
@@ -1358,24 +1297,7 @@ function collect(it) {
   let label = t('i_' + it.type);
   switch (it.type) {
     case 'heart': { const n = Math.round(fx(150, 300) / 10) * 10; heal(n); label = t('i_heart', { n }); break; }
-    case 'shield': addBuff('shield', 4.5); break;
-    case 'magnet': addBuff('magnet', 8); break;
-    case 'feather': addBuff('slow', 6); break;
-    case 'crystal': { const s = skills[skillIndex('dj')]; if (s) s.ch++; renderSkills(); break; }
-    case 'mult': { const n = Math.random() < .5 ? 1.5 : 2; addBuff('mult', 10, n); label = t('i_mult', { n }); break; }
-    case 'freeze': addBuff('freeze', 3); break;
-    case 'extender': {
-      let n = 0;
-      const above = plats.filter(p => 'nmbcvijuq'.includes(p.type) && p.y < P.y && !p.broken).sort((a, b) => b.y - a.y);
-      for (const p of above) { if (n >= 3) break; const nw = Math.min(W - 20, p.w * 1.6); p.x = Math.max(6, p.x - (nw - p.w) / 2); p.w = nw; if (p.x + p.w > W - 6) p.x = W - 6 - p.w; n++; }
-      extendN += 3 - n;
-      break;
-    }
-    case 'lucky': {
-      addBuff('luck', 15);
-      for (let k = 0; k < 3; k++) items.push({ type: 'coin', x: P.x + fx(-50, 50), y: P.y - 40 - k * 26, on: null, bob: fx(0, 6) });
-      break;
-    }
+    default: if (POW[it.type] && !addPow(it.type, POW[it.type].item)) { label = t('slotFull'); }
   }
   popup(it.x, it.y - 10, label, ITEM_COL[it.type]);
 }
@@ -1384,7 +1306,7 @@ function burst(x, y, c, n) { if (S.reduced) n = Math.ceil(n * 0.35); for (let i 
 // Türe özel iniş efektleri. k: puff (büyüyen toz/bulut), chip (dönen kırıntı), spark (kıvılcım çizgisi),
 // drop (damla), star (yıldız), snow (kar). Az cihazda/azaltılmış harekette sayılar düşer.
 const pk = a => a[Math.floor(Math.random() * a.length)];
-function pfx(x, y, o) { const q = Object.assign({ x, y, vx: 0, vy: 0, l: .4, c: '#fff' }, o); q.l0 = q.l; if (q.k === 'chip' || q.k === 'star') { q.rot = fx(0, 6); q.vr = q.vr ?? fx(-12, 12); } parts.push(q); }
+function pfx(x, y, o) { const q = Object.assign({ x, y, vx: 0, vy: 0, l: .4, c: '#fff' }, o); q.l0 = q.l; if (q.k === 'chip' || q.k === 'star' || q.k === 'stick') { q.rot = fx(0, 6); q.vr = q.vr ?? fx(-12, 12); } parts.push(q); }
 function ring(x, y, r, c) { waves.push({ x, y, r, t: 0, c, flat: true }); }
 function landFx(p, imp) {
   const x = P.x, y = p.y, k = Math.min(1.5, 0.6 + imp / 1400), red = S.reduced ? 0.35 : 1;
@@ -1415,6 +1337,31 @@ function landFx(p, imp) {
     default: burst(x, y, '#e8f6ff', 5);
   }
 }
+// Kırılan tahta (1.3.0): platform görseli 4-6 düzensiz parçaya bölünür; parçalar çarpma noktasından dışa savrulup
+// dönerek düşer; araya kıymık ve toz karışır. Platform hemen gizlenir (p.gone).
+function shatter(p, hx) {
+  if (p.gone) return;
+  p.broken = true; p.gone = true; p.t = 0;
+  const sp = PLAT.c, w = p.w + 6, x0 = p.x - 3;
+  const n = S.reduced ? 3 : 4 + Math.floor(Math.random() * 3), cuts = [0];
+  for (let i = 1; i < n; i++) cuts.push((i + fx(-0.28, 0.28)) / n);
+  cuts.push(1);
+  const dh = sp ? sp.im.height * PLAT_K : 12, top = sp ? p.y - sp.surf * PLAT_K : p.y;
+  for (let i = 0; i < n; i++) {
+    const a = cuts[i], b = cuts[i + 1], cx = x0 + w * (a + b) / 2, side = Math.sign(cx - hx) || (i < n / 2 ? -1 : 1);
+    const q = { x: cx, y: top + dh / 2, vx: side * fx(40, 150) + (cx - hx) * 1.6, vy: -fx(90, 260), g: 1300, l: fx(0.9, 1.3), c: '#c08a5a',
+      k: 'shard', u0: a, u1: b, w: w * (b - a), h: dh, rot: fx(-0.15, 0.15), vr: side * fx(3, 9) };
+    q.l0 = q.l; parts.push(q);
+  }
+  splinter(p, hx, 10);
+  const red = S.reduced ? 0.35 : 1;
+  for (let i = 0; i < Math.round(5 * red); i++) pfx(x0 + fx(0, w), p.y + 2, { k: 'puff', vx: fx(-60, 60), vy: fx(-30, 10), g: 0, dr: 3, l: fx(.4, .7), s: fx(3, 6), c: 'rgba(200,150,100,.55)' });
+  shake(2.5); buzz(18);
+}
+function splinter(p, hx, n) {
+  n = Math.max(1, Math.round(n * (S.reduced ? 0.35 : 1)));
+  for (let i = 0; i < n; i++) pfx(hx + fx(-14, 14), p.y + fx(0, 6), { k: 'stick', vx: fx(-180, 180), vy: -fx(120, 320), g: 1100, l: fx(.45, .8), s: fx(3, 6), c: pk(['#c08a5a', '#8a5a2b', '#e3b07a', '#6e4520']), vr: fx(-18, 18) });
+}
 function glassBreak(p) {
   const n = S.reduced ? 6 : 16;
   for (let i = 0; i < n; i++) pfx(p.x + fx(0, p.w), p.y + fx(0, 6), { k: 'chip', vx: fx(-90, 90), vy: fx(-120, 40), l: fx(.6, .9), s: fx(1.5, 3.2), c: pk(['#b8f4ff', '#ffffff', '#e0b8ff', '#8fe6ff']) });
@@ -1434,6 +1381,13 @@ function drawPart(q) {
     case 'star': { const s = q.s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.beginPath();
       for (let i = 0; i < 8; i++) { const r = i % 2 ? s * 0.42 : s, an = i * Math.PI / 4; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); }
       ctx.fill(); ctx.restore(); break; }
+    case 'shard': {                                   // tahta parçası: görselin kendi dilimi, dönerek düşer
+      const sp = PLAT.c; ctx.globalAlpha = Math.min(1, q.l / q.l0 * 2.2);
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot);
+      if (sp) { const sw = sp.im.width; ctx.drawImage(sp.im, sw * q.u0, 0, Math.max(1, sw * (q.u1 - q.u0)), sp.im.height, -q.w / 2, -q.h / 2, q.w, q.h); }
+      else { ctx.fillRect(-q.w / 2, -4, q.w, 8); }
+      ctx.restore(); break; }
+    case 'stick': ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-q.s, -0.9, q.s * 2, 1.8); ctx.restore(); break;
     case 'snow': ctx.beginPath(); ctx.arc(q.x + Math.sin(q.l * 9) * 2, q.y, q.s, 0, 7); ctx.fill(); break;
     default:
       if (q.conf) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); }
@@ -1505,22 +1459,23 @@ function unlockCosmetic(k) {
 /* =====================================================================
    13. ÇİZİM
    ===================================================================== */
-// Yığın (alttan üste), her parça farklı: sürekli yükselme hissi (1.2.0, tools/arkaplan/rise_series.py):
-// sokak → müstakil ev çatıları → apartman çatıları → yüksek bina çatıları (kule başlar) → gökdelenler arası →
-// komşu kuleler altta (gök bahçesi) → açık şehir manzarası (seyir terası) → akşam (neon kat) →
-// 4 kuş bakışı şehir (kule daralır, şehir küçülür, bulutlar altta kalır) → üst gövde → tepe (1000 m),
-// 6 gök (bulut→uzay→gezegen), 6 derin uzay (UFO, kara delik, yabancı gezegenler, kızıl → koyu kızıl → karanlık);
-// 5000 m sonrası görsel yok: kodla çizilen lacivert evren + ışıltılar.
-const BG_ORDER = ['sokak', 'evler', 'apartman', 'yuksek', 'gokdelen', 'bahce', 'teras', 'neon',
-  'kus1', 'kus2', 'kus3', 'kus4', 'ust', 'tepe', 'gok1', 'gok2', 'gok3', 'gok4', 'gok5', 'gok6',
-  'uzay1', 'uzay2', 'uzay3', 'uzay4', 'uzay5', 'uzay6'];
-// Kuleden sonraki her parçanın ekranın ortasına geldiği yükseklik (m)
-const BG_ALT = { gok1: 1150, gok2: 1400, gok3: 1700, gok4: 2000, gok5: 2250, gok6: 2450,
-  uzay1: 2700, uzay2: 3100, uzay3: 3500, uzay4: 3900, uzay5: 4300, uzay6: 4750 };
+// 1.3.0 — bölgeler (alttan üste): şehir → orman → çöl → deniz dibinden yüzeye ve su üstü → gök → uzay.
+// Orman ve çöl PRİZMA bölgesi: ekran dört yüzlü bir kulenin bir yüzü; top ekranın bir kenarından çıkıp öbüründen
+// girince arka plan ters yöne dönüp kulenin komşu yüzünü getirir (4 yüz birbirini tamamlayan 4 yön). Diziler = 4 yüz.
+// m: parçanın ekran ortasına geldiği yükseklik. 5250 m sonrası görsel yok: kodla çizilen lacivert evren.
+const SEGS = [
+  { n: 'sokak', m: 0 }, { n: 'evler', m: 75 }, { n: 'apartman', m: 150 }, { n: 'yuksek', m: 225 }, { n: 'gokdelen', m: 300 },
+  { n: ['orman1', 'orman2', 'orman3', 'orman4'], m: 470 }, { n: ['col1', 'col2', 'col3', 'col4'], m: 790 },
+  { n: 'deniz1', m: 1060 }, { n: 'deniz2', m: 1200 }, { n: 'deniz3', m: 1340 }, { n: 'deniz4', m: 1480 },
+  { n: 'gok1', m: 1700 }, { n: 'gok2', m: 1950 }, { n: 'gok3', m: 2250 }, { n: 'gok4', m: 2550 }, { n: 'gok5', m: 2800 }, { n: 'gok6', m: 3000 },
+  { n: 'uzay1', m: 3250 }, { n: 'uzay2', m: 3650 }, { n: 'uzay3', m: 4050 }, { n: 'uzay4', m: 4450 }, { n: 'uzay5', m: 4850 }, { n: 'uzay6', m: 5300 }
+];
+const ZONE = { sea0: 990, sea1: 1420 };          // su altı (bu aralıkta uçan/bulut yok, zerreler kabarcık olur)
 const NAVY = [11, 22, 56];                      // evrenin dışı: koyu lacivert
-const BG = { n: BG_ORDER.length, segH: W * 1.5, overlap: 0.18, imgs: {}, spire: BG_ORDER.indexOf('tepe'), tipF: 0.17 };
+const BG = { n: SEGS.length, segH: W * 1.5, overlap: 0.18, imgs: {} };
 BG.step = BG.segH * (1 - BG.overlap);
-for (const name of new Set(BG_ORDER)) {
+const BG_FIRST = SEGS[0].n, BG_LAST = SEGS[SEGS.length - 1].n;
+for (const name of new Set(SEGS.flatMap(g => [].concat(g.n)))) {
   const img = new Image();
   img.decoding = 'async';
   img.onload = () => {
@@ -1529,13 +1484,13 @@ for (const name of new Set(BG_ORDER)) {
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'destination-in';
-    if (name !== BG_ORDER[0]) {           // alt şeridi erit (alttaki parçaya karışsın)
+    if (name !== BG_FIRST) {              // alt şeridi erit (alttaki parçaya karışsın)
       const f = c.height * BG.overlap;
       const g = x.createLinearGradient(0, c.height - f, 0, c.height);
       g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);   // destination-in tüm tuvali etkiler: tamamını boya
     }
-    if (name === BG_ORDER[BG_ORDER.length - 1]) {   // en üst parçanın tepesi laciverde erisin
+    if (name === BG_LAST) {               // en üst parçanın tepesi laciverde erisin
       const f = c.height * 0.35;
       const g = x.createLinearGradient(0, 0, 0, f);
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
@@ -1543,7 +1498,7 @@ for (const name of new Set(BG_ORDER)) {
     }
     BG.imgs[name] = c;
   };
-  img.src = `bg/${name}.jpg?v=6`;
+  img.src = `bg/${name}.jpg?v=7`;
 }
 // yakın katman: hızlı kayan toz/yıldız zerreleri (paralaks)
 const MOTES = Array.from({ length: 16 }, () => ({ x: Math.random() * W, y: Math.random() * 1400, r: Math.random() * 1.6 + .4, a: Math.random() * .35 + .15 }));
@@ -1571,8 +1526,8 @@ for (const k of ['cloud1', 'cloud2', 'cloud3', 'cloud4']) { const im = new Image
 const CLOUD_W = [330, 210, 200, 150];
 const CLOUDS = (() => {
   const r = mulberry32(31337), a = [];
-  for (let m = 30; m < 2700; m += 13) {
-    const d = m < 900 ? 0.08 + m / 900 * 0.3 : m < 1700 ? 0.6 : Math.max(0, 0.6 - (m - 1700) / 800);
+  for (let m = 30; m < 3200; m += 13) {
+    const d = m < 330 ? 0.08 + m / 330 * 0.2 : m < ZONE.sea0 - 40 ? 0.16 : m < ZONE.sea1 + 40 ? 0 : m < 1550 ? 0.3 : m < 2250 ? 0.6 : Math.max(0, 0.6 - (m - 2250) / 800);
     if (r() < d * 0.5) a.push({ m, z: 0.18 + r() * 0.72, x: r() * 900, sp: (4 + r() * 12) * (r() < 0.5 ? -1 : 1), i: r() < 0.18 ? 0 : 1 + Math.floor(r() * 3), s: 0.7 + r() * 0.5, a: 0.6 + r() * 0.35, fl: r() < 0.5 });
   }
   return a;
@@ -1596,13 +1551,13 @@ function drawClouds(now, z0, z1) {
 // Uçanlar: bölgeye göre (şehir: martı, helikopter, balon; gök: uçak, zeplin; uzay: uydu, kuyruklu yıldız, roket, astronot)
 const FLY = { heli: [46, 40, 70], plane: [54, 70, 110], balloon: [40, 7, 14], blimp: [72, 12, 22], gull: [34, 35, 55], birds: [42, 28, 44],
   sat: [48, 9, 16], comet: [58, 150, 230], rocket: [34, 25, 45], astro: [40, 6, 12] };
-const flyZone = m => m < 350 ? ['gull', 'birds', 'heli', 'balloon', 'gull', 'plane'] : m < 1100 ? ['heli', 'plane', 'blimp', 'balloon', 'birds', 'gull']
-  : m < 2500 ? ['plane', 'balloon', 'blimp', 'plane', 'birds'] : ['sat', 'comet', 'rocket', 'astro', 'sat', 'comet'];
+const flyZone = m => m < 330 ? ['gull', 'birds', 'heli', 'balloon', 'gull', 'plane'] : m < ZONE.sea0 ? ['birds', 'balloon', 'birds', 'gull']
+  : m < ZONE.sea1 ? [] : m < 1650 ? ['gull', 'birds', 'plane'] : m < 3050 ? ['plane', 'balloon', 'blimp', 'plane', 'birds'] : ['sat', 'comet', 'rocket', 'astro', 'sat', 'comet'];
 let flyers = [], flyT = 1.5, bgT = 0, stars = [];
 function stepFlyers(dt, camM) {
   if (S.reduced) { flyers.length = 0; return; }
   flyT -= dt;
-  if (flyT <= 0 && flyers.length < 1) {   // 1.2.1: sadelik, aynı anda tek uçan
+  if (flyT <= 0 && flyers.length < 1 && flyZone(camM).length) {   // 1.2.1: sadelik, aynı anda tek uçan
     flyT = fx(8, 14);
     const kind = pk(flyZone(camM)), [bw, s0, s1] = FLY[kind], z = fx(0.35, 0.8), dir = Math.random() < 0.5 ? -1 : 1;
     const sy = H * fx(0.08, 0.5), f = { kind, z, x: dir > 0 ? -bw : W + bw, vx: dir * fx(s0, s1), vy: 0, t: fx(0, 9), w: bw * (0.6 + z * 0.6) };
@@ -1614,7 +1569,7 @@ function stepFlyers(dt, camM) {
   for (const f of flyers) { f.t += dt; f.x += f.vx * dt; f.wy += f.vy * dt / f.z; }
   flyers = flyers.filter(f => { const y = depthY(f.wy, f.z); return f.x > -140 && f.x < W + 140 && y > -200 && y < H + 200; });
   // kayan yıldızlar (akşamdan sonra)
-  if (camM > 900 && Math.random() < dt * (camM > 2400 ? 0.5 : 0.15)) stars.push({ x: fx(0, W), y: fx(0, H * 0.6), vx: -fx(220, 380), vy: fx(90, 160), l: 0.8 });
+  if (camM > 2000 && Math.random() < dt * (camM > 2950 ? 0.5 : 0.15)) stars.push({ x: fx(0, W), y: fx(0, H * 0.6), vx: -fx(220, 380), vy: fx(90, 160), l: 0.8 });
   for (const s of stars) { s.x += s.vx * dt; s.y += s.vy * dt; s.l -= dt; }
   stars = stars.filter(s => s.l > 0);
 }
@@ -1645,47 +1600,9 @@ function drawFlyers(now) {
   }
 }
 
-// Kuleye tutturulmuş süsler (kuleyle aynı hızda kayar): cam silme gondolları, neon panolar, vinç, anten
-const TDEC = [
-  { i: 4, f: 0.55, k: 'gondola', x: 222, w: 34 }, { i: 5, f: 0.4, k: 'billboard', x: 250, w: 46 },
-  { i: 6, f: 0.2, k: 'gondola', x: 128, w: 32 }, { i: 7, f: 0.35, k: 'billboard', x: 112, w: 46 },
-  { i: 8, f: 0.6, k: 'gondola', x: 236, w: 32 }, { i: 10, f: 0.35, k: 'crane', x: 300, w: 78 },
-  { i: 12, f: 0.3, k: 'antenna', x: 120, w: 26 }
-];
-function drawTowerDecor(off, now) {
-  if (S.reduced) now = 0;
-  for (const d of TDEC) {
-    const im = DECOR[d.k]; if (!im) continue;
-    const bottom = H + off - d.i * BG.step, top = bottom - BG.segH;
-    const h = d.w * im.height / im.width;
-    let y = top + d.f * BG.segH;
-    if (d.k === 'gondola' && !S.reduced) y += Math.sin(now * 0.22 + d.i) * 30;
-    if (y - h > H || y + h < 0) continue;
-    if (d.k === 'gondola') {                         // halatlar yukarı uzar
-      ctx.strokeStyle = 'rgba(40,30,50,.7)'; ctx.lineWidth = 1; ctx.beginPath();
-      ctx.moveTo(d.x - d.w * 0.33, y - h / 2); ctx.lineTo(d.x - d.w * 0.33, y - h / 2 - 400); ctx.moveTo(d.x + d.w * 0.33, y - h / 2); ctx.lineTo(d.x + d.w * 0.33, y - h / 2 - 400); ctx.stroke();
-    }
-    if (d.k === 'billboard') {                       // neon ışıma + canlı reklam ekranı
-      const fl = Math.sin(now * 13 + d.i) > -0.92 ? 1 : 0.4;
-      const g = ctx.createRadialGradient(d.x, y, 4, d.x, y, d.w);
-      g.addColorStop(0, `rgba(255,90,220,${0.32 * fl})`); g.addColorStop(1, 'rgba(90,160,255,0)');
-      ctx.fillStyle = g; ctx.fillRect(d.x - d.w, y - d.w, d.w * 2, d.w * 2);
-      ctx.drawImage(im, d.x - d.w / 2, y - h / 2, d.w, h);
-      const hue = (now * 40 + d.i * 70) % 360;
-      ctx.fillStyle = `hsla(${hue},90%,62%,.55)`; ctx.fillRect(d.x - d.w * 0.33, y - h * 0.3, d.w * 0.66, h * 0.34);
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; const u = (now * 0.5 + d.i) % 1; ctx.fillRect(d.x - d.w * 0.33 + d.w * 0.6 * u, y - h * 0.3, 3, h * 0.34);
-      continue;
-    }
-    ctx.drawImage(im, d.x - d.w / 2, y - h / 2, d.w, h);
-    if (d.k === 'antenna' && Math.sin(now * 3) > 0) {
-      const g = ctx.createRadialGradient(d.x, y - h * 0.4, 1, d.x, y - h * 0.4, 22);
-      g.addColorStop(0, 'rgba(255,70,70,.7)'); g.addColorStop(1, 'rgba(255,70,70,0)'); ctx.fillStyle = g; ctx.fillRect(d.x - 22, y - h * 0.4 - 22, 44, 44);
-    }
-  }
-}
-
 // Işık: yükseldikçe gün ışığı → gün batımı → alacakaranlık → gece; güneş batar, akşam projektörleri yanar
-const GRADE = [[0, 255, 196, 110, 0.13], [250, 255, 150, 110, 0.06], [550, 225, 90, 170, 0.1], [850, 70, 50, 150, 0.22], [1050, 40, 40, 125, 0.2], [1350, 0, 0, 0, 0]];
+const GRADE = [[0, 255, 196, 110, 0.1], [350, 255, 170, 110, 0.04], [1000, 30, 90, 160, 0.1], [1420, 255, 180, 120, 0.05], [1750, 225, 90, 170, 0.1],
+  [2050, 70, 50, 150, 0.2], [2350, 40, 40, 125, 0.18], [2800, 0, 0, 0, 0]];
 function drawLight(camM, now) {
   // güneş parıltısı (alçakta güçlü, tırmandıkça aşağıda kalıp söner)
   const sa = clamp01(1 - camM / 650);
@@ -1699,22 +1616,9 @@ function drawLight(camM, now) {
   const A = GRADE[k], B = GRADE[k + 1], u = clamp01((camM - A[0]) / (B[0] - A[0]));
   const a = lerpN(A[4], B[4], u);
   if (a > 0.004) { ctx.fillStyle = `rgba(${lerpN(A[1], B[1], u) | 0},${lerpN(A[2], B[2], u) | 0},${lerpN(A[3], B[3], u) | 0},${a})`; ctx.fillRect(0, 0, W, H); }
-  // projektörler
-  const I = bell(camM, 380, 1200, 180);
-  if (I > 0) {
-    ctx.globalCompositeOperation = 'lighter';
-    for (let s = 0; s < 2; s++) {
-      const ox = s ? W * 0.86 : W * 0.14, oy = H + 30, an = -Math.PI / 2 + (s ? 0.35 : -0.35) + Math.sin((S.reduced ? 0 : now) * 0.33 + s * 2.1) * 0.42, L = H * 1.5, sp = 0.075;
-      const g = ctx.createLinearGradient(ox, oy, ox + Math.cos(an) * L, oy + Math.sin(an) * L);
-      g.addColorStop(0, `rgba(255,240,210,${0.16 * I})`); g.addColorStop(1, 'rgba(255,240,210,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy);
-      ctx.lineTo(ox + Math.cos(an - sp) * L, oy + Math.sin(an - sp) * L); ctx.lineTo(ox + Math.cos(an + sp) * L, oy + Math.sin(an + sp) * L); ctx.fill();
-    }
-    ctx.globalCompositeOperation = 'source-over';
-  }
 }
 // Uzak gök cisimleri (çok yavaş kayar)
-const SKYOBJ = [{ k: 'moon', m: 2250, x: 0.78, z: 0.14, w: 70 }, { k: 'planet', m: 3300, x: 0.2, z: 0.1, w: 90 }, { k: 'moon', m: 4400, x: 0.72, z: 0.1, w: 46 }];
+const SKYOBJ = [{ k: 'moon', m: 2800, x: 0.78, z: 0.14, w: 70 }, { k: 'planet', m: 3850, x: 0.2, z: 0.1, w: 90 }, { k: 'moon', m: 4950, x: 0.72, z: 0.1, w: 46 }];
 function drawSkyObj() {
   for (const o of SKYOBJ) {
     const im = DECOR[o.k]; if (!im) continue;
@@ -1724,43 +1628,107 @@ function drawSkyObj() {
   }
   ctx.globalAlpha = 1;
 }
-// kamera yüksekliği (m) → arka plan kayması (px). Kule bölgesinde sabit oran; sonra BG_ALT tutamaklarından doğrusal.
+// kamera yüksekliği (m) → arka plan kayması (px): parçaların m tutamakları arasında doğrusal.
+const segCenter = i => i * BG.step - H / 2 + BG.segH / 2;     // i. parça ekranı ortaladığında kayma
 function bgOffset(camM) {
-  const tipOff = 0.42 * H - BG.tipF * BG.segH - H + BG.spire * BG.step + BG.segH;
-  if (camM <= 1000) return Math.max(0, camM / 1000 * tipOff);
-  const center = i => i * BG.step - H / 2 + BG.segH / 2;     // i. parça ekranı ortaladığında kayma
-  let pm = 1000, po = tipOff;
-  for (let i = BG.spire + 1; i < BG.n; i++) {
-    const m = BG_ALT[BG_ORDER[i]], o = center(i);
+  if (camM <= 0) return 0;
+  let pm = 0, po = 0;
+  for (let i = 1; i < BG.n; i++) {
+    const m = SEGS[i].m, o = segCenter(i);
     if (camM <= m) return po + (o - po) * (camM - pm) / (m - pm);
     pm = m; po = o;
   }
   return po + (camM - pm) * 1.4;                    // son görsel yukarı akıp gider
 }
+// Bir yüzün dikey yığınını çizer; prizma (4 yüzlü) parça görünüyorsa true döner.
+function drawStack(c, face, off) {
+  let prism = false;
+  for (let i = 0; i < BG.n; i++) {
+    const g = SEGS[i], bottom = H + off - i * BG.step, top = bottom - BG.segH;
+    if (bottom < 0 || top > H) continue;
+    const multi = Array.isArray(g.n), im = multi ? (BG.imgs[g.n[face]] || BG.imgs[g.n[0]]) : BG.imgs[g.n];
+    if (multi) prism = true;
+    if (im) c.drawImage(im, 0, top, W, BG.segH);
+  }
+  return prism;
+}
+// ---- prizma dönüşü ----
+const PRISM = { face: 0, from: 0, dir: 1, t: 1, vis: false, cv: [], q: [] };
+const camMeters = () => (-camY - H * 0.7 + 0.28 * H) / PX_PER_M;
+function prismVisible() {                       // güncel kameraya göre (çizimin yan etkisine bakmadan)
+  const off = bgOffset(camMeters());
+  for (let i = 0; i < BG.n; i++) {
+    if (!Array.isArray(SEGS[i].n)) continue;
+    const bottom = H + off - i * BG.step;
+    if (bottom >= 0 && bottom - BG.segH <= H) return true;
+  }
+  return false;
+}
+function prismTurn(dir) {
+  if (PRISM.t < 1) { PRISM.q.push(dir); return; }   // dönüş sürerken gelen geçiş: sıraya
+  const to = (PRISM.face + dir + 4) % 4;
+  if (S.reduced || !prismVisible()) { PRISM.face = to; return; }
+  PRISM.from = PRISM.face; PRISM.face = to; PRISM.dir = dir; PRISM.t = 0;
+  tone(180, 0.22, 'sine', 0.05, 420);
+}
+function faceCv(k) {
+  const q = dpr * scale, w = Math.round(W * q), h = Math.round(H * q);
+  let c = PRISM.cv[k];
+  if (!c) c = PRISM.cv[k] = document.createElement('canvas');
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const x = c.getContext('2d'); x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, W, H);
+  return c;
+}
+// Küp: yarı genişlik a, kamera uzaklığı D. dir=+1: top sağdan çıktı → ön yüz sola döner, sağ komşu yüz gelir.
+// Her yüz 28 dikey şerit; şerit başına perspektif ölçeği (yan yüzler küçülür, uzak kenar kısalır) + açıya göre gölge.
+function drawCube(A, B, e, dir) {
+  const a = W / 2, D = W * 1.8, ph = e * Math.PI / 2, cs = Math.cos(ph), sn = Math.sin(ph), N = 28, q = dpr * scale;
+  ctx.fillStyle = '#0e0a20'; ctx.fillRect(0, 0, W, H);
+  const proj = (x, z) => { const s = D / (D + z); return [W / 2 + x * s, s]; };
+  const face = (cv, pt, shade) => {
+    for (let j = 0; j < N; j++) {
+      const u0 = -a + 2 * a * j / N, u1 = u0 + 2 * a / N;
+      const [X0, s0] = pt(u0), [X1, s1] = pt(u1);
+      if (X1 - X0 < 0.2) continue;
+      const sm = (s0 + s1) / 2, h = H * sm, dx = dir > 0 ? X0 : W - X1, srcU = dir > 0 ? u0 : -u1;
+      ctx.drawImage(cv, (srcU + a) * q, 0, (u1 - u0) * q, H * q, dx - 0.3, H / 2 - h / 2, X1 - X0 + 0.6, h);
+      if (shade > 0.01) { ctx.fillStyle = `rgba(8,4,24,${shade})`; ctx.fillRect(dx - 0.3, H / 2 - h / 2, X1 - X0 + 0.6, h); }
+    }
+  };
+  const fA = () => face(A, u => proj(u * cs - a * sn, a - u * sn - a * cs), 0.6 * sn);
+  const fB = () => face(B, u => proj(a * cs + u * sn, a - a * sn + u * cs), 0.6 * cs);
+  if (cs > sn) { fB(); fA(); } else { fA(); fB(); }   // uzaktaki yüz önce
+}
 function drawBackdrop() {
-  const camM = (-camY - H * 0.7 + 0.28 * H) / PX_PER_M;     // 1000 m'de top sivri uçta olsun
-  // taban rengi: 4700 m'den sonra siyahtan laciverde (5200 m'de tam)
-  const nv = Math.min(1, Math.max(0, (camM - 4700) / 500));
+  const camM = camMeters();
+  // taban rengi: 5250 m'den sonra siyahtan laciverde
+  const nv = Math.min(1, Math.max(0, (camM - 5250) / 500));
   ctx.fillStyle = `rgb(${NAVY.map(v => Math.round(v * nv)).join(',')})`; ctx.fillRect(0, 0, W, H);
   if (nv > 0) drawDeep(nv);
   const off = bgOffset(camM);
-  for (let i = 0; i < BG.n; i++) {
-    const c = BG.imgs[BG_ORDER[i]]; if (!c) continue;
-    const bottom = H + off - i * BG.step, top = bottom - BG.segH;
-    if (bottom < 0 || top > H) continue;
-    ctx.drawImage(c, 0, top, W, BG.segH);
-  }
   const now = performance.now() / 1000, bdt = Math.min(0.05, now - (bgT || now)); bgT = now;
+  if (PRISM.t < 1) {
+    PRISM.t = Math.min(1, PRISM.t + bdt / 0.55);
+    if (PRISM.t >= 1 && PRISM.q.length) queueMicrotask(() => prismTurn(PRISM.q.shift()));
+    const A = faceCv(0), B = faceCv(1);
+    drawStack(A.getContext('2d'), PRISM.from, off); PRISM.vis = drawStack(B.getContext('2d'), PRISM.face, off);
+    const u = PRISM.t, e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;   // easeInOutCubic
+    drawCube(A, B, e, PRISM.dir);
+  } else PRISM.vis = drawStack(ctx, PRISM.face, off);
   stepFlyers(bdt, camM);
   drawSkyObj();
-  drawTowerDecor(off, now);
   drawClouds(now, 0, 2);
   drawFlyers(now);
   drawLight(camM, now);
   ctx.fillStyle = `rgba(0,0,0,${0.4 - nv * 0.22})`; ctx.fillRect(0, 0, W, H);   // 1.2.1: arka plan geride, oyun öne çıksın
   if (!S.reduced) {
-    ctx.fillStyle = '#fff';
+    const sea = camM > ZONE.sea0 && camM < ZONE.sea1 + 60;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(210,240,255,.7)'; ctx.lineWidth = 1;
     for (const m of MOTES) {
+      if (sea) {                                    // su altı: zerreler yükselen kabarcık
+        const y = ((m.y - camY * 0.6 - now * (30 + m.r * 25)) % 1400 + 1400) % 1400; if (y > H) continue;
+        ctx.globalAlpha = m.a + 0.25; ctx.beginPath(); ctx.arc(m.x + Math.sin(now * 2 + m.y) * 4, y, m.r * 2.2, 0, 7); ctx.stroke(); continue;
+      }
       const y = ((m.y - camY * 1.25) % 1400 + 1400) % 1400;
       if (y > H) continue;
       ctx.globalAlpha = m.a; ctx.beginPath(); ctx.arc(m.x, y, m.r, 0, 7); ctx.fill();
@@ -1922,7 +1890,7 @@ function drawItem(it, now) {
   }
   const col = ITEM_COL[it.type];
   ctx.fillStyle = col; ctx.globalAlpha = .22 + Math.sin(now * 5 + it.bob) * .08; ctx.beginPath(); ctx.arc(it.x, y, 16, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-  const im = ICON[it.type];
+  const im = ICON[POW[it.type] && it.type !== 'shield' ? POW[it.type].icon : it.type];
   if (im) ctx.drawImage(im, it.x - 13, y - 13, 26, 26);
   else { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(it.x, y, 11, 0, 7); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ITEM_GLYPH[it.type], it.x, y + 1); }
 }
@@ -1941,15 +1909,13 @@ function drawBall(now) {
   ctx.translate(ca * R * dq * 0.9, sa * R * dq * 0.9);           // temas tarafı yerinde kalır
   ctx.rotate(B.da); ctx.scale(1 - dq, 1 + dq * 0.75); ctx.rotate(-B.da);
   ctx.scale(sx, sy);
-  if (buffs.length && !blink) { ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(0, 0, R + 7 + Math.sin(now * 6) * 1.5, 0, 7); ctx.fill(); }
+  if (pows.length && !blink) { ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.arc(0, 0, R + 7 + Math.sin(now * 6) * 1.5, 0, 7); ctx.fill(); }
   if (!blink) {
     const bg = ctx.createRadialGradient(-4, -5, 2, 0, 0, R + 2); bg.addColorStop(0, c1); bg.addColorStop(1, c2);
     ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
     drawFace();
   }
-  if (hasBuff('shield')) { ctx.strokeStyle = 'rgba(127,208,255,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, R + 6, 0, 7); ctx.stroke(); }
-  if (P.charge != null) { ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, R + 5, -Math.PI / 2, -Math.PI / 2 + P.charge * Math.PI * 2); ctx.stroke(); }
-  if (P.pound) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(-R, -R - 14, 2, 10); ctx.fillRect(R - 2, -R - 14, 2, 10); }
+  if (hasPow('shield')) { ctx.strokeStyle = 'rgba(127,208,255,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, R + 6, 0, 7); ctx.stroke(); }
   ctx.restore();
 }
 // Yüz: bakan gözler, kırpma, nokta ağız; ifadeler: happy (gülümseme), joy (^^ + kocaman açık ağız), wow (iri göz + O ağız), sad (surat asma)
@@ -2034,7 +2000,7 @@ function draw() {
   }
 
   const inMenu = state === 'menu';
-  for (const p of plats) if (!inMenu || p.type === 'g') drawPlat(p, now);
+  for (const p of plats) if ((!inMenu || p.type === 'g') && !p.gone) drawPlat(p, now);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (!inMenu) for (const it of items) drawItem(it, now);
 
@@ -2076,7 +2042,6 @@ function draw() {
   ctx.restore();
 
   if (hurtT > 0) { ctx.fillStyle = `rgba(255,40,60,${hurtT * 0.9})`; ctx.fillRect(0, 0, W, H); }
-  if (hasBuff('freeze')) { ctx.strokeStyle = 'rgba(127,232,255,.5)'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, W - 6, H - 6); }
 }
 
 /* =====================================================================
@@ -2092,7 +2057,6 @@ function hud(dt) {
   $('meters').textContent = m + ' m';
   $('bar').style.width = Math.min(100, m / GOALM * 100) + '%';
   $('timer').textContent = mode !== 'endless' ? fmt(elapsed) : score;
-  $('timer').classList.toggle('frozen', hasBuff('freeze'));
   const rl = recList();
   $('best').textContent = mode !== 'endless' ? (rl[0] ? t('record', { v: fmt(rl[0]) }) : t('noRecord')) : t('record', { v: S.best + ' m' });
   $('hpTxt').textContent = 'HP ' + hp + ' / ' + maxHp; $('hpBar').style.width = hp / maxHp * 100 + '%';
@@ -2102,33 +2066,17 @@ function hud(dt) {
   $('coins').textContent = coins;
   if ((hudTick += dt) > 0.1) {
     hudTick = 0;
-    $('buffs').innerHTML = buffs.map(b => `<div class="buff">${iconHTML(BUFF_ICON[b.type])} <b><i style="width:${b.t / b.max * 100}%"></i></b></div>`).join('');
-    updateSkillCds();
+    $('buffs').innerHTML = pows.map(q => `<div class="buff${q.left <= q.max * 0.2 ? ' low' : ''}">${powIcon(q.id)}${powLeft(q)}</div>`).join('');
     if (state === 'play') windLevel(m);
   }
 }
-const skIcon = id => `<img src="icons/${SKILLS[id] ? 'sk_' : 'g_'}${id}.png" alt="">`;
-function renderSkills() {
-  $('skills').innerHTML = skills.map((s, i) => {
-    const d = SKILLS[s.id];
-    return `<button class="sk" data-sk="${i}" aria-label="${t('sk_' + s.id)}">${d.passive ? `<span class="pas">${t('passive')}</span>` : ''}${skIcon(s.id)}<span class="cd"></span><span class="n"></span></button>`;
-  }).join('');
-  $('skills').querySelectorAll('.sk').forEach(b => {
-    const i = +b.dataset.sk, s = skills[i];
-    b.onpointerdown = e => { e.stopPropagation(); if (s.id === 'charge') chargeStart(); else useSkill(i); };
-    b.onpointerup = b.onpointerleave = b.onpointercancel = e => { e.stopPropagation(); if (s.id === 'charge') chargeRelease(); };
-  });
-  updateSkillCds();
-}
-function updateSkillCds() {
-  $('skills').querySelectorAll('.sk').forEach(b => {
-    const s = skills[+b.dataset.sk]; if (!s) return;
-    const d = SKILLS[s.id], cdMax = skillCd(s.id);
-    b.querySelector('.cd').style.height = (cdMax ? s.cd / cdMax * 100 : 0) + '%';
-    b.querySelector('.n').textContent = s.id === 'dj' ? s.ch : s.cd > 0 ? Math.ceil(s.cd) : '';
-    b.classList.toggle('off', !!d.passive || (s.id === 'dj' ? s.ch <= 0 : s.cd > 0));
-    b.classList.toggle('armed', s.id === 'charge' && P.charge != null);
-  });
+const powIcon = id => `<img src="icons/${POW[id] ? POW[id].icon : 'g_' + id}.png" alt="">`;
+function powLeft(q, slot) {                           // kalan: kalkan nokta, zıplama ↟, metre m, süre sn
+  const u = POW[q.id].u;
+  if (u === 'hit') return slot ? '×' + Math.ceil(q.left) : `<span class="dots">${'<i></i>'.repeat(Math.ceil(q.left))}</span>`;
+  if (u === 'jump') return Math.ceil(q.left) + '↟';
+  if (u === 'm') return Math.ceil(q.left) + ' m';
+  return Math.ceil(q.left) + (S.lang === 'tr' ? ' sn' : ' s');
 }
 const COUNT_IMG = {}; for (const k of ['c3', 'c2', 'c1', 'go']) { COUNT_IMG[k] = new Image(); COUNT_IMG[k].src = `count/${k}.png`; }
 let countShown = 0, countTO = 0;
@@ -2147,66 +2095,49 @@ function showCount() {
 /* =====================================================================
    15. EKRANLAR
    ===================================================================== */
-const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'retireScr', 'over', 'records', 'stats', 'settings', 'gamesScr'];
+const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'records', 'settings', 'gamesScr'];
 function show(id) {
   SCREENS.forEach(s => $(s).classList.toggle('on', s === id));
-  const inRun = !id || ['pause', 'confirm', 'shop', 'upgrade', 'retireScr'].includes(id);
-  $('hud').style.display = $('pauseBtn').style.display = $('skills').style.display = inRun ? '' : 'none';
-  if (id) $('hud').style.display = $('pauseBtn').style.display = $('skills').style.display = 'none';   // ekran açıkken oyun göstergesi arkada görünmesin
+  $('hud').style.display = $('pauseBtn').style.display = id ? 'none' : '';   // ekran açıkken oyun göstergesi arkada görünmesin
   if (id) { $('count').style.display = $('hint').style.display = 'none'; countShown = 0; clearTimeout(countTO); }
 }
 function menu() {
-  state = 'menu'; mode = 'race'; GOALM = 1000; reset(); show('menu'); windOn(false);
+  state = 'menu'; mode = 'endless'; reset(); show('menu'); windOn(false);
   camY = -menuGround(); P.y = -R - 60; P.vy = 0; P.tx = W / 2;
-  const notes = [];
-  if (S.pocket.length) notes.push(`<span>${t('pocketMenu', { s: '' })}</span>` + S.pocket.map(skIcon).join(''));
-  if (S.pocketShield) notes.push(skIcon('pshield') + `<span>${t('pocketShieldMenu')}</span>`);
-  $('pocketNote').innerHTML = notes.join(' ');
   $('titleNote').textContent = S.titles.length ? '« ' + t(S.titles[S.titles.length - 1]) + ' »' : '';
   $('chipBest').textContent = S.best + ' m';
   $('chipCoins').textContent = S.st.coins;
-  $('playSub').textContent = S.race1000[0] ? t('bestAt', { v: fmt(S.race1000[0]) }) : t('firstRun');
-  $('subEndless').textContent = S.best ? S.best + ' m' : '—';
-  $('sub2000').textContent = S.race2000[0] ? fmt(S.race2000[0]) : '—';
 }
 function start(key) {
-  startKey = key || startKey;
-  mode = startKey === 'endless' ? 'endless' : startKey === 'daily' ? 'daily' : 'race';
-  GOALM = startKey === 'race2000' ? 2000 : 1000;
+  mode = 'endless';   // 1.3.0: tek mod (sonsuz tırmanış); yarış ve günün parkuru kalktı
   reset(); state = 'count'; countT = 3; show(null);
-  S.pocket = [];
-  if (S.pocketShield) { addBuff('shield', 8); S.pocketShield = false; }
   S.st.runs++; save();
   $('barWrap').style.display = mode !== 'endless' ? '' : 'none';
-  $('retireBtn').style.display = mode === 'endless' ? '' : 'none';
-  renderSkills();
 }
 function togglePause() {
-  if (state === 'play' || state === 'count') { state = 'paused'; show('pause'); windOn(false); P.charge = null; flushTime(); }
+  if (state === 'play' || state === 'count') { state = 'paused'; show('pause'); windOn(false); flushTime(); }
   else if (state === 'paused') { show(null); state = 'count'; countT = 1.5; }
 }
 
 /* ---- dükkân ---- */
 function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = ''; show('shop'); buzz(20); windOn(false); }
-const GOODS = [...Object.keys(SKILLS).filter(id => id !== 'cling').map(id => ({ id, price: SKILLS[id].price })), { id: 'heal', price: 5 }, { id: 'pshield', price: 6 }];
-const goodName = id => SKILLS[id] ? t('sk_' + id) : t('g_' + id);
-const goodDesc = id => SKILLS[id] ? t('sk_' + id + '_d') : t('g_' + id + '_d');
+const GOODS = [...Object.keys(POW).map(id => ({ id, price: POW[id].price })), { id: 'heal', price: 5 }];
+const goodName = id => t('pw_' + id);
+const goodDesc = id => t('pw_' + id + '_d');
 function goodState(g) {
-  const isSkill = !!SKILLS[g.id] && g.id !== 'dj';
-  const own = isSkill && skillIndex(g.id) >= 0;
-  return { own, full: isSkill && !own && skills.length >= MAX_SLOTS, done: g.id === 'pshield' && S.pocketShield, poor: coins < g.price };
+  const q = POW[g.id] && powOf(g.id);
+  return { own: !!q && q.left >= POW[g.id].n, full: !!POW[g.id] && !q && pows.length >= MAX_SLOTS, done: g.id === 'heal' && hp >= maxHp, poor: coins < g.price };
 }
 function renderShop() {
   $('shopCoins').textContent = coins;
-  $('slots').innerHTML = Array.from({ length: MAX_SLOTS }, (_, i) => skills[i]
-    ? `<span class="slot on">${skIcon(skills[i].id)}${skills[i].id === 'dj' ? `<em>×${skills[i].ch}</em>` : ''}</span>` : '<span class="slot"></span>').join('');
+  $('slots').innerHTML = Array.from({ length: MAX_SLOTS }, (_, i) => pows[i]
+    ? `<span class="slot on">${powIcon(pows[i].id)}<em>${powLeft(pows[i], true)}</em></span>` : '<span class="slot"></span>').join('');
   $('goods').innerHTML = GOODS.map(g => {
-    const st = goodState(g), item = !SKILLS[g.id];
+    const st = goodState(g), item = !POW[g.id];
     const cls = st.own ? 'own' : st.done ? 'done' : st.full ? 'full' : st.poor ? 'poor' : '';
     const price = st.own || st.done ? '✓' : st.full ? '🔒' : `<img src="icons/coin.png" alt="">${g.price}`;
-    const tag = SKILLS[g.id]?.passive ? `<span class="tag">${t('tagPassive')}</span>` : item ? `<span class="tag">${t('tagItem')}</span>` : '';
-    return `<button class="card ${cls} ${item ? 'item' : ''}" data-buy="${g.id}" data-price="${g.price}">${tag}${skIcon(g.id)}
-      <span class="ct"><b>${goodName(g.id)}</b><small>${t('ss_' + g.id)}</small><span class="price">${price}</span></span></button>`;
+    return `<button class="card ${cls} ${item ? 'item' : ''}" data-buy="${g.id}" data-price="${g.price}">${powIcon(g.id)}
+      <span class="ct"><b>${goodName(g.id)}</b><small>${t('pw_' + g.id + '_s')}</small><span class="price">${price}</span></span></button>`;
   }).join('');
 }
 function tryBuy(el) {
@@ -2229,13 +2160,10 @@ function tryBuy(el) {
 }
 function buy(id, price) {
   if (coins < price) return;
+  if (POW[id] && !addPow(id, POW[id].n)) return;
   coins -= price; SFX.pickup(); mood('joy', 1.6);
   if (id === 'heal') heal(300);
-  else if (id === 'pshield') S.pocketShield = true;
-  else if (id === 'dj') { const s = skills[skillIndex('dj')]; if (s) s.ch += 3; }
-  else if (skillIndex(id) < 0 && skills.length < MAX_SLOTS) skills.push(makeSkill(id));
-  if (SKILLS[id] && !S.unlocked.includes(id)) S.unlocked.push(id);
-  save(); renderShop(); renderSkills();
+  save(); renderShop();
 }
 
 /* ---- 500 m ödülü ---- */
@@ -2250,23 +2178,9 @@ function applyUpgrade(u) {
   mood('joy', 2.4);
   if (u === 'hp') { maxHp += 100; heal(100); }
   if (u === 'bounce') upg.bounce *= 1.06;
-  if (u === 'magnet') upg.magnet += 110;
-  if (u === 'cdr') upg.cdr *= 0.8;
   if (u === 'coin') upg.coin = 2;
   if (u === 'armor') upg.armor *= 0.8;
   show(null); state = 'play'; windOn(true);   // 1.2.1: sayaçsız, hemen devam
-}
-
-/* ---- bırak ---- */
-let retireFrom = 'pause';
-function openRetire(from) {
-  retireFrom = from;
-  $('pocketChk').innerHTML = skills.map(s => `<label><input type="checkbox" value="${s.id}" checked> ${skIcon(s.id)} ${t('sk_' + s.id)}</label>`).join('');
-  show('retireScr');
-}
-function doRetire() {
-  S.pocket = [...$('pocketChk').querySelectorAll('input:checked')].map(i => i.value).slice(0, MAX_SLOTS);
-  save(); endRun('retire');
 }
 
 /* ---- hayalet ---- */
@@ -2282,7 +2196,7 @@ function saveGhost() { S.ghosts[ghostKey()] = { d: todayStr(), pts: ghostRec }; 
 let lastResult = null;
 function endRun(reason) {
   if (state === 'over') return;
-  state = 'over'; windOn(false); P.charge = null;
+  state = 'over'; windOn(false);
   const m = Math.floor(-maxY / PX_PER_M), prevBest = S.best;
   let title, big, sub = '', list = null, me = null;
   if (reason === 'goal') {
@@ -2355,18 +2269,6 @@ function renderList(el, list, me) {
   el.innerHTML = list.length ? list.map((v, i) => `<div class="${v === me ? 'me' : ''}"><span>${i + 1}.</span><span>${fmt(v)}</span></div>`).join('')
     : `<div><span>${t('noRec')}</span><span></span></div>`;
 }
-function renderRecords() {
-  const row = (a, b) => `<div><span>${a}</span><span>${b}</span></div>`;
-  const best3 = l => (l && l.length) ? l.slice(0, 3).map(fmt).join(' · ') : '—';
-  const daily = S.daily.d === todayStr() ? S.daily.list : [];
-  $('recList').innerHTML = [
-    row(t('race1000'), best3(S.race1000)),
-    row(t('race2000'), best3(S.race2000)),
-    row(t('daily', { d: t('today') }), best3(daily)),
-    row(t('endless'), S.best + ' m · ' + S.bestScore),
-    row(t('st_titles'), S.titles.map(x => t(x)).join(', ') || '—')
-  ].join('');
-}
 function fmtDur(sec) {
   sec = Math.floor(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), tr = S.lang === 'tr';
   if (h) return h + (tr ? ' sa ' : ' h ') + m + (tr ? ' dk' : ' min');
@@ -2374,20 +2276,17 @@ function fmtDur(sec) {
   return sec + (tr ? ' sn' : ' s');
 }
 const nfmt = n => (+n || 0).toLocaleString(S.lang === 'tr' ? 'tr-TR' : 'en-US');
-function statTiles() {
-  const st = S.st, fav = Object.entries(st.types).filter(([k]) => k !== 'g' && k !== 'w').sort((a, b) => b[1] - a[1])[0];
+function statTiles() {   // 1.3.0: sade — 4 kutu
+  const st = S.st;
   return [
-    ['icons/m_peak.png', nfmt(st.dist) + ' m', t('st_dist')], ['icons/m_race.png', nfmt(st.runs), t('st_runs')],
-    ['icons/up_bounce.png', nfmt(st.bounces), t('st_bounces')], ['icons/crystal.png', nfmt(st.perfects), t('st_perfects')],
-    ['icons/mult.png', nfmt(st.maxCombo), t('st_maxCombo')], ['icons/coin.png', nfmt(st.coins), t('st_coins')],
-    ['icons/lucky.png', nfmt(st.pickups), t('st_pickups')], [fav ? 'plat/' + fav[0] + '.png' : 'plat/n.png', fav ? t('pt_' + fav[0]) : '—', t('st_fav'), 'pl']
+    ['icons/mult.png', nfmt(S.bestScore), t('st_bestScore')], ['icons/up_bounce.png', nfmt(st.dist) + ' m', t('st_dist')],
+    ['icons/m_race.png', nfmt(st.runs), t('st_runs')], ['icons/m_stats.png', fmtDur(st.time), t('st_time')]
   ];
 }
-function renderStats() {
+function renderRecords() {
   flushTime();
-  $('stTime').textContent = fmtDur(S.st.time);
-  $('statList').innerHTML = statTiles().map(r => `<div><img src="${r[0]}" alt=""${r[3] ? ' class="pl"' : ''}><span><b>${r[1]}</b><small>${r[2]}</small></span></div>`).join('');
-  $('stTitles').innerHTML = S.titles.map(x => `<span>${t(x)}</span>`).join('');
+  $('recBest').textContent = nfmt(S.best) + ' m';
+  $('recGrid').innerHTML = statTiles().map(r => `<div><img src="${r[0]}" alt=""><span><b>${r[1]}</b><small>${r[2]}</small></span></div>`).join('');
   $('shareStatsBtn').querySelector('span').textContent = t('share');
 }
 
@@ -2404,7 +2303,7 @@ function resultCard() {
   const g = x.createLinearGradient(0, 160, 0, 300); g.addColorStop(0, '#ffe27a'); g.addColorStop(1, '#ff8a5c');
   x.fillStyle = g; x.font = '900 150px system-ui'; x.fillText('HOPTOP', 540, 300);
   x.fillStyle = '#fff'; x.font = '600 48px system-ui';
-  x.fillText(lastResult.mode === 'endless' ? t('endless') : lastResult.mode === 'daily' ? t('daily', { d: todayStr() }) : t('race' + GOALM), 540, 420);
+  x.fillText(t('endless'), 540, 420);
   x.fillStyle = '#ffd34d'; x.font = '900 190px system-ui'; x.fillText(lastResult.big, 540, 650);
   x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '500 46px system-ui';
   x.fillText(`${t('stHeight')} ${lastResult.m} m · ${t('stScore')} ${lastResult.score}`, 540, 780);
@@ -2427,9 +2326,9 @@ async function statsCard() {
   x.fillStyle = bg; x.fillRect(0, 0, 1080, 1080); x.textAlign = 'center';
   const g = x.createLinearGradient(0, 90, 0, 210); g.addColorStop(0, '#ffe27a'); g.addColorStop(1, '#ff8a5c');
   x.fillStyle = g; x.font = '900 120px system-ui'; x.fillText('HOPTOP', 540, 200);
-  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 40px system-ui'; x.fillText(t('st_time').toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en'), 540, 300);
-  x.fillStyle = '#ffd34d'; x.font = '900 130px system-ui'; x.fillText(fmtDur(S.st.time), 540, 430);
-  const tiles = statTiles().slice(0, 6);
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 40px system-ui'; x.fillText(t('bestHeight').toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en'), 540, 300);
+  x.fillStyle = '#ffd34d'; x.font = '900 130px system-ui'; x.fillText(nfmt(S.best) + ' m', 540, 430);
+  const tiles = statTiles();
   for (let k = 0; k < tiles.length; k++) {
     const col = k % 2, row = k >> 1, bx = 80 + col * 470, by = 500 + row * 150;
     x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.roundRect(bx, by, 450, 130, 28); x.fill();
@@ -2484,20 +2383,16 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   SFX.click(); haptic('select');
   const go = b.dataset.go;
-  if (['race1000', 'race2000', 'endless', 'daily'].includes(go)) start(go);
+  if (go === 'endless') start();
   else if (go === 'restart') start();
   else if (go === 'resume') togglePause();
   else if (go === 'askquit') show('confirm');
   else if (go === 'pauseback') show('pause');
   else if (go === 'home') menu();
   else if (go === 'leaveshop') { show(null); state = 'play'; windOn(true); }   // 1.2.1: sayaçsız, hemen devam
-  else if (go === 'retire') openRetire(state === 'shop' ? 'shop' : 'pause');
-  else if (go === 'retireback') show(retireFrom);
-  else if (go === 'doretire') doRetire();
   else if (go === 'share') share();
   else if (go === 'saveimg') saveImage();
   else if (go === 'records') { renderRecords(); show('records'); }
-  else if (go === 'stats') { renderStats(); show('stats'); }
   else if (go === 'settings') { syncSettings(); show('settings'); }
   else if (go === 'resetrec') {
     if (!resetArm) { resetArm = true; b.textContent = t('sureQ'); return; }
@@ -2540,7 +2435,7 @@ requestAnimationFrame(frame);
 window.__zz = { get P() { return P; }, get plats() { return plats; }, get state() { return state; }, get hp() { return hp; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
-  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, get parts() { return parts; }, start, useSkill, openShop, openUpgrade, onTap, collect, applyUpgrade, get skills() { return skills; }, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; } };
+  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; } };
 })();
 </script>
 </body>
