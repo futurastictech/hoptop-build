@@ -1395,7 +1395,7 @@ let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapB
 let upg, shakeA, freezeT, ghostRec, ghostPlay, runTypes, scoreF = 0, perfTop = 0, landPY = 0, edgeTop = 0;
 
 function reset() {
-  flushTime(); dropSt = 0; if (CA) CA.reset(); SL.id = null; SL.used = false;
+  flushTime(); dropSt = 0; if (CA) CA.reset(); SL.id = null; SL.used = false; fgRunPick();
   if (mode === 'daily') {
     const seed = +todayStr().replace(/-/g, '');
     rngP = mulberry32(seed); rngI = mulberry32(seed * 7 + 13); rngF = mulberry32(seed * 11 + 5); rngM = mulberry32(seed * 13 + 3);
@@ -1426,7 +1426,7 @@ const TYPE_W = { b: 3, c: 3, m: 2.5, x: 2.2, p: 1.6, q: 2, i: 2, j: 2, u: 2, d: 
 function pickType(h) {
   const tb = {};
   // 6 Ara (istek): çölde kendiliğinden kırılan tahta yok (düelloda dünya ortak, iki cihazda aynı dizilim)
-  const no = WORLD.id === 'col' ? 'c' : '';
+  const no = SLING_W[WORLD.id] ? 'c' : '';   // sapan dünyaları (çöl, deniz): üstünde durulan yer kendiliğinden kırılmasın
   for (const [k, m] of UNLOCK) if (h >= m && k !== no) tb[k] = TYPE_W[k] * (h - m < 120 ? 3 : 1);
   return Object.keys(tb).length ? wpick(tb, rngP) : 'n';
 }
@@ -1631,7 +1631,13 @@ function fishStomp(f) {
 // çarpma: top aşağı savrulur (ölmez), balık kaçar
 function fishBump(f) {
   f.hit = 0.6; fishCD = 0.5; fishSave = 2.2;
-  P.stick = 0; P.vy = Math.max(P.vy, 0) + 420; P.mx += f.vx * 0.9; chain = 0;
+  // Codex: sapanda platformda dururken aşağı itiş aynı adımda yeniden iniş olup kayboluyordu; duran top yukarı-yana savrulur
+  if (P.stand) {   // Codex 2. tur: savrulma aynı platformda biter (0,4 sn uçuş), kenardan düşüp ölmez
+    const sp = P.stand, tf = 2 * 300 / G; P.stand = null; P.vy = -300;
+    P.vax = Math.max((sp.x + 8 - P.x) / tf, Math.min((sp.x + sp.w - 8 - P.x) / tf, P.vax + f.vx * 0.8));
+  }
+  else { P.vy = Math.max(P.vy, 0) + 420; if (standOn()) P.vax += f.vx * 0.6; }
+  P.stick = 0; P.mx += f.vx * 0.9; chain = 0;
   P.sq = Math.max(P.sq, 0.35);
   SFX.bonk(); buzz(25); shake(3); mood('sad', 1);
   burst(P.x, P.y, '#bfe8ff', 8);
@@ -1891,9 +1897,11 @@ addEventListener('keyup', e => { keys[e.key] = false; if (HD.id === 'kb' + e.key
    indiği yerde kalır (kenara yakın inişte hafif iniş yardımı). En uzun atlayış normal zıplamadan biraz uzun (~%12). */
 const SL = { id: null, x0: 0, y0: 0, x1: 0, y1: 0, used: false };
 const SL_PULL = 120, SL_MIN = 14, SL_VMAX = 805, SL_UP = 0.5;      // tam güç çekme (CSS px), en az çekme, en büyük hız, en düşük dikey bileşen (30°)
-const slingOn = () => WORLD.id === 'col' && state !== 'menu';
-const holdOn = () => WORLD.id === 'orman' && state !== 'menu';     // orman: bas-tut-bırak
-const standOn = () => (WORLD.id === 'col' || WORLD.id === 'orman') && state !== 'menu';   // top kendiliğinden zıplamaz
+// 6 Ara (istek): sapan çölde ve denizde; orman şehir gibi normal zıplamaya döndü (bas-tut kodu duruyor, kapalı)
+const SLING_W = { col: 1, deniz: 1 };
+const slingOn = () => !!SLING_W[WORLD.id] && state !== 'menu';
+const holdOn = () => false;                                          // orman bas-tut-bırak: kapalı
+const standOn = () => slingOn();                                     // top kendiliğinden zıplamaz
 function slingVel() {
   const px = (SL.x1 - SL.x0) / scale, py = (SL.y1 - SL.y0) / scale, len = Math.hypot(px, py);
   if (len < SL_MIN / scale) return null;
@@ -1912,7 +1920,7 @@ function slingRelease() {
   if (!v) return;
   P.stand = null; P.vax = v.vx; P.vy = v.vy; P.face = v.vx < 0 ? -1 : 1; SL.used = true;
   P.sq = 0.35; impact(-v.vx / 900, 1, 0.4 + v.pw * 0.4); SFX.spring(); haptic('light');
-  burst(P.x, P.y + R, '#e0a060', 4 + Math.round(v.pw * 6));
+  burst(P.x, P.y + R, WORLD.id === 'deniz' ? '#bfe8ff' : '#e0a060', 4 + Math.round(v.pw * 6));
 }
 function slingH(dt) {
   P.px = P.x;
@@ -1931,9 +1939,9 @@ function slingH(dt) {
     if (P.vy > 0) {                                                  // iniş yardımı: kenarı az kaçırana platforma doğru hafif çekim
       for (const p of plats) {
         if (p.type === 'w' || p.broken || p.gone || p.fade > 0 || p.type === 'g') continue;
-        const dy = p.y - (P.y + R); if (dy < 0 || dy > 46) continue;
+        const dy = p.y - (P.y + R); if (dy < 0 || dy > 28) continue;   // 6 Ara: yardım azaldı (46/20/140 → 28/9/70), çok garantiydi
         const lo = p.x + 5, hi = p.x + p.w - 5, gap = P.x < lo ? lo - P.x : P.x > hi ? P.x - hi : 0;
-        if (gap > 0 && gap < 20) { P.x += (P.x < lo ? 1 : -1) * Math.min(gap, 140 * dt); P.vax *= Math.exp(-dt * 3); break; }
+        if (gap > 0 && gap < 9) { P.x += (P.x < lo ? 1 : -1) * Math.min(gap, 70 * dt); P.vax *= Math.exp(-dt * 1.5); break; }
       }
     }
   }
@@ -2010,9 +2018,9 @@ function drawSling(now) {
   if (SL.id != null && P.stand) {
     const v = slingVel();
     if (v) {                                                         // yörüngeyi gösteren, güçle uzayan noktalar
-      const n = 5 + Math.round(v.pw * 11); let x = P.x, y = P.y, vx = v.vx, vy = v.vy;
+      const n = 3 + Math.round(v.pw * 3); let x = P.x, y = P.y, vx = v.vx, vy = v.vy;   // 6 Ara: kısa, yalnız yönü gösterir (iniş yerini ele vermez)
       for (let i = 1; i <= n; i++) {
-        const st = 0.055; x += vx * st; vy += G * st; y += vy * st;
+        const st = 0.045; x += vx * st; vy += G * st; y += vy * st;
         const a = 1 - i / (n + 2), rr2 = 4.2 - 2.4 * i / n;
         ctx.globalAlpha = 0.9 * a; ctx.fillStyle = '#1b1433'; ctx.beginPath(); ctx.arc(x, y, rr2 + 1.4, 0, 7); ctx.fill();
         ctx.fillStyle = i === n ? '#ffd34d' : '#fff6d2'; ctx.beginPath(); ctx.arc(x, y, rr2, 0, 7); ctx.fill();
@@ -2192,7 +2200,7 @@ function stepVertical(dt) {
     }
     // 6 Ara (istek): ekranın altından çıkıp görünmez olan platforma inilmez (top içinden geçip düşer)
     if (p.y > camY + H - 2) continue;
-    if (P.vy > 0 && prevY + R <= p.py + 2 && P.y + R >= p.y && P.x > p.x - R * 0.7 && P.x < p.x + p.w + R * 0.7) land(p);
+    if (P.vy > 0 && prevY + R <= p.py + 2 && P.y + R >= p.y && P.x > p.x - R * (standOn() ? 0.4 : 0.7) && P.x < p.x + p.w + R * (standOn() ? 0.4 : 0.7)) land(p);
   }
 
   // eşyalar (mıknatıs / çekim alanı)
@@ -2853,6 +2861,14 @@ function fgPerm(sec, n, salt = FG.salt) {                  // bölümün tohumlu
   return p;
 }
 const FGC = { t: 0, last: 0 };                                       // ön plan salınım saati: duraklatınca durur
+// 6 Ara (istek): şehrin objeleri (balkon, pencere, çatı, tabela…) yalnız ilk ~70 m'ye yakışır: her koşuda havuzdan
+// rastgele 1-2 tanesi (~23 m ve ~52 m) çıkar, gerisi kullanılmaz. Yuva aralığı bu yüzden şehirde daha sık (0,5 ekran).
+const FG_ONCE = { sehir: 65 };
+function fgRunPick() {
+  const n = 16, a = [...Array(n).keys()]; try { FG; } catch (_) { return; }   // betik açılışında FG henüz tanımlı değilse
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  FG.pick = a; FG.one = Math.random() < 0.35;            // %35 koşuda tek obje
+}
 const FG_TOP_M = 750, FG_TOP_W = { deniz: 500 };   // 6 Ara (istek): denizde 500 m'den sonra yan objeler yok (hava başlıyor)
 function drawFG(real) {
   if (state === 'menu') return;
@@ -2861,13 +2877,15 @@ function drawFG(real) {
   if (state !== 'paused') FGC.t += Math.min(0.05, Math.max(0, real - (FGC.last || real)));
   FGC.last = real; const now = FGC.t;
   // yuva aralığı 0,8 ekran: obje yüksekliği ≤ 0,36 ekran olduğundan ekranda aynı anda en çok 2 obje, aralarında boşluk
-  const PAR = 1.45, SP = H * 0.8, base = -camY * PAR;
+  const once = FG_ONCE[WORLD.id], PAR = 1.45, SP = H * (once ? 0.5 : 0.8), base = -camY * PAR;
+  if (once && !FG.pick) fgRunPick();
   const i0 = Math.max(1, Math.floor((base - H) / SP)), i1 = Math.floor((base + 2 * H) / SP);
   for (let i = i0; i <= i1; i++) {
-    if (hsh(i >> 1, 1) < 0.2) continue;                                // ara ara boşluk: sol+sağ çifti birlikte atlanır, sıra hep sol-sağ
+    if (once && i > (FG.one ? 1 : 2)) break;                             // Codex: kısa ekranda da en çok 1-2 obje
+    if (!once && hsh(i >> 1, 1) < 0.2) continue;   // ara ara boşluk: sol+sağ çifti birlikte atlanır, sıra hep sol-sağ
     // 6 Ara (istek): 750 m üstü uzay; yanlardaki 2.5D objeler orada çıkmaz (obje ekran ortasına geldiğinde kameranın yüksekliği)
-    if (((i * SP + H / 2) / PAR - 0.42 * H) / PX_PER_M > (FG_TOP_W[WORLD.id] || FG_TOP_M)) break;
-    const im = FG.list[fgPerm(Math.floor(i / n), n)[i % n]]; if (!im) continue;
+    if (((i * SP + H / 2) / PAR - 0.42 * H) / PX_PER_M > (once || FG_TOP_W[WORLD.id] || FG_TOP_M)) break;
+    const im = FG.list[once ? FG.pick.filter(k => k < n)[i % n] : fgPerm(Math.floor(i / n), n)[i % n]]; if (!im) continue;
     const left = i % 2 === 0;                                          // bir sol bir sağ
     let w = W * (im.ledge ? 0.54 + 0.1 * hsh(i, 3) : 0.74 + 0.16 * hsh(i, 3)), h = w * im.height / im.width;
     if (h > H * 0.36) { h = H * 0.36; w = h * im.width / im.height; }
