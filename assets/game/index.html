@@ -31,7 +31,14 @@
   .cmeter.on { opacity: 1; }
   .cmeter i { display: block; height: 100%; background: #7fe0d0; }
   .coins { position: absolute; right: 60px; top: calc(env(safe-area-inset-top) + 32px); font-size: 14px; font-weight: 700; color: #ffd34d; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
-  #buffs { position: absolute; left: 14px; top: calc(env(safe-area-inset-top) + 62px); display: flex; flex-direction: column; gap: 5px; }
+  /* 7 Ara (istek): sonsuz modda skor solda etiketli, altında skor rekoru; ortada metre */
+  .scoreBox { position: absolute; left: 14px; top: calc(env(safe-area-inset-top) + 26px); text-align: left; line-height: 1.15; display: none; }
+  .hud.endless .scoreBox { display: block; }
+  .hud.endless #timer { display: none; }
+  .scoreBox b { display: block; font-size: 16px; font-weight: 800; color: #ffd34d; font-variant-numeric: tabular-nums; }
+  .scoreBox small { display: block; font-size: 11px; font-weight: 700; color: #fff; opacity: .8; font-variant-numeric: tabular-nums; }
+  .scoreBox, .scoreBox b, .scoreBox small { text-shadow: 0 0 1px rgba(20,10,40,.95), 0 0 2px rgba(20,10,40,.9), 0 1px 3px rgba(20,10,40,.85), 0 2px 6px rgba(0,0,0,.45); }
+  #buffs { position: absolute; left: 14px; top: calc(env(safe-area-inset-top) + 72px); display: flex; flex-direction: column; gap: 5px; }
   .buff { display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; border-radius: 99px; background: rgba(20,14,48,.55);
     font-size: 12.5px; font-weight: 900; font-variant-numeric: tabular-nums; transition: opacity .3s; }
   .buff img, .ico { width: 26px; height: 26px; object-fit: contain; }
@@ -570,6 +577,7 @@
     <div class="combo" id="combo"></div>
     <div class="cmeter" id="cmeter"><i id="cbar"></i></div>
     <div class="coins"><img src="icons/coin.png" alt=""><span id="coins">0</span></div>
+    <div class="scoreBox"><b id="hudScore"></b><small id="hudBest"></small></div>
     <div id="buffs"></div>
   </div>
   <button id="pauseBtn" aria-label="pause">❚❚</button>
@@ -810,7 +818,7 @@ const TX = {
     sound: 'Ses', volume: 'Ses düzeyi', vibration: 'Titreşim', sensitivity: 'Hassasiyet', language: 'Dil',
     bigUi: 'Büyük arayüz', reduced: 'Az hareket', skin: 'Görünüm',
     on: 'Açık', off: 'Kapalı', resetRec: 'Rekorları sil', deleted: 'Silindi',
-    record: 'Rekor {v}', noRecord: 'Rekor —',
+    record: 'Rekor {v}', noRecord: 'Rekor —', hudScore: 'Skor', hudBest: 'Rekor',
     hint: 'Sağa-sola kaydır · inmeden hemen önce dokun: mükemmel zıplama · aşağı fırlat: dalış',
     fell: 'Düştün!', dead: 'Can bitti!', summit: 'Zirve! 🎉', retired: 'Bıraktın',
     newRec: 'Yeni rekor!', rankN: '{n}. sıradasın', left: '{m} m kalmıştı',
@@ -886,7 +894,7 @@ const TX = {
     sound: 'Sound', volume: 'Volume', vibration: 'Vibration', sensitivity: 'Sensitivity', language: 'Language',
     bigUi: 'Large UI', reduced: 'Reduced motion', skin: 'Look',
     on: 'On', off: 'Off', resetRec: 'Delete records', deleted: 'Deleted',
-    record: 'Best {v}', noRecord: 'Best —',
+    record: 'Best {v}', noRecord: 'Best —', hudScore: 'Score', hudBest: 'Best',
     hint: 'Slide left-right · tap just before landing: perfect bounce · flick down: dive',
     fell: 'You fell!', dead: 'Out of HP!', summit: 'Summit! 🎉', retired: 'Retired',
     newRec: 'New record!', rankN: 'You are #{n}', left: '{m} m to go',
@@ -3804,6 +3812,8 @@ function hud(dt) {
   $('meters').textContent = m + ' m';
   $('bar').style.width = Math.min(100, m / GOALM * 100) + '%';
   $('timer').textContent = mode !== 'endless' ? fmt(elapsed) : score;
+  $('hud').classList.toggle('endless', mode === 'endless');
+  if (mode === 'endless') { $('hudScore').textContent = t('hudScore') + ': ' + nfmt(score); $('hudBest').textContent = t('hudBest') + ': ' + nfmt(Math.max(S.bestScore || 0, score)); }
   const rl = recList();
   $('best').textContent = mode !== 'endless' ? (rl[0] ? t('record', { v: fmt(rl[0]) }) : t('noRecord')) : t('record', { v: S.best + ' m' });
   const sm = scoreMult();
