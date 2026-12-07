@@ -280,6 +280,8 @@
     background: linear-gradient(180deg, rgba(6,4,22,.62) 0%, rgba(6,4,22,0) 26%, rgba(6,4,22,0) 56%, rgba(6,4,22,.8) 80%, rgba(6,4,22,.92)); }
   #menu .mbot, #menu .mtop { pointer-events: none; transition: transform .5s cubic-bezier(.55,0,.2,1), opacity .4s ease; }
   #menu .warr { pointer-events: auto; }
+  /* 7 Ara (istek: "oyna kısmında banner harici arkadaki her şey oyun başlayana kadar bulanık"): sahne bulanık, logo/düğmeler net */
+  #menu::before { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
   #menu.go::before { opacity: 0; }
   #menu.go, #menu.go * { pointer-events: none !important; }   /* çıkış geçişindeki öğeler ilk kaydırmayı yutmasın (Codex) */
   #menu.go .mtop { transform: translateY(-140%); opacity: 0; }
@@ -326,7 +328,9 @@
   .prow .btn.ghost { box-shadow: inset 0 0 0 1.5px var(--line), inset 0 -4px 0 rgba(0,0,0,.32); }
   .prow .btn:active, .prow .btn.ghost:active { transform: scale(.97); }
   /* menü kaydırması: gelen ekran kayarak girer */
-  .screen.swr { animation: swR .34s cubic-bezier(.2,.8,.2,1) both; } .screen.swl { animation: swL .34s cubic-bezier(.2,.8,.2,1) both; }
+  /* 7 Ara (istek: "kaydırırken mavi zemin aşağı yukarı da oynuyor"): zemin yerinde durur, içerik YALNIZ yatay kayar (yükselme yok) */
+  .screen.on.swr > *, .screen.on.swr .ov > * { animation: swR .34s cubic-bezier(.2,.8,.2,1) both; animation-delay: 0s; }
+  .screen.on.swl > *, .screen.on.swl .ov > * { animation: swL .34s cubic-bezier(.2,.8,.2,1) both; animation-delay: 0s; }
   @keyframes swR { from { transform: translateX(54px); opacity: .25; } } @keyframes swL { from { transform: translateX(-54px); opacity: .25; } }
   /* rekor grafiği */
   .stChart { width: 100%; margin-top: 10px; padding: 12px 12px 8px; border-radius: 20px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); }
@@ -825,7 +829,7 @@ const TX = {
     ovCombo: 'Kombo', ovPerfect: 'Mükemmel', ovRec: 'Rekor {v}', ovGoal: 'Hedef {m} m',
     stHeight: 'Yükseklik', stBest: 'En iyi', stScore: 'Skor', stTime: 'Süre', stCombo: 'En uzun kombo', stPerfect: 'Mükemmel zıplama',
     combo: 'Kombo ×{n}', mult: ' · skor ×{m}', milestone: '{m} m!', comboMs: 'Kombo {n}!', hurt: '-{n}',
-    perfect: 'Mükemmel!', perfectN: 'Mükemmel ×{n}', near: 'Kıl payı! +15', blocked: 'Engellendi',
+    perfect: 'Mükemmel!', perfectN: 'Mükemmel ×{n}', near: 'Kıl payı! +15', blocked: 'Engellendi', aliens: 'Uzaylı bölgesi! Dikkat', zapped: 'Lazer!', grabbed: 'Yakalandın! Sağa sola salla', freed: 'Kurtuldun!',
     pocketMenu: 'Cebinde: {s}', pocketShieldMenu: 'Kalkanla başlayacaksın', shareText: 'Hoptop\'ta {v}! Sen de dene:',
     nick: 'Takma ad', duelVs: 'Yarış', duelWait: 'Bekleniyor…', duelAsk: '{n} seni yarışa çağırıyor!', duelAskSub: '3 oyun · 1000 m\'ye ilk çıkan oyunu alır',
     duelYes: 'Kabul et', duelNo: 'Hayır', duelDeclined: '{n} şimdi oynamak istemiyor', duelBusy: '{n} şu an meşgul', duelUnreach: 'Rakibe ulaşılamadı',
@@ -901,7 +905,7 @@ const TX = {
     ovCombo: 'Combo', ovPerfect: 'Perfect', ovRec: 'Best {v}', ovGoal: 'Goal {m} m',
     stHeight: 'Height', stBest: 'Best', stScore: 'Score', stTime: 'Time', stCombo: 'Longest combo', stPerfect: 'Perfect bounces',
     combo: 'Combo ×{n}', mult: ' · score ×{m}', milestone: '{m} m!', comboMs: 'Combo {n}!', hurt: '-{n}',
-    perfect: 'Perfect!', perfectN: 'Perfect ×{n}', near: 'Close call! +15', blocked: 'Blocked',
+    perfect: 'Perfect!', perfectN: 'Perfect ×{n}', near: 'Close call! +15', blocked: 'Blocked', aliens: 'Alien zone! Watch out', zapped: 'Zapped!', grabbed: 'Caught! Wiggle left-right', freed: 'Free!',
     pocketMenu: 'In your pocket: {s}', pocketShieldMenu: 'You start with a shield', shareText: 'I got {v} in Hoptop! Try it:',
     nick: 'Nickname', duelVs: 'Race', duelWait: 'Waiting…', duelAsk: '{n} wants to race you!', duelAskSub: 'Best of 3 · first to 1000 m takes the game',
     duelYes: 'Accept', duelNo: 'No', duelDeclined: '{n} doesn\'t want to play now', duelBusy: '{n} is busy right now', duelUnreach: 'Couldn\'t reach the other player',
@@ -1456,7 +1460,7 @@ function reset() {
   P = { x: W / 2, y: -R, vy: -JUMP, tx: W / 2, mx: 0, px: W / 2, vxm: 0, sq: 0, look: 0, peakY: -R, vax: 0, stand: null,
         face: 1, onIce: false, stick: 0, stickV: 0, stickY: 0, stickP: null, wet: 0 };
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
-  items = []; parts = []; popups = []; waves = []; trail = []; fishes = []; fishT = 3; fishCD = 0; fishSave = 0;
+  items = []; parts = []; popups = []; waves = []; trail = []; fishes = []; fishT = 3; fishCD = 0; fishSave = 0; alienReset();
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
   upg = { h: 1, coin: 1, reach: 0, pow: 1, pull: 0, wide: 0, got: {} };   // h: zıplama yüksekliği çarpanı
   echoNext = false; rocketQ = 0; echoTop = 0; luckTop = 0; pgt = 0; P.boostT = 0; P.ringT = 0;
@@ -1772,6 +1776,246 @@ function drawFish(now) {
     ctx.restore();
   }
 }
+/* ---- 7 Ara (istek): UZAYLILAR — 4300 m'den sonra gök simsiyaha döner, 5000 m'den sonra yavaş yavaş uzaylılar gelir ----
+   Çarpanlar (daire, jöle, ahtapot): ekranı yatay keser, çarpınca topu yana savurur; üstüne düşülürse ezilir.
+   Robot: yandan girer, kırmızı nişan çizgisiyle 1 sn hedef alır, lazer atar (sarsar, öldürmez).
+   Çekici gemi: tepeden iner, mavi ışınıyla topu yakalayıp tutar; sağ-sol kıpırdatarak kurtulunur.
+   Avcı: nadir, çekirdeğini doldurup öldürücü plazma atar (kalkan engeller). Hepsini kalkan da durdurur. */
+const ALIEN0 = 5000, SPACE_BK = [4300, 5100];
+const ALN_K = { ufo: { w: 66, mv: 'cross' }, blob: { w: 48, mv: 'cross' }, octo: { w: 52, mv: 'cross' },
+  robot: { w: 52, mv: 'hover' }, grab: { w: 96, mv: 'hover' }, hunt: { w: 84, mv: 'hover' } }, ALN_IM = {};
+for (const k in ALN_K) { const im = new Image(); im.src = `alien/${k}.png`; ALN_IM[k] = im; }
+let aliens = [], orbs = [], alnT = 4, alnSeen = false, ALN = { hold: null, ev: {} };   // ev: olay sayaçları (test)
+const alnEv = k => { ALN.ev[k] = (ALN.ev[k] || 0) + 1; };
+const alnReady = k => ALN_IM[k].complete && ALN_IM[k].naturalWidth > 0;
+function alienReset() { aliens = []; orbs = []; alnT = 4; alnSeen = false; ALN.hold = null; }
+function alienPick(camM, u) {
+  const d = camM - ALIEN0, k = clamp01(d / 3000);
+  const has = q => aliens.some(a => a.k === q);
+  const w = [['ufo', 1], ['blob', 0.8], ['octo', 0.6], ['robot', d > 400 && !has('robot') ? 0.55 + 0.3 * k : 0],
+    ['grab', d > 900 && !has('grab') ? 0.35 + 0.25 * k : 0], ['hunt', d > 1500 && !has('hunt') ? 0.1 + 0.12 * k : 0]];
+  let s = 0; for (const x of w) s += x[1];
+  let r = u * s; for (const [q, v] of w) { if ((r -= v) < 0) return q; }
+  return 'ufo';
+}
+function alienSpawn(k, f2, f3, f4) {
+  if (!alnReady(k)) return;
+  const im = ALN_IM[k], w = ALN_K[k].w, h = w * im.naturalHeight / im.naturalWidth;
+  const a = { k, w, h, t: f3 * 6, hit: 0, st: 'in', st_t: 0, dead: null };
+  if (ALN_K[k].mv === 'cross') {
+    const y = fishLane(h / 2 + 4, f4); if (y == null) return;
+    a.dir = f2 < 0.5 ? 1 : -1; a.x = a.dir > 0 ? -w : W + w; a.y = y;
+    a.vx = a.dir * (k === 'ufo' ? 120 + f3 * 70 : k === 'blob' ? 70 + f3 * 40 : 85 + f3 * 50);
+  } else if (k === 'robot') {
+    a.dir = f2 < 0.5 ? 1 : -1;                         // 1: soldan girer, sağa bakar
+    a.hx = a.dir > 0 ? 34 : W - 34; a.x = a.dir > 0 ? -w : W + w; a.sy = H * (0.18 + f4 * 0.3); a.shots = 2;
+  } else {
+    const o = aliens.find(q => q.dead == null && (q.k === 'grab' || q.k === 'hunt'));   // iki gemi üst üste binmesin
+    a.x = o ? (o.x < W / 2 ? W * (0.64 + f4 * 0.18) : W * (0.18 + f4 * 0.18)) : W * (0.2 + f4 * 0.6);
+    a.sy0 = -h; a.sy = H * (k === 'grab' ? 0.19 : 0.26); a.ys = a.sy0; a.dir = f2 < 0.5 ? 1 : -1;
+  }
+  aliens.push(a);
+}
+function alienStep(dt, camM) {
+  if (state === 'play' && camM > ALIEN0) {
+    if (!alnSeen) { alnSeen = true; banner(t('aliens')); }
+    alnT -= dt;
+    if (alnT <= 0) {   // balık gibi: tohumlu takvim, her denemede 5 sayı (düelloda iki telefonda aynı)
+      const f0 = rngF(), f1 = rngF(), f2 = rngF(), f3 = rngF(), f4 = rngF(), k = clamp01((camM - ALIEN0) / 3000);
+      alnT = 5.2 - 2.4 * k + f0 * 2.4;
+      const q = alienPick(camM, f1);
+      if (aliens.filter(a => a.dead == null).length < 2 + (k > 0.5 ? 1 : 0) && alnReady(q)) alienSpawn(q, f2, f3, f4);
+    }
+  }
+  const fk = frostK();
+  for (const a of aliens) {
+    a.t += dt; a.hit = Math.max(0, a.hit - dt); a.st_t += dt * fk;
+    if (a.dead != null) { a.dead += dt; a.dvy += 900 * dt; a.y += a.dvy * dt; a.rot = (a.rot || 0) + dt * 6 * a.dir; continue; }
+    const mv = ALN_K[a.k].mv;
+    if (mv === 'cross') {
+      a.x += a.vx * (a.hit > 0 ? 1.7 : 1) * dt * fk;
+      if (a.k === 'blob') a.y += Math.sin(a.t * 3.1) * 22 * dt;       // eciş bücüş: yalpalayarak süzülür
+      if (a.k === 'octo') a.y += Math.sin(a.t * 1.7) * 30 * dt;
+    } else {
+      if (a.k === 'robot') robotStep(a, dt * fk);
+      else if (a.k === 'grab') grabStep(a, dt * fk);
+      else huntStep(a, dt * fk);
+      a.y = camY + a.ys;
+    }
+    if (state !== 'play' || a.hit > 0 || a.st === 'out') continue;
+    const ex = (P.x - a.x) / (a.w * 0.42 + R * 0.8), ey = (P.y - a.y) / (a.h * 0.4 + R * 0.8);
+    if (ex * ex + ey * ey < 1) { if (P.vy > 60 && P.y < a.y - a.h * 0.1) alienStomp(a); else if (mv === 'cross') alienBump(a); }
+  }
+  aliens = aliens.filter(a => a.dead != null ? a.dead < 1.6 : a.gone ? false : mv0(a));
+  for (const o of orbs) {
+    o.t += dt; o.x += o.vx * dt * fk; o.y += o.vy * dt * fk;
+    if (state === 'play' && o.t > 0.15 && iframes <= 0 && Math.hypot(P.x - o.x, P.y - o.y) < R + 7) { o.done = true; orbHit(o); }
+  }
+  orbs = orbs.filter(o => !o.done && o.t < 4 && o.y < camY + H + 40 && o.y > camY - 60 && o.x > -40 && o.x < W + 40);
+  if (ALN.hold) holdStep(dt);
+}
+const mv0 = a => ALN_K[a.k].mv === 'cross' ? (a.x > -a.w - 20 && a.x < W + a.w + 20 && a.y < camY + H + 60) : true;
+function alienShield(a) {
+  if (!hasPow('shield')) return false;
+  a.hit = 0.7; usePow('shield', 1); popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); ring(P.x, P.y, 46, '127,208,255'); iframes = 0.6;
+  return true;
+}
+function alienStomp(a) {
+  if (ALN.hold && ALN.hold.a === a) ALN.hold = null;
+  alnEv('stomp'); a.dead = 0; a.dvy = -160; a.dir = a.dir || 1; P.stand = null; P.vy = -JUMP * 0.95; P.sq = 0.4;
+  const pts = a.k === 'hunt' ? 150 : a.k === 'grab' || a.k === 'robot' ? 80 : 40;
+  score += pts; popup(P.x, P.y - 30, '+' + pts, '#ffd34d'); SFX.stomp(); buzz(15); mood('happy', 0.9); shake(3);
+  burst(a.x, a.y, a.k === 'blob' ? '#7dff8a' : a.k === 'octo' ? '#c38bff' : a.k === 'hunt' ? '#ff5a4a' : '#bfe8ff', 12);
+}
+function alienBump(a) {                              // çarpma: top yana savrulur, aşağı itilir (öldürmez ama düşürebilir)
+  if (iframes > 0) return;
+  if (alienShield(a)) return;
+  alnEv('bump'); a.hit = 0.7; iframes = 0.5;
+  const s = Math.sign(P.x - a.x) || a.dir;
+  if (P.stand) { const sp = P.stand, tf = 2 * 300 / G; P.stand = null; P.vy = -300; P.vax = Math.max((sp.x + 8 - P.x) / tf, Math.min((sp.x + sp.w - 8 - P.x) / tf, P.vax + s * 160)); }
+  else { P.vy = Math.max(P.vy, 0) + 300; P.vax += s * 120; }
+  P.stick = 0; P.mx += s * 520 + a.vx * 0.6; chain = 0; P.sq = Math.max(P.sq, 0.35);
+  SFX.bonk(); buzz(25); shake(4); mood('sad', 1); burst(P.x, P.y, '#d8c8ff', 8);
+}
+function zapHit(a, dx, dy) {                         // lazer: sarsar, savurur, komboyu bozar
+  if (iframes > 0) return;
+  if (alienShield(a)) return;
+  alnEv('zap'); iframes = 0.8; combo = 0; chain = 0;
+  if (P.stand) { P.stand = null; P.vy = -200; } else P.vy = Math.max(P.vy, 0) + 360;
+  P.stick = 0; P.mx += Math.sign(dx || 1) * 420; P.zapT = 0.5; P.sq = 0.5;
+  tone(1800, 0.12, 'sawtooth', 0.06, 300); SFX.hurt(); buzz([20, 20, 30]); haptic('medium'); shake(5); mood('sad', 1.4);
+  popup(P.x, P.y - 28, t('zapped'), '#ff6a6a');
+  for (let i = 0; i < (S.reduced ? 4 : 12); i++) pfx(P.x, P.y, { k: 'spark', vx: fx(-260, 260), vy: fx(-260, 260), g: 0, dr: 6, l: 0.3, c: i % 2 ? '#ff6a6a' : '#fff' });
+}
+function orbHit(o) {                                // avcı plazması: öldürür (kalkan engeller)
+  if (hasPow('shield')) { usePow('shield', 1); popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); ring(P.x, P.y, 50, '255,120,100'); iframes = 0.8; return; }
+  alnEv('orb'); ALN.hold = null; popBall();
+}
+function robotStep(a, dt) {
+  a.ys = a.sy;
+  if (a.st === 'in') { a.x += (a.hx - a.x) * Math.min(1, dt * 3.5); if (a.st_t > 0.7) { a.st = 'aim'; a.st_t = 0; } }
+  else if (a.st === 'aim') {
+    a.x = a.hx + Math.sin(a.t * 2) * 3;
+    if (a.st_t < 0.75) { a.ax = P.x; a.ay = P.y - camY; }          // son 0,25 sn nişan kilitlenir (ekrana göre; robot da kamerayla gelir)
+    if (a.st_t > 1.0) {
+      a.st = 'fire'; a.st_t = 0; tone(1400, 0.18, 'square', 0.05, 200); shake(2);
+      const gx = a.x + a.dir * a.w * 0.45, gy = a.y + a.h * 0.1, dx = a.ax - gx, dy = camY + a.ay - gy, L = Math.hypot(dx, dy) || 1;
+      a.bx = dx / L; a.by = dy / L;                                  // ışın yönü atış anında sabitlenir (Codex)
+    }
+  } else if (a.st === 'fire') {
+    const gx = a.x + a.dir * a.w * 0.45, gy = a.y + a.h * 0.1;
+    if (state === 'play') {                         // topun ışın doğrusuna uzaklığı (namludan ileri)
+      const px = P.x - gx, py = P.y - gy, s = px * a.bx + py * a.by;
+      if (s > 0 && Math.abs(px * a.by - py * a.bx) < R + 4) zapHit(a, a.bx, a.by);
+    }
+    if (a.st_t > 0.22) { a.shots--; a.st = a.shots > 0 ? 'cool' : 'out'; a.st_t = 0; }
+  } else if (a.st === 'cool') { a.x = a.hx; if (a.st_t > 0.8) { a.st = 'aim'; a.st_t = 0; } }
+  else { a.x -= a.dir * 160 * dt; if (a.x < -a.w * 1.5 || a.x > W + a.w * 1.5) a.gone = true; }
+}
+// çekici gemi ışını: gövdenin altından aşağı genişleyen koni
+const BEAM_L = 230;
+const inBeam = a => { const dy = P.y - (a.y + a.h * 0.35); if (dy < 0 || dy > BEAM_L) return false; return Math.abs(P.x - a.x) < 14 + dy * 0.28; };
+function grabStep(a, dt) {
+  if (a.st === 'in') { a.ys = lerpN(a.sy0, a.sy, Math.min(1, a.st_t / 0.9)); if (a.st_t > 0.9) { a.st = 'scan'; a.st_t = 0; } return; }
+  if (a.st === 'scan') {
+    a.ys = a.sy + Math.sin(a.t * 1.6) * 4;
+    if (!(ALN.hold && ALN.hold.a === a)) a.x += Math.sign(P.x - a.x) * Math.min(Math.abs(P.x - a.x), 55 * dt);   // ağır ağır topun üstüne kayar
+    a.x = Math.max(a.w / 2, Math.min(W - a.w / 2, a.x));
+    if (state === 'play' && !ALN.hold && a.st_t > 0.5 && iframes <= 0 && inBeam(a)) {
+      if (!alienShield(a)) {
+        alnEv('grab'); ALN.hold = { a, t: 0, wig: 0 }; P.stand = null; P.stick = 0; chain = 0;
+        tone(300, 0.5, 'sine', 0.08, 900); buzz(30); haptic('medium'); mood('wow', 1.2); popup(P.x, P.y - 30, t('grabbed'), '#7fe0ff');
+      }
+    }
+    if (a.st_t > 5 && !(ALN.hold && ALN.hold.a === a)) { a.st = 'out'; a.st_t = 0; }
+  } else { a.ys -= 220 * dt; if (a.ys < -a.h * 2) a.gone = true; }
+}
+function holdStep(dt) {                              // yakalanmış top: ışında asılı, gemiye doğru çekilir; kıpırdat ve kurtul
+  const h = ALN.hold, a = h.a;
+  if (state !== 'play' || a.dead != null || a.gone) { ALN.hold = null; return; }
+  h.t += dt; h.wig += Math.abs((keys.ArrowLeft || keys.a ? 1 : 0) - (keys.ArrowRight || keys.d ? 1 : 0)) * 420 * dt;   // klavye
+  P.tx += (a.x - P.tx) * Math.min(1, dt * 2.2);
+  const ty = a.y + a.h * 0.35 + 40; P.y += (ty - P.y) * Math.min(1, dt * 1.6); P.vy = 0; P.vax = 0;
+  if (h.wig > 170 || h.t > 2.4) {
+    const free = h.wig > 170; alnEv(free ? 'free' : 'drop'); ALN.hold = null; a.st = 'out'; a.st_t = 0; a.hit = 1; iframes = 0.6;
+    P.vy = free ? -JUMP * 0.75 : 140;                   // kıpırdayıp kurtulan yukarı fırlar; süre dolarsa gemi bırakır, top düşer
+    if (free) { popup(P.x, P.y - 28, t('freed'), '#7fff9a'); SFX.spring(); burst(P.x, P.y, '#7fe0ff', 10); }
+  }
+}
+function huntStep(a, dt) {
+  if (a.st === 'in') { a.ys = lerpN(a.sy0, a.sy, Math.min(1, a.st_t / 1.0)); if (a.st_t > 1.0) { a.st = 'charge'; a.st_t = 0; a.shots = 2; } return; }
+  if (a.st !== 'out') a.ys = a.sy + Math.sin(a.t * 2.2) * 5;
+  if (a.st === 'charge') {
+    a.x += Math.sign(P.x - a.x) * Math.min(Math.abs(P.x - a.x), 30 * dt);
+    if (a.st_t > 1.3 && Math.hypot(P.x - a.x, P.y - (a.y + a.h * 0.4)) < 110) a.st_t = 1.0;   // dibindeyken atmaz: kaçış payı (Codex)
+    else if (a.st_t > 1.3) {
+      const gx = a.x, gy = a.y + a.h * 0.4, dx = P.x - gx, dy = P.y - gy, L = Math.hypot(dx, dy) || 1, v = 240;
+      orbs.push({ x: gx, y: gy, vx: dx / L * v, vy: dy / L * v, t: 0 });
+      tone(220, 0.35, 'sawtooth', 0.07, 60); shake(3); a.shots--; a.st = a.shots > 0 ? 'rest' : 'out'; a.st_t = 0;
+    }
+  } else if (a.st === 'rest') { if (a.st_t > 1.1) { a.st = 'charge'; a.st_t = 0; } }
+  else { a.ys -= 200 * dt; if (a.ys < -a.h * 2) a.gone = true; }
+}
+function drawAliens(now) {
+  const red = S.reduced ? 0 : 1;
+  for (const a of aliens) {
+    const im = ALN_IM[a.k]; if (!im.complete || !im.naturalWidth) continue;
+    // ışınlar/nişanlar gövdenin arkasında
+    if (a.dead == null && a.k === 'grab' && a.st === 'scan') {
+      const held = ALN.hold && ALN.hold.a === a, warm = Math.min(1, a.st_t / 0.5), y0 = a.y + a.h * 0.35;
+      const g = ctx.createLinearGradient(0, y0, 0, y0 + BEAM_L);
+      g.addColorStop(0, `rgba(120,230,255,${(held ? 0.55 : 0.32) * warm})`); g.addColorStop(1, 'rgba(120,230,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(a.x - 14, y0); ctx.lineTo(a.x + 14, y0);
+      ctx.lineTo(a.x + 14 + BEAM_L * 0.28, y0 + BEAM_L); ctx.lineTo(a.x - 14 - BEAM_L * 0.28, y0 + BEAM_L); ctx.closePath(); ctx.fill();
+      if (red) { ctx.strokeStyle = `rgba(200,250,255,${0.35 * warm})`; ctx.lineWidth = 1.5;
+        for (let i = 0; i < 3; i++) { const q = ((now * 0.8 + i / 3) % 1), yy = y0 + BEAM_L * (1 - q); ctx.globalAlpha = q;
+          ctx.beginPath(); ctx.ellipse(a.x, yy, 14 + (yy - y0) * 0.28, 4, 0, 0, 7); ctx.stroke(); } ctx.globalAlpha = 1; }
+    }
+    if (a.dead == null && a.k === 'robot' && (a.st === 'aim' || a.st === 'fire')) {
+      const gx = a.x + a.dir * a.w * 0.45, gy = a.y + a.h * 0.1;
+      if (a.st === 'aim') {
+        const lock = a.st_t >= 0.75, bl = lock && Math.sin(now * 40) > 0;
+        ctx.strokeStyle = lock ? (bl ? 'rgba(255,60,60,.95)' : 'rgba(255,200,200,.6)') : 'rgba(255,70,70,.45)'; ctx.lineWidth = lock ? 1.6 : 1;
+        ctx.setLineDash([6, 6]); ctx.lineDashOffset = -now * 40; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(a.ax, camY + a.ay); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+        ctx.fillStyle = 'rgba(255,60,60,.8)'; ctx.beginPath(); ctx.arc(gx, gy, 2 + a.st_t * 3, 0, 7); ctx.fill();
+      } else if (a.bx != null) {
+        const L = 900, ex = gx + a.bx * L, ey = gy + a.by * L, k = 1 - a.st_t / 0.22;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = `rgba(255,40,60,${0.45 * k})`; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = `rgba(255,230,230,${k})`; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.lineCap = 'butt';
+      }
+    }
+    let dy = 0, rot = 0, sx = 1, sy = 1;
+    if (a.k === 'ufo') { dy = Math.sin(a.t * 2.4) * 3; rot = 0.08 * Math.sin(a.t * 1.7); }
+    else if (a.k === 'blob') { const p = Math.sin(a.t * 5); sx = 1 + 0.1 * p; sy = 1 - 0.1 * p; rot = 0.1 * Math.sin(a.t * 2.3); }
+    else if (a.k === 'octo') { const p = Math.sin(a.t * 3.2); sx = 1 - 0.06 * p; sy = 1 + 0.08 * p; dy = -Math.max(0, p) * 4; }
+    else if (a.k === 'robot') { dy = Math.sin(a.t * 3) * 2; rot = a.st === 'fire' ? -0.08 * a.dir : 0.03 * Math.sin(a.t * 2); }
+    else if (a.k === 'grab') { rot = 0.03 * Math.sin(a.t * 1.3); }
+    else { rot = 0.04 * Math.sin(a.t * 1.9); if (a.st === 'charge') { const c = a.st_t / 1.3; sx = sy = 1 + 0.04 * c * Math.sin(now * 50) * red; } }
+    if (a.hit > 0) rot += 0.18 * Math.sin(a.t * 30);
+    ctx.save(); ctx.translate(a.x, a.y + dy * red);
+    ctx.rotate((a.dead != null ? a.rot : rot) * red);
+    const flip = ALN_K[a.k].mv === 'cross' || a.k === 'robot' ? (a.dir || 1) : 1;
+    ctx.scale(flip * (1 + (sx - 1) * red), (a.dead != null ? -1 : 1) * (1 + (sy - 1) * red));
+    if (a.dead != null) ctx.globalAlpha = Math.max(0, 1 - a.dead / 1.6);
+    else if (a.hit > 0 && red) ctx.globalAlpha = 0.7 + 0.3 * Math.sin(a.t * 40);
+    ctx.drawImage(im, -a.w / 2, -a.h / 2, a.w, a.h);
+    ctx.restore();
+    if (a.dead == null && a.k === 'hunt' && a.st === 'charge') {     // çekirdek dolar: büyüyen kızıl parıltı
+      const c = Math.min(1, a.st_t / 1.3), gx = a.x, gy = a.y + a.h * 0.4, r = 4 + c * 12;
+      const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, r * 2);
+      g.addColorStop(0, `rgba(255,240,200,${0.9 * c})`); g.addColorStop(0.4, `rgba(255,70,40,${0.7 * c})`); g.addColorStop(1, 'rgba(255,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, r * 2, 0, 7); ctx.fill();
+    }
+  }
+  for (const o of orbs) {
+    const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, 16);
+    g.addColorStop(0, 'rgba(255,250,220,1)'); g.addColorStop(0.35, 'rgba(255,90,50,.95)'); g.addColorStop(1, 'rgba(255,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, 16, 0, 7); ctx.fill();
+    if (!S.reduced && Math.random() < 0.6) pfx(o.x, o.y, { k: 'puff', vx: fx(-20, 20), vy: fx(-20, 20), g: 0, l: 0.3, l0: 0.3, s: fx(2, 4), c: 'rgba(255,110,70,.7)' });
+  }
+}
 function genUpTo(yTop) {
   while (topGen > yTop) {
     const h = -topGen / PX_PER_M, D = diffAt(h);
@@ -1931,6 +2175,8 @@ game.addEventListener('pointerdown', e => {
 const REV_PX = 6;                                     // yön dönüşü sayılması için uç noktadan geri gelme (CSS px)
 function dragMove(e) {
   const drag = drags.get(e.pointerId); if (!drag) return;
+  if (ALN.hold && drag.wx != null) ALN.hold.wig += Math.abs(e.clientX - drag.wx);   // uzaylı ışınından kurtulma: parmağın kendi yatay hareketi (Codex)
+  drag.wx = e.clientX;
   if (slingOn() && (state === 'play' || state === 'count')) { if (e.pointerId === SL.id) { SL.x1 = e.clientX; SL.y1 = e.clientY; } return; }
   if (holdOn() && (state === 'play' || state === 'count')) return;     // orman: kaydırma yok, yalnız bas-tut
   const step = e.clientX - drag.px; drag.px = e.clientX; drag.moved += Math.abs(step);
@@ -2256,7 +2502,7 @@ function faceStep(dt) {
 }
 function step(dt) {
   faceStep(dt);
-  if (state === 'play' || state === 'pop') { foeTick(dt); stepFish(dt, camMeters()); }   // oyun zamanı: duraklatmada donar
+  if (state === 'play' || state === 'pop') { foeTick(dt); stepFish(dt, camMeters()); if (!(state === 'play' && freezeT > 0)) alienStep(dt, camMeters()); }   // oyun zamanı: duraklatmada donar
   if (state === 'menu') return menuStep(dt);
   if (state === 'count') { countT -= dt; showCount(); hStep(dt); if (countT <= 0) { state = 'play'; windOn(true); } return; }
   if (state === 'pop') return popStep(dt);
@@ -2311,6 +2557,10 @@ function stepVertical(dt) {
   if (P.stick > 0) {                                        // bal: top kısa süre yapışır, sonra kopar
     P.stick -= dt; P.y = P.stickY; P.sq = Math.max(P.sq, 0.45);
     if (P.stick <= 0) { const b = standOn() ? null : takeBoost(); P.vy = P.stickV * (b ? b.v : 1); SFX.unstick(); honeyStrings(P.x, P.y + R); }
+  } else if (P.tele) {                                       // ışınlayıcı yolculuğu
+    teleStep(dt);
+  } else if (ALN.hold) {                                    // uzaylı çekici ışını: top asılı (holdStep çeker)
+    P.vy = 0;
   } else if (!P.stand) {
     const fe = hasPow('feather') && P.vy > 0;                     // 7 Ara tüy: düşerken ivme ×0,4, hız en çok 260 (yumuşak frenle)
     P.vy += G * (fe ? 0.4 : 1) * dt;
@@ -2508,9 +2758,20 @@ function teleport(p, best) {
   p.used = true;
   const fx0 = P.x, fy0 = P.y, tx = best.x + best.w / 2;
   ring(fx0, p.y + 4, 46, '200,120,255'); burst(fx0, fy0, '#d7a8ff', 14);
-  P.stand = null; P.stick = 0; P.x = P.tx = tx; P.y = best.y - R - 34; P.vy = -JUMP * 0.45; P.mx = 0; P.vax = 0; P.peakY = P.y;
-  ring(tx, best.y + 4, 46, '200,120,255'); burst(tx, P.y, '#d7a8ff', 14); best.flash = 0.8;
-  popup(tx, P.y - 30, t('tele'), '#d7a8ff'); SFX.skill(); buzz([10, 20, 10]); mood('wow', 1);
+  // 7 Ara (istek: "ışınlama çok hızlı atıyor, yavaş atsın"): top hedefe tek karede değil, ~1 sn'de ışık izi bırakarak süzülür
+  const y1 = best.y - R - 34, d = 0.6 + Math.min(0.6, Math.abs(fy0 - y1) / 700);
+  P.stand = null; P.stick = 0; P.vy = 0; P.mx = 0; P.vax = 0; P.tele = { x0: fx0, y0: fy0, x1: tx, y1, t: 0, d, best }; iframes = Math.max(iframes, d + 0.2);
+  popup(fx0, fy0 - 30, t('tele'), '#d7a8ff'); SFX.skill(); buzz([10, 20, 10]); mood('wow', 1);
+}
+function teleStep(dt) {
+  const q = P.tele; q.t += dt;
+  const u = Math.min(1, q.t / q.d), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;   // easeInOutCubic
+  P.x = P.tx = q.x0 + (q.x1 - q.x0) * e; P.y = q.y0 + (q.y1 - q.y0) * e - Math.sin(u * Math.PI) * 18; P.vy = 0; P.peakY = Math.min(P.peakY, P.y);
+  if (!S.reduced && Math.random() < dt * 60) pfx(P.x + fx(-6, 6), P.y + fx(-6, 6), { k: 'puff', vx: fx(-20, 20), vy: fx(10, 50), g: -30, l: 0.5, l0: 0.5, s: fx(2, 4), c: Math.random() < 0.5 ? 'rgba(215,168,255,.85)' : 'rgba(255,255,255,.8)' });
+  if (u >= 1) {
+    P.tele = null; P.vy = -JUMP * 0.45; P.sq = 0.4;
+    ring(q.x1, q.best.y + 4, 46, '200,120,255'); burst(q.x1, P.y, '#d7a8ff', 14); q.best.flash = 0.8; SFX.spring();
+  }
 }
 
 function collect(it) {
@@ -3000,7 +3261,7 @@ function drawLight(camM, now) {
   if (a > 0.004) { ctx.fillStyle = `rgba(${lerpN(A[1], B[1], u) | 0},${lerpN(A[2], B[2], u) | 0},${lerpN(A[3], B[3], u) | 0},${a})`; ctx.fillRect(0, 0, W, H); }
 }
 // Uzak gök cisimleri (çok yavaş kayar)
-const SKYOBJ = [{ k: 'moon', m: 1100, x: 0.78, z: 0.14, w: 70 }, { k: 'planet', m: 2150, x: 0.2, z: 0.1, w: 90 }, { k: 'moon', m: 3250, x: 0.72, z: 0.1, w: 46 }];   // m: göğün başından
+const SKYOBJ = [{ k: 'moon', m: 1100, x: 0.78, z: 0.14, w: 70 }, { k: 'planet', m: 2150, x: 0.21, z: 0.1, w: 96 }, { k: 'moon', m: 3250, x: 0.72, z: 0.1, w: 46 }];   // m: göğün başından
 function drawSkyObj() {
   for (const o of SKYOBJ) {
     const im = DECOR[o.k]; if (!im) continue;
@@ -3179,9 +3440,10 @@ function drawCube(A, B, e, dir) {
 function drawBackdrop() {
   const camM = camMeters();
   // taban rengi: son uzay görselinden sonra siyahtan laciverde
-  const nv = Math.min(1, Math.max(0, (camM - NAVYM) / 500));
-  ctx.fillStyle = `rgb(${NAVY.map(v => Math.round(v * nv)).join(',')})`; ctx.fillRect(0, 0, W, H);
-  if (nv > 0) drawDeep(nv);
+  // 7 Ara (istek): 4300-5100 m arası lacivert yavaşça söner, üstü simsiyah uzay (yıldızlar kalır)
+  const nv = Math.min(1, Math.max(0, (camM - NAVYM) / 500)), bk = clamp01((camM - SPACE_BK[0]) / (SPACE_BK[1] - SPACE_BK[0]));
+  ctx.fillStyle = `rgb(${NAVY.map(v => Math.round(v * nv * (1 - bk))).join(',')})`; ctx.fillRect(0, 0, W, H);
+  if (nv > 0) drawDeep(nv, bk);
   const off = bgOffset(camM);
   let i0 = 0, i1 = 0;                               // görünenler + bir altı + üstü (gökte 3) hazır
   for (let i = 0; i < BG.n; i++) { const b = H + off - SEGS[i].y0; if (b - SEGS[i].h > H) { i0 = i; } if (b >= 0) i1 = i; }
@@ -3216,12 +3478,14 @@ function drawBackdrop() {
     ctx.globalAlpha = 1;
   }
 }
-function drawDeep(a) {
+function drawDeep(a, bk = 0) {
   const now = performance.now() / 1000;
-  // hafif bulutsu: lacivertin içinde mor-mavi yumuşak lekeler
-  const g = ctx.createRadialGradient(W * 0.3, H * 0.35, 10, W * 0.3, H * 0.35, H * 0.7);
-  g.addColorStop(0, `rgba(60,70,150,${0.22 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // hafif bulutsu: lacivertin içinde mor-mavi yumuşak lekeler (simsiyah uzayda söner)
+  if (bk < 1) {
+    const g = ctx.createRadialGradient(W * 0.3, H * 0.35, 10, W * 0.3, H * 0.35, H * 0.7);
+    g.addColorStop(0, `rgba(60,70,150,${0.22 * a * (1 - bk)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
   for (const s of DEEP) {
     const y = ((s.y - camY * s.z) % 2000 + 2000) % 2000; if (y > H) continue;
     const tw = S.reduced ? 0.8 : 0.55 + 0.45 * Math.sin(now * (1.2 + s.s) + s.ph);
@@ -3754,6 +4018,7 @@ function draw() {
   for (const p of plats) if (p.foe) drawFoe(p, now);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const it of items) drawItem(it, now);
+  drawAliens(now);
 
   // hayalet: en iyi koşunun konumu (10 Hz kayıt)
   if (ghostPlay && state !== 'menu' && ghostPlay.length >= 2) {
@@ -4717,10 +4982,10 @@ const LOGO = (() => {
   requestAnimationFrame(frame);
   return { L, step };
 })();
-window.__zz = { drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
+window.__zz = { get aliens() { return aliens; }, get orbs() { return orbs; }, ALN, alienSpawn, ALN_IM, drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
-  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, fgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); const st = state; state = 'play'; drawFG(FGC.last); state = st; }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };
+  bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, fgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); const st = state; state = 'play'; drawFG(FGC.last); state = st; }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, warp(m) { const y = -m * PX_PER_M; P.y = y - R; P.vy = -JUMP; P.stand = null; maxY = y; camY = P.y - H * 0.42; topGen = y - 20; plats = [{ x: W / 2 - 50, y, w: 100, type: 'n' }]; items = []; aliens = []; orbs = []; ALN.hold = null; alnT = 4; alnSeen = false; P.mx = P.vax = 0; P.stick = 0; P.tele = null; nextMilestone = Math.ceil(m / 100) * 100 + 100; nextUpgM = nextCosM = nextShopM = Infinity; genUpTo(camY - 60); }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };
 })();
 </script>
 </body>
