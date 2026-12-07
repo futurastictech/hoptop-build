@@ -777,7 +777,9 @@ const TX = {
     ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
     ss_heal: '+300 can', ss_pshield: 'Sonraki tura',
     store: 'Mağaza', ch_top: 'Hoptop', ch_damla: 'Damla', ch_jole: 'Jöle', ch_yildiz: 'Yıldız', ch_bulut: 'Pofuduk', ch_cilek: 'Çilek', ch_ahtapot: 'Ahtapot', ch_buz: 'Buzi', ch_kaktus: 'Kaktüs', choose: 'Seç', chosen: 'Seçili', needCoins: '{n} eksik',
-    tapStart: 'Başlamak için dokun', tabPlay: 'Oyna', navDuel: 'Düello', dSend: 'Davet et', dOnline: 'Çevrimiçi', dPh: 'Takma ad yaz…', dIn: 'çevrimiçi', dRace: 'Yarış', recent: 'Son 10 tırmanış', recentNone: 'Birkaç tırmanıştan sonra grafiğin burada görünecek.', slingHint: 'Geri çek, bırak: zıpla!', holdHint: 'Basılı tut, bırak: zıpla!', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Altınları daha uzaktan toplarsın', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %25 daha uzun sürer',
+    tapStart: 'Başlamak için dokun', tabPlay: 'Oyna', navDuel: 'Düello', dSend: 'Davet et', dOnline: 'Çevrimiçi', dPh: 'Takma ad yaz…', dIn: 'çevrimiçi', dRace: 'Yarış', recent: 'Son 10 tırmanış', recentNone: 'Birkaç tırmanıştan sonra grafiğin burada görünecek.', slingHint: 'Geri çek, bırak: zıpla!', holdHint: 'Basılı tut, bırak: zıpla!', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Yakındaki altınlar hep sana uçar', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %50 uzun sürer, eldekiler de',
+    u_wide: 'Geniş basamak', u_wide_d: 'Platform kenarlarına daha kolay konarsın', saved: 'Kurtarıldın!', glued: 'Yapıştı!',
+    mileCoin: '{m} m! +{n} altın', rocketReady: '{m} m! Roket hazır', rocketGo: 'Roket!',
     paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Turu bitir', toMenu: 'Ana menü',
     quitQ: 'Çıkmak istiyor musun?', quitNote: 'Rekora sayılmaz, topladığın altın kasada kalır.', no: 'Vazgeç', yesQuit: 'Çık',
     shop: 'Dükkân', leaveShop: 'Devam et', coins: '● {n} altın', buy: 'Al', owned: 'Takılı', full: 'Yer yok', bought: 'Alındı',
@@ -815,17 +817,23 @@ const TX = {
     sk_flick: 'Fırlatma', sk_flick_d: 'Havada yukarı fırla (8 sn)',
     sk_cling: 'Duvara tutunma', sk_cling_d: 'Pasif: duvarlara kısa süre tutunup sıçrarsın',
     sk_echo: 'Yankı', sk_echo_d: 'Pasif: her 5. zıplamada şok dalgası; dikenleri söker, altın çeker',
-    pw_shield: 'Kalkan', pw_shield_s: '2 diken darbesi', pw_shield_d: 'İki diken darbesini emer.',
-    pw_spring: 'Yaylı ayakkabı', pw_spring_s: '25 zıplama +%18', pw_spring_d: '25 zıplama boyunca daha yükseğe zıplarsın.',
-    pw_magnet: 'Mıknatıs', pw_magnet_s: '300 m çekim', pw_magnet_d: '300 m boyunca altın ve eşyalar sana gelir.',
-    pw_feather: 'Tüy', pw_feather_s: '20 sn süzül', pw_feather_d: '20 saniye daha yavaş düşersin.',
-    pw_echo: 'Yankı', pw_echo_s: '40 zıplama', pw_echo_d: 'Her 5. zıplamada şok dalgası; yakındaki dikenleri söker.',
-    pw_heal: 'Can iksiri', pw_heal_s: '+300 can', pw_heal_d: '+300 can.', i_spring: 'Yaylı ayakkabı!',
+    pw_ring: 'Can simidi', pw_ring_s: '1 kurtarış', pw_ring_d: 'Ekranın altına düşerken seni bir kez yukarı fırlatır.',
+    pw_glue: 'Tutkal', pw_glue_s: '5 yakalama', pw_glue_d: 'Platformu kıl payı kaçırırsan kenarına yapışırsın.',
+    pw_shield: 'Kalkan', pw_shield_s: '2 darbe', pw_shield_d: 'Diken, sokma ya da balık çarpmasını iki kez emer.',
+    pw_spring: 'Süper yay', pw_spring_s: '8 kalkış ×1,5', pw_spring_d: '8 kalkış boyunca bir buçuk kat yükseğe fırlarsın.',
+    pw_magnet: 'Mıknatıs', pw_magnet_s: '250 m çekim', pw_magnet_d: '250 m boyunca altınlar uzaktan sana uçar.',
+    pw_feather: 'Tüy', pw_feather_s: '8 sn süzülme', pw_feather_d: 'Düşerken yavaşça süzülürsün; yalnız düşerken harcanır.',
+    pw_echo: 'Yankı', pw_echo_s: '6 dalga', pw_echo_d: 'Yeni yüksekliğe her 3. inişte şok dalgası: dikenleri söker, altınları toplar, o zıplamayı güçlendirir.',
+    pw_frost: 'Buz saati', pw_frost_s: '10 sn donma', pw_frost_d: 'Hareketli platformlar ve balıklar 10 saniye ağır çekime geçer, sen normal hızındasın.',
+    pw_luck: 'Şanslı merkez', pw_luck_s: '5 tam isabet', pw_luck_d: 'Yeni yükseklikte platformun tam ortasına konarsan +3 altın.',
+    pw_crys: 'Kristal', pw_crys_s: '4 kurtarma', pw_crys_d: 'Kırılan tahta, cam ya da kabarcığa konunca kırılmaz, sağlam kristale döner.',
+    bullseye: 'Tam isabet! +{n}', crysOn: 'Kristal!',
+    pw_heal: 'Can iksiri', pw_heal_s: '+300 can', pw_heal_d: '+300 can.', i_spring: 'Süper yay!', i_ring: 'Can simidi!', i_glue: 'Tutkal!',
     g_heal: 'Can iksiri', g_heal_d: '+300 can', g_pshield: 'Cep kalkanı', g_pshield_d: 'Sonraki tırmanışa kalkanla başla',
     passive: 'PASİF',
     i_heart: '+{n} can', i_shield: 'Kalkan!', i_crystal: '+1 çift zıplama', i_feather: 'Süzülme!', i_magnet: 'Mıknatıs!',
     i_mult: 'Skor ×{n}!', i_freeze: 'Zaman durdu!', i_extender: 'Geniş platformlar!', i_lucky: 'Şanslı para!',
-    u_bounce: 'Güçlü yaylar', u_bounce_d: 'Zıplamalar %6 daha yüksek',
+    u_bounce: 'Güçlü yaylar', u_bounce_d: 'Bütün zıplamalar %20 daha yüksek',
     u_coin: 'Altın yağmuru', u_coin_d: 'Her altın 2 sayılır',
     skin_classic: 'Klasik', skin_mint: 'Nane', skin_rose: 'Gül', skin_nebula: 'Nebula', skin_gold: 'Altın',
     title1: 'Çatı Katı Kaşifi', title2: 'Bulut Avcısı', title3: 'Yörünge Gezgini', title4: 'Yıldız Tozu', title5: 'Gezegen Atlayan',
@@ -845,7 +853,9 @@ const TX = {
     ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
     ss_heal: '+300 HP', ss_pshield: 'For next run',
     store: 'Store', ch_top: 'Hoptop', ch_damla: 'Droplet', ch_jole: 'Jelly', ch_yildiz: 'Star', ch_bulut: 'Puff', ch_cilek: 'Berry', ch_ahtapot: 'Octo', ch_buz: 'Icy', ch_kaktus: 'Cactus', choose: 'Select', chosen: 'Selected', needCoins: '{n} short',
-    tapStart: 'Tap to start', tabPlay: 'Play', navDuel: 'Duel', dSend: 'Invite', dOnline: 'Online', dPh: 'Type a nickname…', dIn: 'online', dRace: 'Race', recent: 'Last 10 climbs', recentNone: 'Your chart shows up here after a few climbs.', slingHint: 'Pull back, let go: jump!', holdHint: 'Hold, let go: jump!', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Collect coins from further away', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 25% longer',
+    tapStart: 'Tap to start', tabPlay: 'Play', navDuel: 'Duel', dSend: 'Invite', dOnline: 'Online', dPh: 'Type a nickname…', dIn: 'online', dRace: 'Race', recent: 'Last 10 climbs', recentNone: 'Your chart shows up here after a few climbs.', slingHint: 'Pull back, let go: jump!', holdHint: 'Hold, let go: jump!', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Nearby coins always fly to you', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 50% longer, current ones too',
+    u_wide: 'Wide steps', u_wide_d: 'Land on platform edges more easily', saved: 'Saved!', glued: 'Stuck!',
+    mileCoin: '{m} m! +{n} coins', rocketReady: '{m} m! Rocket ready', rocketGo: 'Rocket!',
     paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'End run', toMenu: 'Main menu',
     quitQ: 'Quit this run?', quitNote: "It won't count as a record, but your gold is kept.", no: 'Never mind', yesQuit: 'Quit',
     shop: 'Shop', leaveShop: 'Keep going', coins: '● {n} coins', buy: 'Buy', owned: 'Equipped', full: 'No slot', bought: 'Bought',
@@ -883,17 +893,23 @@ const TX = {
     sk_flick: 'Flick', sk_flick_d: 'Launch upward in mid-air (8 s)',
     sk_cling: 'Wall cling', sk_cling_d: 'Passive: briefly stick to walls, then spring off',
     sk_echo: 'Echo bounce', sk_echo_d: 'Passive: every 5th bounce sends a shockwave; removes spikes, pulls coins',
-    pw_shield: 'Shield', pw_shield_s: 'Blocks 2 spikes', pw_shield_d: 'Absorbs two spike hits.',
-    pw_spring: 'Spring shoes', pw_spring_s: '25 jumps +18%', pw_spring_d: 'Jump higher for 25 bounces.',
-    pw_magnet: 'Magnet', pw_magnet_s: '300 m pull', pw_magnet_d: 'Coins and items come to you for 300 m.',
-    pw_feather: 'Feather', pw_feather_s: '20 s glide', pw_feather_d: 'Fall slower for 20 seconds.',
-    pw_echo: 'Echo', pw_echo_s: '40 jumps', pw_echo_d: 'Every 5th bounce sends a shockwave that clears nearby spikes.',
-    pw_heal: 'Health potion', pw_heal_s: '+300 HP', pw_heal_d: '+300 HP.', i_spring: 'Spring shoes!',
+    pw_ring: 'Life ring', pw_ring_s: '1 rescue', pw_ring_d: 'Bounces you back up once when you fall off the screen.',
+    pw_glue: 'Glue', pw_glue_s: '5 catches', pw_glue_d: 'Barely miss a platform and you stick to its edge.',
+    pw_shield: 'Shield', pw_shield_s: '2 hits', pw_shield_d: 'Absorbs two spike, sting or fish hits.',
+    pw_spring: 'Super spring', pw_spring_s: '8 jumps ×1.5', pw_spring_d: 'Launch one and a half times higher for 8 jumps.',
+    pw_magnet: 'Magnet', pw_magnet_s: '250 m pull', pw_magnet_d: 'Coins fly to you from afar for 250 m.',
+    pw_feather: 'Feather', pw_feather_s: '8 s glide', pw_feather_d: 'Glide down slowly; only used while falling.',
+    pw_echo: 'Echo', pw_echo_s: '6 waves', pw_echo_d: 'Every 3rd landing at a new height sends a shockwave: clears spikes, grabs coins, boosts that jump.',
+    pw_frost: 'Frost clock', pw_frost_s: '10 s freeze', pw_frost_d: 'Moving platforms and fish go slow-motion for 10 seconds; you stay at full speed.',
+    pw_luck: 'Lucky center', pw_luck_s: '5 bullseyes', pw_luck_d: 'Land dead center of a platform at a new height for +3 coins.',
+    pw_crys: 'Crystal', pw_crys_s: '4 saves', pw_crys_d: 'Fragile planks, glass and bubbles turn into solid crystal when you land.',
+    bullseye: 'Bullseye! +{n}', crysOn: 'Crystal!',
+    pw_heal: 'Health potion', pw_heal_s: '+300 HP', pw_heal_d: '+300 HP.', i_spring: 'Super spring!', i_ring: 'Life ring!', i_glue: 'Glue!',
     g_heal: 'Health potion', g_heal_d: '+300 HP', g_pshield: 'Pocket shield', g_pshield_d: 'Start your next climb with a shield',
     passive: 'PASSIVE',
     i_heart: '+{n} HP', i_shield: 'Shield!', i_crystal: '+1 double jump', i_feather: 'Slow fall!', i_magnet: 'Magnet!',
     i_mult: 'Score ×{n}!', i_freeze: 'Time stopped!', i_extender: 'Wide platforms!', i_lucky: 'Lucky coin!',
-    u_bounce: 'Strong springs', u_bounce_d: 'Bounces 6% higher',
+    u_bounce: 'Strong springs', u_bounce_d: 'All jumps 20% higher',
     u_coin: 'Coin rain', u_coin_d: 'Every coin counts twice',
     skin_classic: 'Classic', skin_mint: 'Mint', skin_rose: 'Rose', skin_nebula: 'Nebula', skin_gold: 'Gold',
     title1: 'Rooftop Explorer', title2: 'Cloud Hunter', title3: 'Orbit Wanderer', title4: 'Stardust', title5: 'Planet Hopper',
@@ -936,7 +952,7 @@ if (window.visualViewport) visualViewport.addEventListener('resize', resize);
    4. GÖRSELLER: eşya ikonları (icons/*.png) + zirve kartı (art/goal.jpg)
    ===================================================================== */
 const ICON = {};
-['heart', 'shield', 'magnet', 'feather', 'coin', 'shop', 'shop_deniz', 'sk_shield', 'sk_echo', 'up_bounce', 'g_heal'].forEach(k => {
+['heart', 'shield', 'magnet', 'feather', 'coin', 'shop', 'shop_deniz', 'sk_shield', 'sk_echo', 'up_bounce', 'g_heal', 'ring', 'sk_cling', 'sk_flick'].forEach(k => {
   const im = new Image(); im.onload = () => ICON[k] = im; im.src = `icons/${k}.png`;
 });
 const GOAL_ART = new Image();
@@ -1302,7 +1318,7 @@ function wpick(table, r) { let s = 0; for (const k in table) s += table[k]; let 
    7. SABİTLER
    ===================================================================== */
 const G = 1500, JUMP = 760, PX_PER_M = 10, R = 12;
-const SHOP_EVERY = 600, UPG_EVERY = 500, MAX_SLOTS = 3;
+const SHOP_EVERY = 600, SHOP_FIRST = 200, UPG_EVERY = 500, MAX_SLOTS = 3;   // 7 Ara: ilk dükkân 200 m (sonra 800, 1400…)
 const PERFECT_BUF = 0.14, COYOTE = 0.08;
 // platform türleri: f = zıplama çarpanı
 const PT = {
@@ -1315,15 +1331,23 @@ const PT = {
 // 1.3.0 (Codex ile kararlaştırıldı): düğmeli beceri yok. Pasif güçler, en çok 3 aynı anda, her birinin tek bitiş koşulu:
 // hit = diken darbesi, jump = zıplama, m = alındıktan sonraki yeni irtifa, sec = oyun süresi. Aynı güç yeniden alınırsa
 // kalan, paketin miktarına tamamlanır (birikmez). Kalkansız diken yalnız can götürür, güçleri bozmaz. Sonraki tura taşınmaz.
+// 7 Ara (istek: "güçler yetersiz, bazıları etkisiz"; ChatGPT + Codex ile): yüzde değil olay yaratan güçler. En sık ölüm
+// düşmek, onu Can simidi ve Tutkal karşılar; Yay/Tüy/Yankı belirgin, mıknatıs geniş. 'hit' = hak (tetiklenince azalır).
 const POW = {
-  shield:  { n: 2,   u: 'hit',  price: 14, item: 1,   icon: 'shield', col: '#7fd0ff' },
-  spring:  { n: 25,  u: 'jump', price: 12, item: 12,  icon: 'up_bounce', col: '#5dff9a' },
-  magnet:  { n: 300, u: 'm',    price: 8,  item: 150, icon: 'magnet',    col: '#ff9a5c' },
-  feather: { n: 20,  u: 'sec',  price: 8,  item: 10,  icon: 'feather',   col: '#ffffff' },
-  echo:    { n: 40,  u: 'jump', price: 16,              icon: 'sk_echo',   col: '#c9a7ff' }
+  ring:    { n: 1,   u: 'hit',  price: 18, item: 1,   icon: 'ring',      col: '#ff6b6b' },
+  shield:  { n: 2,   u: 'hit',  price: 12, item: 1,   icon: 'shield',    col: '#7fd0ff' },
+  spring:  { n: 8,   u: 'jump', price: 12, item: 3,   icon: 'up_bounce', col: '#5dff9a' },
+  glue:    { n: 5,   u: 'hit',  price: 10, item: 2,   icon: 'sk_cling',  col: '#7be35a' },
+  feather: { n: 8,   u: 'sec',  price: 8,  item: 4,   icon: 'feather',   col: '#ffffff' },
+  magnet:  { n: 250, u: 'm',    price: 8,  item: 120, icon: 'magnet',    col: '#ff9a5c' },
+  echo:    { n: 6,   u: 'hit',  price: 12,              icon: 'sk_echo',   col: '#c9a7ff' },
+  // 7 Ara (istek: "3 tane daha, 10 olsun"; ChatGPT + Codex): yalnız dükkânda
+  frost:   { n: 10,  u: 'sec',  price: 12,              icon: 'freeze',    col: '#9fe8ff' },
+  luck:    { n: 5,   u: 'hit',  price: 8,               icon: 'lucky',     col: '#7be35a' },
+  crys:    { n: 4,   u: 'hit',  price: 10,              icon: 'crystal',   col: '#b06bff' }
 };
-const ITEM_COL = { heart: '#ff6b7a', shield: '#7fd0ff', magnet: '#ff9a5c', feather: '#ffffff', spring: '#5dff9a' };
-const ITEM_GLYPH = { heart: '♥', shield: '◈', magnet: '⊂', feather: '☁', spring: '↟' };
+const ITEM_COL = { heart: '#ff6b7a', shield: '#7fd0ff', magnet: '#ff9a5c', feather: '#ffffff', spring: '#5dff9a', ring: '#ff6b6b', glue: '#7be35a' };
+const ITEM_GLYPH = { heart: '♥', shield: '◈', magnet: '⊂', feather: '☁', spring: '↟', ring: '◎', glue: '✋' };
 // 1.3.2: mağaza karakterleri (ChatGPT, yüzsüz gövde; yüz kodla bindirilir → göz kırpar, bakar, ifade değiştirir)
 // fy: yüz merkezinin görselin tepesinden oranı, fs: yüz ölçeği, c: patlama/iz renkleri
 const CHARS = [
@@ -1367,7 +1391,7 @@ function ghostSil(ch) {
 }
 const SKINS = { classic: ['#fff3a8', '#ffb52e'], mint: ['#d8fff0', '#2fcf94'], rose: ['#ffe0ea', '#ff5c8e'], nebula: ['#ecdfff', '#8a5cff'], gold: ['#fff8d6', '#e0a400'] };
 const SKIN_ORDER = ['classic', 'mint', 'rose', 'nebula', 'gold'];
-const UPGRADES = ['bounce', 'coin', 'magnet', 'cdr'];   // 1.3.2: can sistemi kalktı (can, zırh yok)
+const UPGRADES = ['bounce', 'coin', 'magnet', 'cdr', 'wide'];   // 7 Ara: her biri turda bir kez   // 1.3.2: can sistemi kalktı (can, zırh yok)
 
 // zorluk eğrisi (h: metre). 1.3.0: sıralar daha seyrek ve sade (çoğu sırada 1-2 platform).
 // Boşluk üst sınırı en zayıf zıplamanın (su ×0,93 → ~166 px) altında kalır.
@@ -1392,6 +1416,7 @@ let popT = 0, camIntro = 0, combo, comboT, bestCombo, score, coins, pows, iframe
 // Turdaki altın kasaya TEK SEFER geçer: bitiş, düello sonu, bağlantı kopması, menüye çıkış ya da yeni tur (reset) — hangisi önce gelirse (Codex)
 function bankRun() { if (!coinsBanked && coins > 0) { S.bank = (S.bank || 0) + coins; save(); } coinsBanked = true; }
 let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapBuf, lastLandT, lastLandV, landedPerfect;
+let echoNext = false, rocketQ = 0, echoTop = 0, luckTop = 0, pgt = 0;   // pgt: hareketli platform saati (Buz saati yavaşlatır)   // 7 Ara: bekleyen yankı/roket kalkışı; echoTop: yankının saydığı en yüksek iniş
 let upg, shakeA, freezeT, ghostRec, ghostPlay, runTypes, scoreF = 0, perfTop = 0, landPY = 0, edgeTop = 0;
 
 function reset() {
@@ -1406,11 +1431,12 @@ function reset() {
   plats = [{ x: 0, y: 0, w: W, type: 'g' }];
   items = []; parts = []; popups = []; waves = []; trail = []; fishes = []; fishT = 3; fishCD = 0; fishSave = 0;
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
-  upg = { bounce: 1, coin: 1, reach: 0, pow: 1 };
+  upg = { h: 1, coin: 1, reach: 0, pow: 1, pull: 0, wide: 0, got: {} };   // h: zıplama yüksekliği çarpanı
+  echoNext = false; rocketQ = 0; echoTop = 0; luckTop = 0; pgt = 0; P.boostT = 0; P.ringT = 0;
   bankRun(); combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0; coinsBanked = false;
   pows = []; iframes = 0; hurtT = 0; lastLandY = 0; chain = 0; perfects = 0; bounces = 0;
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true; scoreF = 0; perfTop = 0; landPY = 0; edgeTop = 0;
-  nextMilestone = 100; nextShopM = SHOP_EVERY; nextUpgM = UPG_EVERY; nextCosM = 1000;
+  nextMilestone = 100; nextShopM = SHOP_FIRST; nextUpgM = UPG_EVERY; nextCosM = 1000;
   shakeA = 0; freezeT = 0; runTypes = {}; PRISM.face = 0; PRISM.t = 1; PRISM.q.length = 0;
   ghostRec = []; ghostPlay = mode === 'duel' ? null : loadGhost();
   if (mode === 'duel') nextUpgM = Infinity;                  // yarışta seçim ekranı oyunu durdurmasın
@@ -1455,14 +1481,14 @@ function platMotion(p, hm, lo, hi, n) {
   if (k === 'v' && n < 2) k = 's';                                    // tek seçenekli sırada dikey yok: aralık zıplama sınırını aşmasın
   if (k === 'h') {
     const room = (hi - lo - p.w) / 2; if (room < 12) k = 's';
-    else { const amp = Math.min(room, 22 + m2 * 48); p.mo = { k, amp, x0: (lo + hi - p.w) / 2, per, ph }; p.x = p.mo.x0 + amp * Math.sin(gt * 6.283 / per + ph); return; }
+    else { const amp = Math.min(room, 22 + m2 * 48); p.mo = { k, amp, x0: (lo + hi - p.w) / 2, per, ph }; p.x = p.mo.x0 + amp * Math.sin(pgt * 6.283 / per + ph); return; }
   }
   if (k === 's') { p.mo = { k, w0: p.w, cx: p.x + p.w / 2, per, ph }; platMove(p); return; }
   p.mo = { k, amp: 8 + m2 * 6, y0: p.y, per, ph }; platMove(p);              // dikey ±8–14 px: en kötü aralık ~178 < zıplama 189
 }
 function platMove(p) {
   // ortak oyun saatiyle (gt): üretildiği an ekran boyuna göre değişse de iki cihazda aynı anda aynı yerde (Codex)
-  const o = p.mo, a = Math.sin(gt * 6.283 / o.per + o.ph), x = p.x, y = p.y, w = p.w;
+  const o = p.mo, a = Math.sin(pgt * 6.283 / o.per + o.ph), x = p.x, y = p.y, w = p.w;
   if (o.k === 'h') p.x = o.x0 + o.amp * a;
   else if (o.k === 'v') p.y = o.y0 + o.amp * a;
   else { p.w = o.w0 * (0.81 + 0.19 * a); p.x = o.cx - p.w / 2; }     // iki yandan birden: %62–100 genişlik
@@ -1483,7 +1509,7 @@ function maybeItem(p) {
   const r = rngI();
   if (r < 0.36) items.push({ type: 'coin', x: p.x + p.w / 2, y: p.y - 24, on: p, bob: fx(0, 6) });
   else if (r < 0.41) {
-    const tb = { shield: 1.2, magnet: 1.2, feather: 1.1, spring: 1.1 };
+    const tb = { shield: 1, magnet: 1.1, feather: 1.1, spring: 1.1, glue: 0.8, ring: 0.35 };
     items.push({ type: wpick(tb, rngI), x: p.x + p.w / 2, y: p.y - 26, on: p, bob: fx(0, 6) });
   }
 }
@@ -1615,7 +1641,7 @@ function stepFish(dt, camM) {
     f.t += dt; f.hit = Math.max(0, f.hit - dt);
     if (f.dead != null) { f.dead += dt; f.dvy += 900 * dt; f.y += f.dvy * dt; f.x += f.vx * 0.2 * dt; continue; }   // ezilen balık ters dönüp batar
     const mv = FISH_MV[f.k], jet = mv === 'jet' ? 0.3 + 1.7 * Math.max(0, Math.sin(f.t * 3.4)) ** 2 : mv === 'jelly' ? 0.4 + 1.2 * Math.max(0, Math.sin(f.t * 2.6)) : 1;
-    f.x += f.vx * jet * (f.hit > 0 ? 1.8 : 1) * dt;        // çarpınca ürküp hızlanır; itişle yüzenler atım atım ilerler
+    f.x += f.vx * jet * (f.hit > 0 ? 1.8 : 1) * dt * frostK();        // çarpınca ürküp hızlanır; itişle yüzenler atım atım ilerler
     if (!S.reduced && Math.random() < dt * 2.4) pfx(f.x - f.dir * f.w * 0.45, f.y - 2, { k: 'puff', vx: 0, vy: -30, g: -60, l: 0.8, l0: 0.8, s: fx(1.5, 3), c: 'rgba(210,240,255,.6)' });   // kabarcık (oyun zamanıyla)
     if (state !== 'play' || fishCD > 0 || f.hit > 0) continue;
     const ex = (P.x - f.x) / (f.w * 0.42 + R * 0.8), ey = (P.y - f.y) / (f.h * 0.38 + R * 0.8);
@@ -1630,6 +1656,9 @@ function fishStomp(f) {
 }
 // çarpma: top aşağı savrulur (ölmez), balık kaçar
 function fishBump(f) {
+  if (hasPow('shield')) {   // 7 Ara: kalkan balık çarpmasını da emer, top yolunda devam eder
+    f.hit = 0.6; fishCD = 0.8; usePow('shield', 1); popup(P.x, P.y - 22, t('blocked'), '#7fd0ff'); SFX.skill(); ring(P.x, P.y, 46, '127,208,255'); return;
+  }
   f.hit = 0.6; fishCD = 0.5; fishSave = 2.2;
   // Codex: sapanda platformda dururken aşağı itiş aynı adımda yeniden iniş olup kayboluyordu; duran top yukarı-yana savrulur
   if (P.stand) {   // Codex 2. tur: savrulma aynı platformda biter (0,4 sn uçuş), kenardan düşüp ölmez
@@ -1704,8 +1733,9 @@ function genUpTo(yTop) {
    ===================================================================== */
 const powOf = id => pows.find(q => q.id === id);
 const hasPow = id => !!powOf(id);
+const powN = (id, n) => POW[id].u === 'hit' ? n : Math.round(n * upg.pow);   // haklar uzamaz, süreler uzar
 function addPow(id, n) {                       // false: 3 yuva dolu
-  n = Math.round(n * upg.pow);
+  n = powN(id, n);
   const q = powOf(id);
   const m0 = Math.floor(-maxY / PX_PER_M);
   if (q) { if (POW[id].u === 'm') { q.m0 = m0; q.max = q.left = Math.max(q.left, n); } else { q.left = Math.max(q.left, n); q.max = Math.max(q.max, n); } return true; }
@@ -1748,7 +1778,35 @@ function popStep(dt) {                            // patlama anı: dünya durur,
   if ((popT -= dt) <= 0) endRun('pop');
 }
 const scoreMult = () => Math.min(3, 1 + Math.floor(combo / 10) * 0.5);
-const jumpMul = () => Math.min(1.3, upg.bounce * (hasPow('spring') ? 1.18 : 1));   // Codex: toplam bonus en çok +%30
+const frostK = () => hasPow('frost') ? 0.3 : 1;     // Buz saati: çevre ×0,3
+const jumpMul = () => Math.sqrt(upg.h);              // kalıcı yükseklik çarpanı (Güçlü yaylar ×1,2)
+// 7 Ara: tek seferlik kalkış takviyeleri çarpılmaz, en büyüğü harcanır: roket ×2 > süper yay ×1,5 > yankı ×1,3 (yükseklik)
+const boostNow = () => rocketQ ? { h: 2, s: 'rocket' } : hasPow('spring') ? { h: 1.5, s: 'spring' } : echoNext ? { h: 1.3, s: 'echo' } : null;
+const SL_BOOST = { rocket: 1.8, spring: 1.35, echo: 1.2 };          // sapanda yalnız dikey bileşen
+function takeBoost() {
+  const b = boostNow(); if (!b) return null;
+  if (b.s === 'rocket') { rocketQ = 0; popup(P.x, P.y - 30, t('rocketGo'), '#ffb03a'); SFX.wave(); shake(5); hitStop(0.05); }
+  else if (b.s === 'spring') usePow('spring', 1);
+  else echoNext = false;
+  P.boostT = b.s === 'rocket' ? 0.9 : 0.45; P.boostC = b.s === 'rocket' ? '#ffb03a' : b.s === 'spring' ? '#5dff9a' : '#c9a7ff';
+  SFX.spring(); haptic(b.s === 'rocket' ? 'heavy' : 'medium'); P.sq = 0.5;
+  return { v: Math.sqrt(b.h), s: b.s };
+}
+// 7 Ara: kenar yakalama payı (Geniş basamak + Tutkal). Diken, canlı düşman ve zemin hariç.
+const catchX = p => (p.type === 'x' || p.type === 'g' || (p.foe && p.foe.st !== 'dead')) ? 0 : upg.wide + (hasPow('glue') ? 16 : 0);
+function edgeCatch(p, tol) {                         // normal payın dışında yakalandıysa topu platforma al
+  const out = P.x < p.x - tol ? p.x - tol - P.x : P.x > p.x + p.w + tol ? P.x - p.x - p.w - tol : 0;
+  if (!out) return;
+  if (out > upg.wide && hasPow('glue')) { usePow('glue', 1); popup(P.x, P.y - 24, t('glued'), '#7be35a'); SFX.goo(); buzz(12); }
+  P.x = P.tx = Math.max(p.x + 4, Math.min(p.x + p.w - 4, P.x));
+}
+function ringSave() {                                // Can simidi: ekranın dibinden yukarı fırlatır
+  usePow('ring', 1); P.stand = null; P.stick = 0; P.y = camY + H - 8 - R; P.vy = -JUMP * 1.5; P.vax *= 0.3; P.mx = 0;
+  iframes = 1.2; combo = 0; chain = 0; P.ringT = 0.8; fishSave = 0;
+  popup(P.x, P.y - 34, t('saved'), '#ff6b6b'); ring(P.x, P.y + R, 56, '255,120,120');
+  SFX.spring(); SFX.skill(); buzz([20, 30, 20]); haptic('heavy'); mood('wow', 1.4); hitStop(0.08); shake(4);
+  for (let i = 0; i < (S.reduced ? 5 : 14); i++) pfx(P.x + fx(-16, 16), P.y + R, { k: 'puff', vx: fx(-80, 80), vy: -fx(40, 160), g: -60, l: 0.7, s: fx(3, 6), c: i % 2 ? 'rgba(255,255,255,.85)' : 'rgba(255,110,110,.8)' });
+}
 function shake(a) { if (!S.reduced) shakeA = Math.max(shakeA, a); }
 function hitStop(s) { if (!S.reduced) freezeT = Math.max(freezeT, s); }
 
@@ -1907,8 +1965,9 @@ function slingVel() {
   if (len < SL_MIN / scale) return null;
   let ax = -px / len, ay = -py / len;                                 // çekişin tersi
   if (ay > -SL_UP) { ay = -SL_UP; ax = (ax < 0 ? -1 : 1) * Math.sqrt(1 - SL_UP * SL_UP); }   // hep yukarı, en az 30°
-  const pw = Math.min(1, len / (SL_PULL / scale)), v = Math.min(880, SL_VMAX * Math.sqrt(jumpMul())) * (0.3 + 0.7 * pw);
-  return { vx: ax * v, vy: ay * v, pw };
+  const pw = Math.min(1, len / (SL_PULL / scale)), v = Math.min(880, SL_VMAX) * jumpMul() * (0.3 + 0.7 * pw);
+  const b = boostNow(), bv = b ? Math.sqrt(SL_BOOST[b.s]) : 1;      // takviye: yalnız yukarı, nişan noktaları da gösterir
+  return { vx: ax * v, vy: ay * v * bv, pw };
 }
 function slingPlant() {                                              // çölde/ormanda koşu zeminde durarak başlar
   if (!standOn()) return; HD.id = null;
@@ -1918,20 +1977,20 @@ function slingPlant() {                                              // çölde/
 function slingRelease() {
   const v = SL.id != null && P.stand && state === 'play' ? slingVel() : null; SL.id = null;
   if (!v) return;
-  P.stand = null; P.vax = v.vx; P.vy = v.vy; P.face = v.vx < 0 ? -1 : 1; SL.used = true;
+  P.stand = null; P.vax = v.vx; P.vy = v.vy; P.face = v.vx < 0 ? -1 : 1; SL.used = true; takeBoost();
   P.sq = 0.35; impact(-v.vx / 900, 1, 0.4 + v.pw * 0.4); SFX.spring(); haptic('light');
   burst(P.x, P.y + R, WORLD.id === 'deniz' ? '#bfe8ff' : '#e0a060', 4 + Math.round(v.pw * 6));
 }
 function slingH(dt) {
   P.px = P.x;
   const sp = P.stand;
-  if (sp) { HD.fly = null; if (sp.type === 'm') P.x += sp.vx * dt; else if (sp.type === 'v') P.x += sp.dir * 55 * dt; }
+  if (sp) { HD.fly = null; if (sp.type === 'm') P.x += sp.vx * dt * frostK(); else if (sp.type === 'v') P.x += sp.dir * 55 * dt; }
   else {
     // orman: seçilen hedefe uçuş boyunca yönelim. Hareketli/salınan platform ya da tüyün yavaş düşüşü iniş anını ve
     // yerini değiştirir; kalan süre her karede o anki hız ve yerçekimiyle yeniden hesaplanır, yatay hız ona göre ayarlanır (Codex)
     const f = HD.fly;
     if (f && holdOn() && !f.broken && !f.gone && f.fade <= 0 && plats.includes(f)) {
-      const g = G * (hasPow('feather') && P.vy > 0 ? 0.75 : 1), dh = f.y - (P.y + R), vy = P.vy;
+      const g = G * (hasPow('feather') && P.vy > 0 ? 0.4 : 1), dh = f.y - (P.y + R), vy = P.vy;
       const disc = vy * vy + 2 * g * dh;
       if (disc >= 0) { const tr = (-vy + Math.sqrt(disc)) / g; if (tr > 0.02) P.vax = Math.max(-HD_VXMAX, Math.min(HD_VXMAX, (f.x + f.w / 2 - P.x) / tr)); }
     } else HD.fly = null;
@@ -2122,13 +2181,16 @@ function step(dt) {
   if (state === 'pop') return popStep(dt);
   if (state !== 'play') return;
   if (freezeT > 0) { freezeT -= dt; hStep(dt); return; }   // vuruş duraksaması: dünya durur, parmağın kontrolü durmaz
-  gt += dt;
+  gt += dt; pgt += dt * frostK();
   elapsed += dt;
   playT += dt;
   iframes = Math.max(0, iframes - dt); hurtT = Math.max(0, hurtT - dt);
   shakeA *= Math.exp(-dt * 10);
 
-  if (hasPow('feather')) usePow('feather', dt);
+  if (hasPow('feather') && !P.stand && P.stick <= 0 && P.vy > 0) usePow('feather', dt);
+  if (hasPow('frost')) usePow('frost', dt);   // 7 Ara: yalnız düşerken harcanır
+  if (P.ringT > 0) P.ringT -= dt;
+  if (P.boostT > 0) { P.boostT -= dt; if (!S.reduced && Math.random() < dt * 45) pfx(P.x + fx(-5, 5), P.y + R * 0.8, { k: 'puff', vx: fx(-30, 30), vy: fx(60, 160), g: -60, l: 0.45, s: fx(3, 6), c: P.boostC }); }
   if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
 
   hStep(dt);
@@ -2167,10 +2229,12 @@ function stepVertical(dt) {
   const prevY = P.y;
   if (P.stick > 0) {                                        // bal: top kısa süre yapışır, sonra kopar
     P.stick -= dt; P.y = P.stickY; P.sq = Math.max(P.sq, 0.45);
-    if (P.stick <= 0) { P.vy = P.stickV; SFX.unstick(); honeyStrings(P.x, P.y + R); }
+    if (P.stick <= 0) { const b = standOn() ? null : takeBoost(); P.vy = P.stickV * (b ? b.v : 1); SFX.unstick(); honeyStrings(P.x, P.y + R); }
   } else if (!P.stand) {
-    P.vy += G * (hasPow('feather') && P.vy > 0 ? 0.75 : 1) * dt;   // tüy: düşüş %25 yavaş, kontrol aynı
-    if (hasPow('feather') && P.vy > 620) P.vy = 620;
+    const fe = hasPow('feather') && P.vy > 0;                     // 7 Ara tüy: düşerken ivme ×0,4, hız en çok 260 (yumuşak frenle)
+    P.vy += G * (fe ? 0.4 : 1) * dt;
+    if (fe) { if (P.vy > 260) P.vy = Math.max(260, P.vy - 2600 * dt);   // Codex oyun testi: oransal fren 328'de dengeleniyordu
+      if (P.vax) P.vax *= Math.exp(-dt * 1.2); }
   }
   P.y += P.vy * dt;
   P.peakY = Math.min(P.peakY, P.y);
@@ -2181,7 +2245,7 @@ function stepVertical(dt) {
   for (const p of plats) {
     if (p.squish > 0) p.squish = Math.max(0, p.squish - dt * 5);
     if (p.type === 'j' && !p.broken && !S.reduced && Math.random() < dt * 0.9 && p.y > camY && p.y < camY + H) pfx(p.x + fx(6, p.w - 6), p.y + 9, { k: 'drop', vx: 0, vy: 10, g: 420, l: .9, s: 1.8, c: '#ffb21f' });
-    if (p.type === 'm') { p.x += p.vx * dt; if (p.x < 4 || p.x + p.w > W - 4) { p.vx *= -1; p.x = Math.max(4, Math.min(W - 4 - p.w, p.x)); } }
+    if (p.type === 'm') { p.x += p.vx * dt * frostK(); if (p.x < 4 || p.x + p.w > W - 4) { p.vx *= -1; p.x = Math.max(4, Math.min(W - 4 - p.w, p.x)); } }
     p.py = p.y;
     if (p.mo && !p.broken && p.fade <= 0) platMove(p);
     if (p.broken) { p.t += dt; p.y += 1200 * dt * p.t; continue; }
@@ -2200,15 +2264,19 @@ function stepVertical(dt) {
     }
     // 6 Ara (istek): ekranın altından çıkıp görünmez olan platforma inilmez (top içinden geçip düşer)
     if (p.y > camY + H - 2) continue;
-    if (P.vy > 0 && prevY + R <= p.py + 2 && P.y + R >= p.y && P.x > p.x - R * (standOn() ? 0.4 : 0.7) && P.x < p.x + p.w + R * (standOn() ? 0.4 : 0.7)) land(p);
+    if (P.vy > 0 && prevY + R <= p.py + 2 && P.y + R >= p.y) {
+      const tol = R * (standOn() ? 0.4 : 0.7), ex = catchX(p);
+      if (P.x > p.x - tol - ex && P.x < p.x + p.w + tol + ex) { if (ex) edgeCatch(p, tol); land(p); }
+    }
   }
 
   // eşyalar (mıknatıs / çekim alanı)
-  const pull = hasPow('magnet') ? 170 : 0;
+  const mg = hasPow('magnet');                       // 7 Ara: altın 230 px / 700 px/sn (+Uzun kol), eşya 170 px
   for (const it of items) {
     if (it.on && !it.on.broken) { it.x += (it.on.x + it.on.w / 2 - it.x) * Math.min(1, dt * 20); if (it.on.mdy) it.y += it.on.mdy; }
-    const dx = P.x - it.x, dy = P.y - it.y, d = Math.hypot(dx, dy) || 1;
-    if (pull && d < pull) { it.on = null; it.x += dx / d * 440 * dt; it.y += dy / d * 440 * dt; }
+    const dx = P.x - it.x, dy = P.y - it.y, d = Math.hypot(dx, dy) || 1, cn = it.type === 'coin';
+    const pull = cn ? (mg ? 230 + (upg.pull ? 30 : 0) : upg.pull) : mg ? 170 : 0, ps = cn ? (mg ? 700 : 500) : 440;
+    if (pull && d < pull) { it.on = null; it.x += dx / d * ps * dt; it.y += dy / d * ps * dt; }
     if (d < R + 13 + upg.reach) collect(it);
   }
   items = items.filter(it => !it.taken && it.y < camY + H + 80);
@@ -2219,7 +2287,11 @@ function stepVertical(dt) {
   const m = Math.floor(-maxY / PX_PER_M);
   if (m > oldM) { scoreF += (m - oldM) * scoreMult(); const add = Math.floor(scoreF); score += add; scoreF -= add; S.st.dist += m - oldM; }   // ×1,5 gerçekten 1,5 (eskiden her metre yuvarlanıp 2)
   { const q = powOf('magnet'); if (q && m > q.m0) { usePow('magnet', m - q.m0); q.m0 = m; } }   // yalnız alındıktan sonraki yeni irtifa
-  if (m >= nextMilestone) { banner(t('milestone', { m: nextMilestone })); SFX.combo(); mood('joy', 1.2); hitStop(0.06); nextMilestone += 100; }
+  if (m >= nextMilestone) {                            // 7 Ara: her 100 m +2 altın, her 300 m bir roket kalkışı
+    const mm = nextMilestone; nextMilestone += 100; coins += 2; S.st.coins += 2;
+    if (mm % 300 === 0 && mode !== 'duel') { rocketQ = 1; banner(t('rocketReady', { m: mm })); } else banner(t('mileCoin', { m: mm, n: 2 }));
+    SFX.combo(); SFX.coin(); mood('joy', 1.2); hitStop(0.06);
+  }
   if (m >= nextCosM) { unlockCosmetic(nextCosM / 1000); nextCosM += 1000; }
   if (mode !== 'endless' && m >= GOALM) return endRun('goal');
   if (m >= nextUpgM) { nextUpgM += UPG_EVERY; return openUpgrade(nextUpgM - UPG_EVERY); }
@@ -2252,14 +2324,24 @@ function stepVertical(dt) {
     fishSave = 0; P.y = camY + H - 10 - R; P.vy = -JUMP * 1.15; P.sq = 0.4; SFX.splash(); buzz(20); mood('wow', 0.8);
     for (let i = 0; i < (S.reduced ? 4 : 12); i++) pfx(P.x + fx(-14, 14), P.y + fx(0, 14), { k: 'puff', vx: fx(-40, 40), vy: -fx(60, 160), g: -80, l: 0.9, l0: 0.9, s: fx(2, 4.5), c: 'rgba(210,240,255,.7)' });
   }
+  if (hasPow('ring') && state === 'play' && P.vy > 0 && P.y + R > camY + H - 6) ringSave();
   if (P.y - R > camY + H + 20) { SFX.hurt(); buzz(60); mood('sad', 3); endRun('fall'); }
 }
 
 function land(p) {
+  if (hasPow('crys') && (p.type === 'c' || p.type === 'd' || p.type === 'u') && !p.broken && !(p.fade > 0)) {   // Kristal: kırılmadan sağlam olur
+    p.type = 'n'; p.crys = 1; usePow('crys', 1); popup(P.x, P.y - 26, t('crysOn'), '#c9a7ff'); SFX.skill(); ring(p.x + p.w / 2, p.y + 5, p.w * 0.7, '190,140,255');
+  }
   const impact = P.vy, ft = p.type;
   P.y = p.y - R;
   // zıplama gücü: platform türü × yükseltme + çarpma hızından küçük katkı
-  let v = JUMP * PT[p.type].f * jumpMul() + Math.min(80, impact * 0.05);
+  // 7 Ara: yeni yüksekliğe her 3. inişte yankı dalgası; bu kalkışı da güçlendirir (sapanda sonraki atışı)
+  if (hasPow('echo') && p.y < echoTop - 4 && p.type !== 'x') { echoTop = p.y; const q = powOf('echo'); if (++q.k % 3 === 0) { shockwave(P.x, p.y, 220, false); echoNext = true; usePow('echo', 1); } }
+  if (hasPow('luck') && p.y < luckTop - 4 && !'xgs'.includes(p.type) && Math.abs(P.x - (p.x + p.w / 2)) <= p.w * 0.15) {   // Şanslı merkez
+    luckTop = p.y; usePow('luck', 1); coins += 3; S.st.coins += 3; popup(P.x, P.y - 34, t('bullseye', { n: 3 }), '#ffd34d'); SFX.coin(); burst(P.x, p.y, '#ffd34d', 10); buzz(15);
+  }
+  const bst = standOn() || p.type === 'p' || p.type === 'x' || p.type === 'j' ? null : takeBoost();   // trambolin/diken kendi fırlatır; bal kopunca (Codex)
+  let v = JUMP * PT[p.type].f * jumpMul() * (bst ? bst.v : 1) + Math.min(80, impact * 0.05);
   P.onIce = p.type === 'i';
   if (p.type === 'i') P.mx = Math.max(-260, Math.min(260, P.vxm * 0.9 + (P.face || 1) * 70));   // buz kayması sınırlı (eskiden ~250 px sürüklüyordu)
   else if (p.type === 'v') P.mx += p.dir * 280;
@@ -2302,12 +2384,11 @@ function land(p) {
   }
   lastLandY = p.y;
   bounces++; runTypes[p.type] = (runTypes[p.type] || 0) + 1;
-  if (hasPow('echo')) { const q = powOf('echo'); if (++q.k % 5 === 0) shockwave(P.x, p.y, 160, false); usePow('echo', 1); }
-  if (hasPow('spring')) usePow('spring', 1);
   // sapan (çöl) / bas-tut (orman): trambolin ve diken yine fırlatır; diğer her yerde top sekmeden, kaymadan indiği yerde durur
   if (standOn()) {
     if (ft === 'p' || ft === 'x' || stomped || p.broken || p.gone || p.fade > 0 || (p.type === 'c' && p.hp <= 0)) P.vax *= ft === 'p' ? 0.25 : 0.5;   // trambolin, diken, ezilen düşman, kırılan/kaybolan tahta: sekme korunur (Codex)
     else { P.stand = p; P.vy = 0; P.vax = 0; P.stick = 0; P.mx = 0; P.x = Math.max(p.x + 6, Math.min(p.x + p.w - 6, P.x)); if (p.type === 'g') P.x = Math.max(R, Math.min(W - R, P.x)); }
+    if (!P.stand && ft !== 'p' && ft !== 'x' && P.vy < 0) { const b = takeBoost(); if (b) P.vy *= b.v; }   // Codex: kırılan/kaybolan tahta otomatik seker
   }
   if (p.type === 's' && !p.used) { p.used = true; openShop(); }
 }
@@ -2564,6 +2645,18 @@ const BG_FIRSTS = new Set(WORLDS.flatMap(w => [].concat(w.segs[0][0])));   // d�
 const BG_LAST = SKY[SKY.length - 1][0];
 let WORLD = WORLDS[0], SEGS = [], SKYM = 0, NAVYM = 0, CLOUDS = [];
 // kamera yaklaşınca yükle (bellek: aynı anda yalnız yakın birkaç görsel)
+// 7 Ara (istek: "arka planlar cansız"): görsel değişmeden, yüklenirken BİR KEZ canlılık filtresi (her karede maliyet yok).
+// ?viv=0 kapalı, ?viv=1.5 daha güçlü (karşılaştırma için).
+const BG_VIV = (() => { const q = new URLSearchParams(location.search).get('viv'); return q == null || q === '' || isNaN(+q) ? 1 : Math.max(0, +q); })();
+function bgPaint(x, img, w, h) {
+  if (BG_VIV > 0 && typeof x.filter === 'string') {
+    x.filter = `saturate(${1 + 0.35 * BG_VIV}) contrast(${1 + 0.08 * BG_VIV}) brightness(${1 + 0.03 * BG_VIV})`;
+    x.drawImage(img, 0, 0, w, h); x.filter = 'none';
+  } else {                                // filtre desteklemeyen eski WebView: görseli kendi üstüne yumuşak ışıkla bindir
+    x.drawImage(img, 0, 0, w, h);
+    if (BG_VIV > 0) { x.globalCompositeOperation = 'soft-light'; x.globalAlpha = Math.min(1, 0.4 * BG_VIV); x.drawImage(img, 0, 0, w, h); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+  }
+}
 function bgLoad(name) {
   if (BG.imgs[name] || BG.busy[name]) return;
   BG.busy[name] = 1;
@@ -2575,7 +2668,7 @@ function bgLoad(name) {
     const c = document.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight;
     const x = c.getContext('2d');
-    x.drawImage(img, 0, 0);
+    bgPaint(x, img, c.width, c.height);
     x.globalCompositeOperation = 'destination-in';
     if (!BG_FIRSTS.has(name)) {           // alt şeridi erit (alttaki parçaya karışsın)
       const f = BG.segH * BG.overlap * c.width / W;   // gerçek örtüşme (uzun dünya dilimlerinde de aynı şerit)
@@ -2606,7 +2699,7 @@ function bgLoadLo(name) {
     delete BG.busy[key]; if (state !== 'menu') return;
     const c = document.createElement('canvas');
     c.width = Math.round(img.naturalWidth / 2); c.height = Math.round(img.naturalHeight / 2);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    bgPaint(c.getContext('2d'), img, c.width, c.height);
     BG.lo[name] = c;
   };
   img.onerror = () => setTimeout(() => delete BG.busy[key], 1500);
@@ -3007,6 +3100,16 @@ function drawDeep(a) {
 function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
 
 // Platform: renk + şekil işareti (renk körlüğü dostu)
+function platGlow(p, now) {                         // 7 Ara: kristal tahta mor ışıltı, Buz saatinde hareketli platform buz mavisi
+  const fr = hasPow('frost') && (p.type === 'm' || p.mo) && !p.broken;
+  if (!p.crys && !fr) return;
+  const sh = (now * 0.8 + p.x * 0.01) % 1;
+  ctx.save(); rr(p.x, p.y - 1, p.w, 13, 6); ctx.clip();
+  ctx.fillStyle = p.crys ? 'rgba(176,107,255,.38)' : 'rgba(159,232,255,.42)'; ctx.fillRect(p.x, p.y - 1, p.w, 13);
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); const sx = p.x - 20 + sh * (p.w + 40);
+  ctx.moveTo(sx, p.y - 1); ctx.lineTo(sx + 8, p.y - 1); ctx.lineTo(sx - 2, p.y + 12); ctx.lineTo(sx - 10, p.y + 12); ctx.fill();
+  ctx.restore();
+}
 function drawPlat(p, now) {
   if (p.type === 'g') {
     ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, p.y, W, 600);
@@ -3020,7 +3123,7 @@ function drawPlat(p, now) {
   }
   // dünyaya özel platform görselleri (5 Ara, istek): ormanda dikenli = tahta üstü dikenler; çölde taş = yosunsuz kumtaşı
   const alt = (WPLAT[WORLD.id] || {})[p.type], sp = PLAT[alt && PLAT[alt] ? alt : p.type];
-  if (sp) return drawPlatRich(p, sp, now);
+  if (sp) { drawPlatRich(p, sp, now); platGlow(p, now); return; }
   if (p.type === 's') {
     const cx = p.x + p.w / 2;
     if (!p.used) {                                     // davetkâr ışık halkası
@@ -3349,6 +3452,18 @@ function drawBall(now) {
   if (!blink) drawBody(ctx, ch);
   if (hasPow('shield')) { ctx.strokeStyle = 'rgba(127,208,255,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, cy, rr, 0, 7); ctx.stroke(); }
   ctx.restore();
+  // 7 Ara: tüy düşerken minik paraşüt, can simidi kurtarışta altta, roket hazırken yanda küçük roket
+  if (hasPow('feather') && P.vy > 0 && !P.stand && !blink) {
+    const tx = P.x, ty = P.y - R * 2.6, w = R * 1.7, sw = Math.sin(now * 4) * 0.08;
+    ctx.save(); ctx.translate(tx, P.y); ctx.rotate(sw); ctx.translate(-tx, -P.y);
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tx - w, ty); ctx.lineTo(tx - R * 0.5, P.y - R * 0.7); ctx.moveTo(tx + w, ty); ctx.lineTo(tx + R * 0.5, P.y - R * 0.7); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.ellipse(tx, ty, w, R * 0.95, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,140,170,.85)'; ctx.beginPath(); ctx.ellipse(tx, ty, w * 0.34, R * 0.95, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  if (P.ringT > 0 && ICON.ring) { const k = Math.min(1, P.ringT / 0.3), s = R * 3.2 * (1.2 - 0.2 * k); ctx.globalAlpha = k; ctx.drawImage(ICON.ring, P.x - s / 2, P.y + R * 0.2 - s / 2 + (0.8 - P.ringT) * 60, s, s); ctx.globalAlpha = 1; }
+  if (rocketQ && ICON.sk_flick && !blink) { const s = 16 + Math.sin(now * 8) * 2; ctx.drawImage(ICON.sk_flick, P.x + R * 1.1, P.y - R * 1.6, s, s); }
 }
 // Yüz: bakan gözler, kırpma, nokta ağız; ifadeler: happy (gülümseme), joy (^^ + kocaman açık ağız), wow (iri göz + O ağız), sad (surat asma)
 function drawFace(c = ctx, o = null) {   // o: portre için {mood, gx, gy, blink}
@@ -3614,7 +3729,7 @@ const goodName = id => t('pw_' + id);
 const goodDesc = id => t('pw_' + id + '_d');
 function goodState(g) {
   const q = POW[g.id] && powOf(g.id);
-  return { own: !!q && q.left >= Math.round(POW[g.id].n * upg.pow) /* addPow ile aynı: güç süresi yükseltmesi dahil */, full: !!POW[g.id] && !q && pows.length >= MAX_SLOTS, done: false, poor: coins < g.price };
+  return { own: !!q && q.left >= powN(g.id, POW[g.id].n) /* addPow ile aynı: güç süresi yükseltmesi dahil */, full: !!POW[g.id] && !q && pows.length >= MAX_SLOTS, done: false, poor: coins < g.price };
 }
 function renderShop() {
   $('shopCoins').textContent = coins;
@@ -3656,17 +3771,20 @@ function buy(id, price) {
 /* ---- 500 m ödülü ---- */
 function openUpgrade(m) {
   state = 'upgrade'; windOn(false); SFX.goal(); buzz([20, 30, 20]);
-  const pool = UPGRADES.filter(u => !(u === 'coin' && upg.coin > 1) && !(u === 'bounce' && upg.bounce >= 1.3)).sort(() => Math.random() - .5).slice(0, 3);
+  const pool = UPGRADES.filter(u => !upg.got[u]).sort(() => Math.random() - .5).slice(0, 3);
+  if (!pool.length) { coins += 10; S.st.coins += 10; banner(t('mileCoin', { m, n: 10 })); state = 'play'; windOn(true); return; }   // hepsi alındı
   $('upgTitle').textContent = t('upgTitle', { m });
   $('upgList').innerHTML = pool.map(u => `<button class="upg" data-upg="${u}"><img src="icons/up_${u}.png" alt=""><span>${t('u_' + u)}<small>${t('u_' + u + '_d')}</small></span></button>`).join('');
   show('upgrade');
 }
 function applyUpgrade(u) {
   mood('joy', 2.4);
-  if (u === 'bounce') upg.bounce *= 1.06;
+  upg.got[u] = 1;
+  if (u === 'bounce') upg.h = 1.2;
   if (u === 'coin') upg.coin = 2;
-  if (u === 'magnet') upg.reach += 16;
-  if (u === 'cdr') upg.pow *= 1.25;
+  if (u === 'magnet') upg.pull = 110;
+  if (u === 'wide') upg.wide = 10;
+  if (u === 'cdr') { upg.pow = 1.5; for (const q of pows) if (POW[q.id].u !== 'hit') { q.left *= 1.5; q.max *= 1.5; } }
   show(null); state = 'play'; windOn(true);   // 1.2.1: sayaçsız, hemen devam
 }
 
