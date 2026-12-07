@@ -294,7 +294,10 @@
   #menu .mbot, #menu .mtop { pointer-events: none; transition: transform .5s cubic-bezier(.55,0,.2,1), opacity .4s ease; }
   #menu .warr { pointer-events: auto; }
   /* 7 Ara (istek: "oyna kısmında banner harici arkadaki her şey oyun başlayana kadar bulanık"): sahne bulanık, logo/düğmeler net */
-  #menu::before { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+  /* 7 Ara (istek: "şehir seçerken arka taraf anlık değişmiyor, çok nadiren değişiyor"): WebView backdrop-filter'ı arkadaki tuval
+     değişince her zaman yenilemiyordu → bulanıklık doğrudan oyun tuvalinde (her kare yeniden çizilir, eski görüntüde takılmaz) */
+  #c { transition: filter .45s ease; }
+  body:has(#menu.on:not(.go)) #c { filter: blur(7px); }
   #menu.go::before { opacity: 0; }
   #menu.go, #menu.go * { pointer-events: none !important; }   /* çıkış geçişindeki öğeler ilk kaydırmayı yutmasın (Codex) */
   #menu.go .mtop { transform: translateY(-140%); opacity: 0; }
@@ -2415,7 +2418,7 @@ addEventListener('keyup', e => { keys[e.key] = false; if (HD.id === 'kb' + e.key
 const SL = { id: null, x0: 0, y0: 0, x1: 0, y1: 0, used: false };
 const SL_PULL = 120, SL_MIN = 14, SL_VMAX = 805, SL_UP = 0.5;      // tam güç çekme (CSS px), en az çekme, en büyük hız, en düşük dikey bileşen (30°)
 // 6 Ara (istek): sapan çölde ve denizde; orman şehir gibi normal zıplamaya döndü (bas-tut kodu duruyor, kapalı)
-const SLING_W = { col: 1, deniz: 1 };
+const SLING_W = {};                                               // 7 Ara (istek: "her yerde kontrolü şehir gibi yap, çekmeli iptal"): sapan kapalı (kod duruyor)
 const slingOn = () => !!SLING_W[WORLD.id] && state !== 'menu';
 const holdOn = () => false;                                          // orman bas-tut-bırak: kapalı
 const standOn = () => slingOn();                                     // top kendiliğinden zıplamaz
@@ -4317,8 +4320,19 @@ function menu() {
   $('titleNote').textContent = S.titles.length ? '« ' + t(S.titles[S.titles.length - 1]) + ' »' : '';
   $('chipBest').textContent = S.best + ' m';
   $('chipCoins').textContent = nfmt(S.bank);
-  renderPeers(); netSync();
+  renderPeers(); netSync(); tapCenter(); setTimeout(tapCenter, 700);
 }
+// 7 Ara (istek: "başlamak için dokun yazısını banner ile alt şehir seçimi arasına dikeyde ortala"): logonun altı ile
+// dünya seçicinin üstü arasının ortasına kaydırılır (CSS translate; ekran boyu değişince yeniden ölçülür)
+function tapCenter() {
+  const tp = document.querySelector('#menu .tapTxt'), lg = $('logo'), ws = document.querySelector('#menu .wsel');
+  if (!tp || !lg || !ws || !tp.offsetHeight || !lg.offsetHeight || $('menu').classList.contains('go')) return;
+  tp.style.translate = '';
+  const r = tp.getBoundingClientRect(), k = r.height / tp.offsetHeight || 1;
+  const d = (lg.getBoundingClientRect().bottom + ws.getBoundingClientRect().top) / 2 - (r.top + r.bottom) / 2;
+  tp.style.translate = `0 ${Math.round(d / k)}px`;
+}
+addEventListener('resize', () => setTimeout(tapCenter, 50));
 // Ana menü zaten oyunun başlangıç anı: dokununca top zıplar, alt düğmeler aşağı, üst kısım yukarı kayar, gösterge yukarıdan iner.
 function goPlay() {
   if (state !== 'menu' || WT.t < 1 || !$('menu').classList.contains('on')) return;
