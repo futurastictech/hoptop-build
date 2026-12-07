@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -253,7 +255,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       backgroundColor: const Color(0xFF05040F),
       body: SafeArea(
         child: Stack(children: [
-          if (_web != null) WebViewWidget(controller: _web!),
+          // 7 Ara (istek: "çek-koy yapınca sağ-sol bazen algılanmıyor"): dokunuşlar Flutter'ın jest
+          // ayıklamasını beklemeden hemen WebView'e gitsin; kaydırmanın başı yutulmasın.
+          if (_web != null)
+            WebViewWidget(
+              controller: _web!,
+              gestureRecognizers: {Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer())},
+            ),
           if (!_ready)
             const Center(
               child: SizedBox(

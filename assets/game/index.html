@@ -1914,8 +1914,13 @@ function dropDrags() { for (const id of drags.keys()) { try { game.releasePointe
 game.addEventListener('pointerdown', e => {
   if (e.target.closest('button,input,label,#tabbar')) return;
   const now = performance.now();
-  drags.set(e.pointerId, { x: e.clientX, y: e.clientY, lx: e.clientX, t: now, moved: 0, far: 0, dir: 0, ext: e.clientX, mvT: now, dived: false });
-  if (steerId == null || !drags.has(steerId)) steerId = e.pointerId;
+  // 7 Ara (istek: "sağ-sol takılması yanmaya neden oluyor"; Codex dokunma testi 80/80 kayıp): çek-koy yaparken önceki parmak
+  // henüz kalkmamış (ya da kalkışı WebView'de hiç gelmemiş) olabilir. Eskiden yeni parmak, eskisi 80 ms durana dek
+  // yönlendiremiyor ve o sürede kaydırdığı hareket ÇÖPE gidiyordu. Artık son basan parmak hemen yönlendirir; 2 sn'dir
+  // kıpırdamayan bayat kayıtlar (kaçan pointerup) temizlenir.
+  for (const [id, d] of drags) if (now - d.mvT > 2000 && id !== HD.id) { if (id === SL.id) SL.id = null; drags.delete(id); try { game.releasePointerCapture(id); } catch (_) {} }
+  drags.set(e.pointerId, { x: e.clientX, y: e.clientY, lx: e.clientX, px: e.clientX, t: now, moved: 0, far: 0, dir: 0, ext: e.clientX, mvT: now, dived: false });
+  steerId = e.pointerId;
   try { game.setPointerCapture(e.pointerId); } catch (_) {}
   // 6 Ara (istek: "kontrolleri bazen algılamıyor"; Codex): dokunuş parmak BASILDIĞI an değerlendirilir. Eskiden kaldırınca
   // bakılıyordu: inişten 50 ms önce basıp 180 ms tutunca coyote/tampon penceresi kaçıyordu; 220 ms / 12 px sınırları da kalktı.
@@ -1928,13 +1933,14 @@ function dragMove(e) {
   const drag = drags.get(e.pointerId); if (!drag) return;
   if (slingOn() && (state === 'play' || state === 'count')) { if (e.pointerId === SL.id) { SL.x1 = e.clientX; SL.y1 = e.clientY; } return; }
   if (holdOn() && (state === 'play' || state === 'count')) return;     // orman: kaydırma yok, yalnız bas-tut
-  const dx = e.clientX - drag.lx; drag.lx = e.clientX; drag.moved += Math.abs(dx);
+  const step = e.clientX - drag.px; drag.px = e.clientX; drag.moved += Math.abs(step);
   drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y));
-  const now = performance.now(); if (Math.abs(dx) >= 1) drag.mvT = now;
-  // hareketsiz duran ilk parmak yönlendirmeyi kilitlemesin: ikinci parmak belirgin yatay kayınca devralır (Codex)
+  const now = performance.now(); if (Math.abs(step) >= 1) drag.mvT = now;
+  // yönlendirmeyen parmak belirgin yatay kayarsa, yönlendiren o an kıpırdamıyorsa (ya da hiç kaymamışsa) devralır.
+  // Devralınca bekleme süresince biriken yatay hareket de uygulanır (lx yalnız yönlendirirken ilerler; eskiden atılıyordu).
   if (e.pointerId !== steerId) {
-    const own = drags.get(steerId), hx = Math.abs(e.clientX - drag.x);
-    if (hx >= 8 && hx > Math.abs(e.clientY - drag.y) && (!own || now - own.mvT > 80)) { steerId = e.pointerId; drag.dir = 0; drag.ext = e.clientX; }
+    const own = drags.get(steerId), hx = Math.abs(e.clientX - drag.lx);
+    if (hx >= 8 && hx > Math.abs(e.clientY - drag.y) && (!own || own.moved < 3 || now - own.mvT > 40)) { steerId = e.pointerId; drag.dir = 0; drag.ext = drag.lx; }
   }
   // bu basışın kurduğu dokunuş tamponu: parmak belirgin kayarsa (yönlendirme/dalış) dokunuş sayılmaz (Codex 2. tur)
   if (drag.buf != null && drag.far > 14) { if (tapBuf === drag.buf) tapBuf = -9; drag.buf = null; }
@@ -1944,6 +1950,7 @@ function dragMove(e) {
     if (ddy > 55 && ddy > Math.abs(ddx) * 1.4 && gt - lastLandT > 0.08) { drag.dived = true; tapBuf = -9; P.vy = Math.max(P.vy, 950); burst(P.x, P.y - R, '#fff', 5); }
   }
   if (e.pointerId !== steerId) return;
+  const dx = e.clientX - drag.lx; drag.lx = e.clientX;
   if (!dx) return;
   if (state === 'play' || state === 'count') {
     const d = dx / scale * S.sens, sg = Math.sign(dx);
@@ -1963,7 +1970,8 @@ function dragMove(e) {
 }
 function steerHandoff() {                                          // yönlendiren parmak kalktı: kalan parmak devralır
   steerId = null;
-  for (const [id, d] of drags) { steerId = id; d.dir = 0; d.ext = d.lx; break; }
+  let last = null; for (const e of drags) last = e;              // en son basan kalan parmak
+  if (last) { const d = last[1]; steerId = last[0]; d.dir = 0; d.lx = d.ext = d.px; }
 }
 game.addEventListener('pointermove', e => {
   if (e.getCoalescedEvents && drags.has(e.pointerId)) { const ev = e.getCoalescedEvents(); if (ev.length > 1) { for (const c of ev) dragMove(c); return; } }
