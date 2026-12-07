@@ -55,6 +55,18 @@
     color: #ffd34d; pointer-events: none; opacity: 0; transition: opacity .25s ease-out, transform .25s ease-out; transform: scale(.9);
     text-shadow: 0 3px 12px rgba(0,0,0,.6); }
   #banner.on { opacity: 1; transform: scale(1); }
+  /* 7 Ara (istek): metre ödülü sorulmaz, rastgele verilir; oyun durmadan üstte ikonlu rozet */
+  #upgToast { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 96px); display: flex; align-items: center; gap: 10px;
+    max-width: min(92vw, 340px); padding: 8px 16px 8px 8px; border-radius: 22px; pointer-events: none; z-index: 5;
+    background: linear-gradient(135deg, rgba(40,26,84,.92), rgba(24,16,52,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.45), inset 0 0 0 2px #ffd34d;
+    opacity: 0; transform: translate(-50%, -24px) scale(.85); transition: opacity .22s ease-out, transform .38s cubic-bezier(.34,1.56,.64,1); }
+  #upgToast.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  #upgToast img { width: 52px; height: 52px; flex: none; filter: drop-shadow(0 0 8px rgba(255,211,77,.7)); }
+  #upgToast.on img { animation: upgPop .6s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes upgPop { 0% { transform: scale(.3) rotate(-25deg); } 100% { transform: scale(1) rotate(0); } }
+  #upgToast span { display: flex; flex-direction: column; color: #fff; font-weight: 900; font-size: 17px; line-height: 1.15; text-align: left; }
+  #upgToast i { font-style: normal; font-size: 11px; font-weight: 800; color: #ffd34d; letter-spacing: .5px; text-transform: uppercase; }
+  #upgToast small { font-size: 12px; font-weight: 600; opacity: .85; margin-top: 2px; }
   #count { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none;
     font-size: 110px; font-weight: 900; text-shadow: 0 6px 24px rgba(0,0,0,.5); }
   /* 3-2-1 (1.2.0): ChatGPT rozetleri count/c3|c2|c1|go.png; her rakam yaylanarak gelir, sonda yukarı ok büyüyüp söner */
@@ -158,6 +170,11 @@
   .ovBadge { margin-top: 10px; padding: 5px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; color: var(--ink);
     background: linear-gradient(180deg,#ffe27a,#ffc23d); box-shadow: 0 3px 10px rgba(255,190,50,.35); }
   .ovBadge:empty { display: none; }
+  /* 7 Ara (istek): oyun sonunda kasadaki toplam altın */
+  .ovCoins { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 14px 5px 6px; border-radius: 99px;
+    background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.55); font-weight: 900; font-size: 15px; color: #fff; }
+  .ovCoins img { width: 24px; height: 24px; }
+  .ovCoins em { font-style: normal; color: #ffd34d; font-size: 13px; }
   .ovProg { width: 100%; margin-top: 18px; }
   .ovProg[hidden] { display: none; }
   .ovBar { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px var(--line); }
@@ -358,7 +375,7 @@
   .recRow .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .mtop { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   /* 5 Ara (istek): harfler ayrı; birbirine çarparak sekerler, beklerken domino dalgası (JS: logoStep) */
-  .logo { width: min(86%, 340px); display: flex; align-items: flex-end; justify-content: center; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); padding-top: 14px; }
+  .logo { width: min(86%, 340px); display: flex; align-items: flex-end; justify-content: center; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); padding-top: max(14px, calc(25vh - 50px)); }   /* 7 Ara (istek): logo ekranın alttan 3/4 yüksekliğinde (ortası ~%25) */
   .logo img { display: block; height: auto; transform-origin: 50% 92%; will-change: transform; pointer-events: auto; -webkit-user-select: none; user-select: none; }
   .ttl { font-size: 12px; font-weight: 800; color: #ffe9a8; letter-spacing: .6px; text-shadow: 0 1px 4px #000; min-height: 0; }
   .chips { display: flex; gap: 8px; }
@@ -557,6 +574,7 @@
   </div>
   <button id="pauseBtn" aria-label="pause">❚❚</button>
   <div id="banner"></div>
+  <div id="upgToast"><img alt=""><span><i></i><b></b><small></small></span></div>
   <div class="hint" id="hint"></div>
   <div id="count"></div>
 
@@ -621,6 +639,7 @@
       <h2 id="overTitle"></h2>
       <div class="ovBig" id="overBig"></div>
       <div class="ovBadge" id="overSub"></div>
+      <div class="ovCoins" id="overCoins"><img src="icons/coin.png" alt=""><b></b><em></em></div>
       <div class="ovProg" id="overProg"><div class="ovBar"><i></i><b></b></div><div class="ovCap"><span></span><span></span></div></div>
       <div class="ovTiles" id="overStats"></div>
       <div class="list" id="overList"></div>
@@ -629,7 +648,7 @@
         <div class="ovRow">
           <button class="ovTile" data-go="home"><img src="icons/ov_home.png" alt=""><span data-t="toMenu"></span></button>
           <button class="ovTile" data-go="share" id="shareBtn"><img src="icons/ov_share.png" alt=""><span data-t="share"></span></button>
-          <button class="ovTile" data-go="saveimg"><img src="icons/ov_save.png" alt=""><span data-t="ovSave"></span></button>
+          <button class="ovTile" data-go="ovstore"><img src="icons/shop.png" alt=""><span data-t="store"></span></button>
         </div>
       </div>
     </div>
@@ -827,7 +846,7 @@ const TX = {
     pw_frost: 'Buz saati', pw_frost_s: '10 sn donma', pw_frost_d: 'Hareketli platformlar ve balıklar 10 saniye ağır çekime geçer, sen normal hızındasın.',
     pw_luck: 'Şanslı merkez', pw_luck_s: '5 tam isabet', pw_luck_d: 'Yeni yükseklikte platformun tam ortasına konarsan +3 altın.',
     pw_crys: 'Kristal', pw_crys_s: '4 kurtarma', pw_crys_d: 'Kırılan tahta, cam ya da kabarcığa konunca kırılmaz, sağlam kristale döner.',
-    bullseye: 'Tam isabet! +{n}', crysOn: 'Kristal!',
+    bullseye: 'Tam isabet! +{n}', crysOn: 'Kristal!', tele: 'Işınlandın!', whoosh: 'Rüzgâr!',
     pw_heal: 'Can iksiri', pw_heal_s: '+300 can', pw_heal_d: '+300 can.', i_spring: 'Süper yay!', i_ring: 'Can simidi!', i_glue: 'Tutkal!',
     g_heal: 'Can iksiri', g_heal_d: '+300 can', g_pshield: 'Cep kalkanı', g_pshield_d: 'Sonraki tırmanışa kalkanla başla',
     passive: 'PASİF',
@@ -903,7 +922,7 @@ const TX = {
     pw_frost: 'Frost clock', pw_frost_s: '10 s freeze', pw_frost_d: 'Moving platforms and fish go slow-motion for 10 seconds; you stay at full speed.',
     pw_luck: 'Lucky center', pw_luck_s: '5 bullseyes', pw_luck_d: 'Land dead center of a platform at a new height for +3 coins.',
     pw_crys: 'Crystal', pw_crys_s: '4 saves', pw_crys_d: 'Fragile planks, glass and bubbles turn into solid crystal when you land.',
-    bullseye: 'Bullseye! +{n}', crysOn: 'Crystal!',
+    bullseye: 'Bullseye! +{n}', crysOn: 'Crystal!', tele: 'Teleport!', whoosh: 'Whoosh!',
     pw_heal: 'Health potion', pw_heal_s: '+300 HP', pw_heal_d: '+300 HP.', i_spring: 'Super spring!', i_ring: 'Life ring!', i_glue: 'Glue!',
     g_heal: 'Health potion', g_heal_d: '+300 HP', g_pshield: 'Pocket shield', g_pshield_d: 'Start your next climb with a shield',
     passive: 'PASSIVE',
@@ -1474,22 +1493,67 @@ function makePlat(y, h, safe) {
 function platMotion(p, hm, lo, hi, n) {
   const m0 = rngM(), m1 = rngM(), m2 = rngM(), m3 = rngM();
   if (hm < 35 || !'nbcq'.includes(p.type)) return;
-  if (m0 > Math.min(0.42, 0.14 + hm / 2600)) return;
+  if (m0 > Math.min(0.5, 0.14 + hm / 2200)) return;
   const per = 1.7 + m2 * 2.8, ph = m3 * 6.283;                        // 1,7–4,5 sn'lik tur: her biri farklı hızda
   lo += 6; hi -= 6;
-  let k = m1 < 0.42 ? 'h' : m1 < 0.72 ? 's' : 'v';
-  if (k === 'v' && n < 2) k = 's';                                    // tek seçenekli sırada dikey yok: aralık zıplama sınırını aşmasın
+  // 7 Ara (istek "her şeyi yap"): h sağ-sol · s daralan · v yukarı-aşağı · f belirip kaybolan · r dönen · pd sallanan ·
+  // sk ağırlıklı (basınca çöker) · w rüzgârlı · k kapak (ortadan açılır) · t tetikli düşen · L bağlı (alttakine basınca belirir) · o ışınlayan.
+  // Yükseldikçe sırayla açılır; aynı 4 rngM sayısıyla seçilir (dizilim/düello kaymaz).
+  const KINDS = MO_UNLOCK.filter(e => hm >= e[1]).map(e => e[0]);
+  let k = KINDS[Math.min(KINDS.length - 1, Math.floor(m1 * KINDS.length))];
+  if ('vftL'.includes(k) && n < 2) k = 's';                        // tek seçenekli sırada yol kapanmasın
+  if (['r', 'pd', 'sk', 'w', 'k', 't', 'L', 'o'].includes(k) && !'nb'.includes(p.type)) k = 's';   // yeni davranışlar yalnız sağlam/zıplatan üstünde
+  const cx = p.x + p.w / 2;
+  if (k === 'f') { p.mo = { k, per: FADE_T, ph }; platMove(p); return; }
+  if (k === 'pd') {                                                  // sallanan: iple asılı sarkaç
+    const room = (hi - lo - p.w) / 2;
+    if (room >= 24) { const L = 78, th = Math.min(0.55, Math.asin(Math.min(1, (room - 4) / L))); p.mo = { k, per: per + 0.6, ph, ax: (lo + hi) / 2, ay: p.y - L, L, th }; platMove(p); return; }
+    k = 's';
+  }
+  if (k === 'r') { p.mo = { k, per: per + 0.8, ph, amp: 0.26 + m2 * 0.1 }; platMove(p); return; }
+  if (k === 'sk') { p.mo = { k, per, ph, y0: p.y }; p.sk = 0; return; }
+  if (k === 'w') { p.mo = { k, per, ph, dir: m2 < 0.5 ? -1 : 1 }; return; }
+  if (k === 'k') { p.mo = { k, per: per + 1.2, ph }; platMove(p); return; }
+  if (k === 't') { p.mo = { k, per, ph }; p.trig = 0; return; }
+  if (k === 'L') { p.mo = { k, per, ph }; p.hid = 1; return; }
+  if (k === 'o') { p.mo = { k, per, ph }; return; }                                    // tek seçenekli sırada dikey yok: aralık zıplama sınırını aşmasın
   if (k === 'h') {
     const room = (hi - lo - p.w) / 2; if (room < 12) k = 's';
     else { const amp = Math.min(room, 22 + m2 * 48); p.mo = { k, amp, x0: (lo + hi - p.w) / 2, per, ph }; p.x = p.mo.x0 + amp * Math.sin(pgt * 6.283 / per + ph); return; }
   }
-  if (k === 's') { p.mo = { k, w0: p.w, cx: p.x + p.w / 2, per, ph }; platMove(p); return; }
+  if (k === 's') { p.mo = { k, w0: p.w, cx: p.x + p.w / 2, per, ph }; platMove(p); return; }   // 7 Ara: geri geldi, teleskop çizimle (drawPlatSprite)
   p.mo = { k, amp: 8 + m2 * 6, y0: p.y, per, ph }; platMove(p);              // dikey ±8–14 px: en kötü aralık ~178 < zıplama 189
 }
-function platMove(p) {
+const MO_UNLOCK = [['h', 35], ['s', 35], ['v', 35], ['f', 90], ['r', 140], ['pd', 190], ['sk', 240], ['w', 300], ['k', 360], ['t', 420], ['L', 480], ['o', 540]];
+const FADE_T = 6.4;                                   // belir 2 sn · katı 1,2 sn · kaybol 2 sn · yok 1,2 sn
+const smooth = u => u * u * (3 - 2 * u);
+const fadeVis = p => { const tt = (((pgt + p.mo.ph) % FADE_T) + FADE_T) % FADE_T;
+  return tt < 2 ? smooth(tt / 2) : tt < 3.2 ? 1 : tt < 5.2 ? smooth(1 - (tt - 3.2) / 2) : 0; };
+const solidP = p => {                                 // o an üstüne inilebilir/durulabilir mi
+  const o = p.mo; if (!o) return true;
+  if (o.k === 'f') return p.vis >= 0.5;               // yarıdan saydamken geçilir
+  if (o.k === 'L') return !p.hid;                     // gizliyken yok
+  if (o.k === 't') return p.trig < 1;                 // düşmeye başlayınca yok
+  if (o.k === 'k') return !(p.gap > R * 1.2 && Math.abs(P.x - (p.x + p.w / 2)) < p.gap / 2);   // kapak açıkken ortadan düşülür
+  return true;
+};
+function platMove(p, dt = 0) {
   // ortak oyun saatiyle (gt): üretildiği an ekran boyuna göre değişse de iki cihazda aynı anda aynı yerde (Codex)
   const o = p.mo, a = Math.sin(pgt * 6.283 / o.per + o.ph), x = p.x, y = p.y, w = p.w;
-  if (o.k === 'h') p.x = o.x0 + o.amp * a;
+  if (o.k === 'f') { p.vis = fadeVis(p); p.mdx = p.mdy = 0; return; }
+  if (o.k === 'w' || o.k === 'o' || o.k === 'L') { p.mdx = p.mdy = 0; if (o.k === 'L' && p.rev < 1) p.rev = Math.min(1, (p.rev || 0) + dt * 3); if (o.k === 'w' && P.stand === p) P.x += o.dir * 70 * dt * frostK(); return; }
+  if (o.k === 'r') { p.ang = o.amp * a; p.mdx = p.mdy = 0; if (P.stand === p) P.x += Math.sin(p.ang) * 140 * dt * frostK(); return; }   // eğikken kayar
+  if (o.k === 'k') { p.gap = Math.max(0, Math.sin(pgt * 6.283 / o.per + o.ph)) * p.w * 0.62; p.mdx = p.mdy = 0; return; }
+  if (o.k === 't') {                                   // basınca 1 sn titrer, sonra düşer
+    if (p.trig > 0 && p.trig < 1) { p.trig += dt * frostK(); if (p.trig >= 1) { p.trig = 1; p.broken = true; p.t = 0; SFX.crack(); } }
+    p.mdx = p.mdy = 0; return;
+  }
+  if (o.k === 'sk') {                                  // ağırlıklı: üstünde durunca çöker, bırakınca yavaşça kalkar
+    const fd = dt * frostK(); p.sk = P.stand === p ? Math.min(42, p.sk + 26 * fd) : Math.max(0, p.sk - 34 * fd);
+    p.y = o.y0 + p.sk;
+  }
+  else if (o.k === 'pd') { const th = o.th * a; p.x = o.ax + o.L * Math.sin(th) - p.w / 2; p.y = o.ay + o.L * Math.cos(th); }
+  else if (o.k === 'h') p.x = o.x0 + o.amp * a;
   else if (o.k === 'v') p.y = o.y0 + o.amp * a;
   else { p.w = o.w0 * (0.81 + 0.19 * a); p.x = o.cx - p.w / 2; }     // iki yandan birden: %62–100 genişlik
   p.mdx = p.x - x; p.mdy = p.y - y;
@@ -1721,6 +1785,7 @@ function genUpTo(yTop) {
     }
     if (row.every(p => 'cxd'.includes(p.type))) row[0].type = 'n';   // en az bir güvenli basamak
     for (let j = 0; j < n; j++) platMotion(row[j], hm, lane * j, lane * (j + 1), n);
+    if (row.every(p => p.mo && (p.mo.k === 'f' || p.mo.k === 'L'))) { const q = row[0]; q.mo = null; q.hid = 0; q.vis = 1; }   // Codex: sırada hep bir katı basamak
     for (const p of row) plats.push(p);
     const safe = row.filter(p => 'nbq'.includes(p.type));
     if (safe.length) maybeItem(safe[Math.floor(rngP() * safe.length)]);
@@ -2216,7 +2281,7 @@ function hStep(dt) {
 function stepVertical(dt) {
   if (P.stand) {                                             // sapan: platformda duruş; platform kaybolur/kayarsa düşer
     const sp = P.stand;
-    if (!standOn() || sp.broken || sp.gone || sp.fade > 0 || sp.y > camY + H - 2 || !plats.includes(sp) || P.x < sp.x - R * 0.7 || P.x > sp.x + sp.w + R * 0.7) { P.stand = null; P.vy = 30; P.vax *= 0.3; }
+    if (!standOn() || sp.broken || sp.gone || sp.fade > 0 || !solidP(sp) || sp.y > camY + H - 2 || !plats.includes(sp) || P.x < sp.x - R * 0.7 || P.x > sp.x + sp.w + R * 0.7) { P.stand = null; P.vy = 30; P.vax *= 0.3; }
     else { P.vy = 0; P.y = sp.y - R; }
   }
   // dikey
@@ -2244,10 +2309,11 @@ function stepVertical(dt) {
   if (P.wet > 0) { P.wet -= dt; if (!S.reduced && Math.random() < dt * 14) pfx(P.x + fx(-8, 8), P.y + 4, { k: 'drop', vx: fx(-20, 20), vy: fx(0, 60), l: .5, s: 1.6, c: '#8fd4ff' }); }
   for (const p of plats) {
     if (p.squish > 0) p.squish = Math.max(0, p.squish - dt * 5);
+    if (p.flash > 0) p.flash -= dt;
     if (p.type === 'j' && !p.broken && !S.reduced && Math.random() < dt * 0.9 && p.y > camY && p.y < camY + H) pfx(p.x + fx(6, p.w - 6), p.y + 9, { k: 'drop', vx: 0, vy: 10, g: 420, l: .9, s: 1.8, c: '#ffb21f' });
     if (p.type === 'm') { p.x += p.vx * dt * frostK(); if (p.x < 4 || p.x + p.w > W - 4) { p.vx *= -1; p.x = Math.max(4, Math.min(W - 4 - p.w, p.x)); } }
     p.py = p.y;
-    if (p.mo && !p.broken && p.fade <= 0) platMove(p);
+    if (p.mo && !p.broken && p.fade <= 0) platMove(p, dt);
     if (p.broken) { p.t += dt; p.y += 1200 * dt * p.t; continue; }
     if (p.fade > 0) { p.fade += dt; if (p.fade > 0.35) { p.broken = true; p.t = 1; } continue; }
     if (p.type === 'w') {
@@ -2263,7 +2329,7 @@ function stepVertical(dt) {
       P.tx += (p.x + p.w / 2 - P.tx) * Math.min(1, dt * (drags.size ? 0.8 : 3));   // parmak sürüklerken çekim zayıf
     }
     // 6 Ara (istek): ekranın altından çıkıp görünmez olan platforma inilmez (top içinden geçip düşer)
-    if (p.y > camY + H - 2) continue;
+    if (p.y > camY + H - 2 || !solidP(p)) continue;
     if (P.vy > 0 && prevY + R <= p.py + 2 && P.y + R >= p.y) {
       const tol = R * (standOn() ? 0.4 : 0.7), ex = catchX(p);
       if (P.x > p.x - tol - ex && P.x < p.x + p.w + tol + ex) { if (ex) edgeCatch(p, tol); land(p); }
@@ -2294,7 +2360,7 @@ function stepVertical(dt) {
   }
   if (m >= nextCosM) { unlockCosmetic(nextCosM / 1000); nextCosM += 1000; }
   if (mode !== 'endless' && m >= GOALM) return endRun('goal');
-  if (m >= nextUpgM) { nextUpgM += UPG_EVERY; return openUpgrade(nextUpgM - UPG_EVERY); }
+  if (m >= nextUpgM) { nextUpgM += UPG_EVERY; openUpgrade(nextUpgM - UPG_EVERY); }
 
   // kamera
   const target = P.y - H * 0.42;
@@ -2340,7 +2406,8 @@ function land(p) {
   if (hasPow('luck') && p.y < luckTop - 4 && !'xgs'.includes(p.type) && Math.abs(P.x - (p.x + p.w / 2)) <= p.w * 0.15) {   // Şanslı merkez
     luckTop = p.y; usePow('luck', 1); coins += 3; S.st.coins += 3; popup(P.x, P.y - 34, t('bullseye', { n: 3 }), '#ffd34d'); SFX.coin(); burst(P.x, p.y, '#ffd34d', 10); buzz(15);
   }
-  const bst = standOn() || p.type === 'p' || p.type === 'x' || p.type === 'j' ? null : takeBoost();   // trambolin/diken kendi fırlatır; bal kopunca (Codex)
+  const tele = p.mo && p.mo.k === 'o' && !p.used ? teleTarget(p) : null;   // Codex: ışınlanacaksa kalkış gücü harcanmaz
+  const bst = tele || standOn() || p.type === 'p' || p.type === 'x' || p.type === 'j' ? null : takeBoost();   // trambolin/diken kendi fırlatır; bal kopunca (Codex)
   let v = JUMP * PT[p.type].f * jumpMul() * (bst ? bst.v : 1) + Math.min(80, impact * 0.05);
   P.onIce = p.type === 'i';
   if (p.type === 'i') P.mx = Math.max(-260, Math.min(260, P.vxm * 0.9 + (P.face || 1) * 70));   // buz kayması sınırlı (eskiden ~250 px sürüklüyordu)
@@ -2391,6 +2458,43 @@ function land(p) {
     if (!P.stand && ft !== 'p' && ft !== 'x' && P.vy < 0) { const b = takeBoost(); if (b) P.vy *= b.v; }   // Codex: kırılan/kaybolan tahta otomatik seker
   }
   if (p.type === 's' && !p.used) { p.used = true; openShop(); }
+  linkReveal(p);
+  if (p.mo) moLand(p, tele);
+}
+function linkReveal(p) {                                // bağlı: herhangi bir platforma inince üstündeki gizli platform belirir
+  for (const q of plats) if (q.mo && q.mo.k === 'L' && q.hid && q.y < p.y - 20 && p.y - q.y < 260) {
+    q.hid = 0; q.rev = 0; ring(q.x + q.w / 2, q.y + 5, q.w * 0.7, '140,230,255'); burst(q.x + q.w / 2, q.y, '#bff0ff', 10); SFX.skill();
+  }
+}
+// 7 Ara: yeni platform davranışları (iniş anı)
+function moLand(p, tele) {
+  const o = p.mo, cx = p.x + p.w / 2;
+  if (o.k === 'r' && !standOn()) P.mx += Math.sin(p.ang || 0) * 520;           // eğik inişte yana kayar
+  if (o.k === 'w') {                                                             // rüzgâr: yana savurur
+    if (!standOn()) P.mx += o.dir * 430;
+    popup(P.x, P.y - 30, t('whoosh'), '#e8f6ff'); SFX.swish();
+    for (let i = 0; i < (S.reduced ? 3 : 9); i++) pfx(cx + fx(-20, 20), p.y - fx(4, 20), { k: 'puff', vx: o.dir * fx(160, 320), vy: fx(-30, 10), g: 0, dr: 2, l: fx(.35, .6), s: fx(4, 8), c: 'rgba(235,248,255,.8)' });
+  }
+  if (o.k === 'sk') { p.sk = Math.min(42, p.sk + 14); p.y = o.y0 + p.sk; }       // basınca biraz çöker
+  if (o.k === 't' && !(p.trig > 0)) { p.trig = 0.001; buzz(10); }
+  if (o.k === 'o' && tele) teleport(p, tele);
+}
+function teleTarget(p) {                              // hedef: 160–460 px yukarıda, sabit katı bir platform (açılan/kaybolan/düşen değil)
+  let best = null, bd = 1e9;
+  for (const q of plats) {
+    if (q === p || q.broken || q.fade > 0 || 'xgsw'.includes(q.type) || q.foe || (q.mo && ['f', 'L', 'k', 't', 'o'].includes(q.mo.k))) continue;
+    const d = p.y - q.y; if (d < 160 || d > 460) continue;
+    const e = Math.abs(d - 320); if (e < bd) { bd = e; best = q; }
+  }
+  return best;
+}
+function teleport(p, best) {
+  p.used = true;
+  const fx0 = P.x, fy0 = P.y, tx = best.x + best.w / 2;
+  ring(fx0, p.y + 4, 46, '200,120,255'); burst(fx0, fy0, '#d7a8ff', 14);
+  P.stand = null; P.stick = 0; P.x = P.tx = tx; P.y = best.y - R - 34; P.vy = -JUMP * 0.45; P.mx = 0; P.vax = 0; P.peakY = P.y;
+  ring(tx, best.y + 4, 46, '200,120,255'); burst(tx, P.y, '#d7a8ff', 14); best.flash = 0.8;
+  popup(tx, P.y - 30, t('tele'), '#d7a8ff'); SFX.skill(); buzz([10, 20, 10]); mood('wow', 1);
 }
 
 function collect(it) {
@@ -2591,7 +2695,24 @@ function drawPlatSprite(p, sp, now, flip) {
   let top = p.y - sp.surf * k + (p.squish || 0) * 2.5;
   if (p.type === 'u') top += Math.sin(now * 1.6 + p.x * 0.05) * 1.2;
   if (p.type === 'c' && p.hp === 1) top += Math.sin(now * 40) * 0.4;
+  if (p.mo && p.mo.k === 'k' && p.gap > 1) {               // kapak: iki yarı uçlara çekilir, kendi kapaklarıyla (sıkışma yok)
+    const hw = Math.max(14, (w - p.gap) / 2), c1 = Math.min(sw * 0.24, hw / 2 / k);
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    for (const hx of [x0, x0 + w - hw]) { ctx.beginPath(); ctx.ellipse(hx + hw / 2, top + dh + 1.5, hw * 0.46, 3, 0, 0, 7); ctx.fill(); }
+    draw3(ctx, im, c1, k, x0, top, hw, dh); draw3(ctx, im, c1, k, x0 + w - hw, top, hw, dh);
+    return { top, dh, x0, w };
+  }
   ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(x0 + w / 2, top + dh + 1.5, w * 0.46, 3, 0, 0, 7); ctx.fill();
+  if (p.mo && p.mo.k === 's') {                            // 7 Ara (istek): daralan platform sıkışmasın → teleskop: iki yarı tam boyunda çizilir,
+    const W0 = Math.round(p.mo.w0 + 6), c0 = Math.min(sw * 0.24, W0 / 2 / k), hw = w / 2;   // daralırken birbirinin altına kayar; doku hiç değişmez
+    ctx.save(); ctx.beginPath(); ctx.rect(x0 - 2, top - 40, hw + 2, dh + 80); ctx.clip(); draw3(ctx, im, c0, k, x0, top, W0, dh); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(x0 + hw, top - 40, hw + 2, dh + 80); ctx.clip(); draw3(ctx, im, c0, k, x0 + w - W0, top, W0, dh); ctx.restore();
+    const jx = x0 + hw, jy = top + sp.surf * k;            // ortada eklem: kızak bileziği (iki yarının buluştuğu yer doğal görünsün)
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; rr(jx - 4, jy - 3, 9, dh * 0.62, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(255,240,200,.85)'; rr(jx - 3, jy - 4, 6, dh * 0.6, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(160,120,70,.9)'; ctx.fillRect(jx - 0.75, jy - 2, 1.5, dh * 0.52);
+    return { top, dh, x0, w };
+  }
   if (flip) { ctx.save(); ctx.translate(x0 * 2 + w, 0); ctx.scale(-1, 1); }
   draw3(ctx, im, cap, k, x0, top, w, dh);
   if (flip) ctx.restore();
@@ -3110,6 +3231,56 @@ function platGlow(p, now) {                         // 7 Ara: kristal tahta mor 
   ctx.moveTo(sx, p.y - 1); ctx.lineTo(sx + 8, p.y - 1); ctx.lineTo(sx - 2, p.y + 12); ctx.lineTo(sx - 10, p.y + 12); ctx.fill();
   ctx.restore();
 }
+// 7 Ara: yeni platformların çizim katmanı
+function moPre(p, now) {
+  const o = p.mo; if (!o) return false;
+  if (o.k === 'pd') {                                  // iki ip, tepede halka
+    ctx.strokeStyle = 'rgba(120,85,50,.85)'; ctx.lineWidth = 1.6; ctx.beginPath();
+    ctx.moveTo(o.ax, o.ay); ctx.lineTo(p.x + 8, p.y + 2); ctx.moveTo(o.ax, o.ay); ctx.lineTo(p.x + p.w - 8, p.y + 2); ctx.stroke();
+    ctx.fillStyle = '#d9b27a'; ctx.beginPath(); ctx.arc(o.ax, o.ay, 3.2, 0, 7); ctx.fill();
+  }
+  if (o.k === 'r' && p.ang) { ctx.save(); const cx = p.x + p.w / 2, cy = p.y + 6; ctx.translate(cx, cy); ctx.rotate(p.ang); ctx.translate(-cx, -cy); return true; }
+  if (o.k === 't' && p.trig > 0 && !p.broken) { ctx.save(); ctx.translate(Math.sin(now * 70) * 2.2 * (0.4 + p.trig), 0); return true; }
+  if (o.k === 'L' && p.rev < 1) { ctx.save(); const cx = p.x + p.w / 2, cy = p.y + 6, k = 0.6 + 0.4 * smooth(p.rev); ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy); return true; }
+  return false;
+}
+function moDeco(p, now) {
+  const o = p.mo; if (!o || p.broken) return;
+  const cx = p.x + p.w / 2;
+  if (o.k === 'w') {                                   // rüzgâr çizgileri + uçlarda bulut
+    ctx.strokeStyle = 'rgba(240,250,255,.75)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) { const u = ((now * 0.9 + i / 3) % 1), x = o.dir > 0 ? p.x - 10 + u * (p.w + 20) : p.x + p.w + 10 - u * (p.w + 20), y = p.y - 8 - i * 5;
+      ctx.globalAlpha = Math.sin(u * Math.PI); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - o.dir * 14, y); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(250,253,255,.9)';
+    const ex = o.dir > 0 ? p.x + 2 : p.x + p.w - 2;
+    for (const [dx, dy, rr0] of [[0, 2, 7], [o.dir * 7, -2, 6], [o.dir * 13, 3, 5]]) { ctx.beginPath(); ctx.arc(ex + dx, p.y + dy, rr0, 0, 7); ctx.fill(); }
+  }
+  if (o.k === 'r') { ctx.fillStyle = 'rgba(60,45,30,.85)'; ctx.beginPath(); ctx.arc(cx, p.y + 6, 3.4, 0, 7); ctx.fill(); ctx.fillStyle = '#f2d39a'; ctx.beginPath(); ctx.arc(cx, p.y + 6, 1.8, 0, 7); ctx.fill(); }   // dönen: mil
+  if (o.k === 't' && !(p.trig > 0)) {                  // tetikli: üstünde turuncu çatlaklar (basınca düşeceğini söyler)
+    ctx.strokeStyle = 'rgba(255,140,60,.9)'; ctx.lineWidth = 1.4;
+    for (const u of [0.3, 0.7]) { const sx = p.x + p.w * u; ctx.beginPath(); ctx.moveTo(sx - 4, p.y + 1); ctx.lineTo(sx, p.y + 5); ctx.lineTo(sx - 2, p.y + 8); ctx.lineTo(sx + 3, p.y + 12); ctx.stroke(); }
+  }
+  if (o.k === 'o') {                                   // ışınlayan: dönen mor girdap (kullanılınca söner)
+    const a = p.used ? 0.25 : 0.95, s = (now * 1.2) % 1;
+    if (!p.used) { const g = ctx.createRadialGradient(cx, p.y - 2, 2, cx, p.y - 2, p.w * 0.55); g.addColorStop(0, `rgba(210,140,255,${0.45 + Math.sin(now * 4) * 0.12})`); g.addColorStop(1, 'rgba(210,140,255,0)'); ctx.fillStyle = g; ctx.fillRect(cx - p.w * 0.6, p.y - 30, p.w * 1.2, 40); }
+    ctx.strokeStyle = `rgba(210,130,255,${a})`; ctx.lineWidth = 2.4;
+    for (let i = 0; i < 2; i++) { const q = (s + i / 2) % 1; ctx.globalAlpha = 1 - q; ctx.beginPath(); ctx.ellipse(cx, p.y - 2, 8 + q * p.w * 0.45, 3 + q * 6, 0, 0, 7); ctx.stroke(); }
+    ctx.globalAlpha = a; ctx.fillStyle = '#e9c8ff'; ctx.beginPath(); ctx.arc(cx, p.y - 2, 3, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  if (o.k === 'sk' && p.sk > 0.5) {                    // ağırlıklı: altında sıkışan yay
+    ctx.strokeStyle = 'rgba(255,220,150,.7)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    const y0 = p.y + 14, n = 5, hgt = Math.max(4, 20 - p.sk * 0.35);
+    for (let i = 0; i <= n; i++) ctx.lineTo(cx + (i % 2 ? 6 : -6), y0 + (i / n) * hgt);
+    ctx.stroke();
+  }
+  if (p.flash > 0) { ctx.globalAlpha = Math.min(1, p.flash); ctx.strokeStyle = '#e0b8ff'; ctx.lineWidth = 2.5; rr(p.x - 3, p.y - 4, p.w + 6, 18, 8); ctx.stroke(); ctx.globalAlpha = 1; }
+}
+function drawHidden(p, now) {                          // bağlı: gizliyken yalnız kesik çizgi + zincir halkası
+  ctx.strokeStyle = `rgba(150,225,255,${0.35 + Math.sin(now * 3) * 0.12})`; ctx.lineWidth = 1.6; ctx.setLineDash([3, 5]); ctx.lineDashOffset = now * 12;
+  rr(p.x, p.y - 2, p.w, 14, 7); ctx.stroke(); ctx.setLineDash([]);
+  const cx = p.x + p.w / 2; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(190,240,255,.8)';
+  ctx.beginPath(); ctx.ellipse(cx - 4, p.y + 5, 5, 3.2, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx + 4, p.y + 5, 5, 3.2, 0, 0, 7); ctx.stroke();
+}
 function drawPlat(p, now) {
   if (p.type === 'g') {
     ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, p.y, W, 600);
@@ -3123,7 +3294,13 @@ function drawPlat(p, now) {
   }
   // dünyaya özel platform görselleri (5 Ara, istek): ormanda dikenli = tahta üstü dikenler; çölde taş = yosunsuz kumtaşı
   const alt = (WPLAT[WORLD.id] || {})[p.type], sp = PLAT[alt && PLAT[alt] ? alt : p.type];
-  if (sp) { drawPlatRich(p, sp, now); platGlow(p, now); return; }
+  if (sp) {
+    if (p.mo && p.mo.k === 'L' && p.hid) return drawHidden(p, now);
+    const xf = moPre(p, now);
+    drawPlatRich(p, sp, now); platGlow(p, now);
+    if (xf) ctx.restore();
+    moDeco(p, now); return;
+  }
   if (p.type === 's') {
     const cx = p.x + p.w / 2;
     if (!p.used) {                                     // davetkâr ışık halkası
@@ -3182,8 +3359,12 @@ function drawPlat(p, now) {
 function drawPlatRich(p, sp, now) {
   if (S.reduced) now = 0;                                  // azaltılmış hareket: süsler durur
   const cx = p.x + p.w / 2, t = p.type;
-  ctx.globalAlpha = p.broken ? Math.max(0, 1 - p.t * 3) : p.fade > 0 ? Math.max(0, 1 - p.fade / 0.35) : 1;
+  ctx.globalAlpha = (p.broken ? Math.max(0, 1 - p.t * 3) : p.fade > 0 ? Math.max(0, 1 - p.fade / 0.35) : 1) * (p.vis ?? 1);
   const ga = ctx.globalAlpha;
+  if (p.mo && p.mo.k === 'f' && p.vis < 0.98) {             // belirip kaybolan: yokken de yeri kesik çizgiyle belli (oyuncu bekleyebilsin)
+    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(215,245,255,${0.25 + (1 - p.vis) * 0.4})`; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -now * 18;
+    rr(p.x - 2, p.y - 3, p.w + 4, 16, 7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = ga;
+  }
   if (t === 's' && !p.used) {
     const g = ctx.createRadialGradient(cx, p.y - 22, 4, cx, p.y - 22, 70);
     g.addColorStop(0, `rgba(255,211,77,${0.38 + Math.sin(now * 4) * 0.1})`); g.addColorStop(1, 'rgba(255,211,77,0)');
@@ -3769,15 +3950,24 @@ function buy(id, price) {
 }
 
 /* ---- 500 m ödülü ---- */
+// 7 Ara (istek): "ödülün ne olacağını sorma, rastgele birini ver, ikonuyla haber ver, oyun durmasın"
+let upgToastTO = 0;
 function openUpgrade(m) {
-  state = 'upgrade'; windOn(false); SFX.goal(); buzz([20, 30, 20]);
-  const pool = UPGRADES.filter(u => !upg.got[u]).sort(() => Math.random() - .5).slice(0, 3);
-  if (!pool.length) { coins += 10; S.st.coins += 10; banner(t('mileCoin', { m, n: 10 })); state = 'play'; windOn(true); return; }   // hepsi alındı
-  $('upgTitle').textContent = t('upgTitle', { m });
-  $('upgList').innerHTML = pool.map(u => `<button class="upg" data-upg="${u}"><img src="icons/up_${u}.png" alt=""><span>${t('u_' + u)}<small>${t('u_' + u + '_d')}</small></span></button>`).join('');
-  show('upgrade');
+  SFX.goal(); buzz([20, 30, 20]);
+  const pool = UPGRADES.filter(u => !upg.got[u]);
+  if (!pool.length) { coins += 10; S.st.coins += 10; banner(t('mileCoin', { m, n: 10 })); return; }   // hepsi alındı
+  const u = pool[Math.floor(Math.random() * pool.length)];
+  applyUpgrade(u, true);
+  const el = $('upgToast');
+  el.querySelector('img').src = `icons/up_${u}.png`;
+  el.querySelector('i').textContent = t('upgTitle', { m });
+  el.querySelector('b').textContent = t('u_' + u);
+  el.querySelector('small').textContent = t('u_' + u + '_d');
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(upgToastTO); upgToastTO = setTimeout(() => el.classList.remove('on'), 2800);
+  ring(P.x, P.y, 70, '255,211,77'); burst(P.x, P.y, '#ffd34d', 16);
 }
-function applyUpgrade(u) {
+function applyUpgrade(u, live) {
   mood('joy', 2.4);
   upg.got[u] = 1;
   if (u === 'bounce') upg.h = 1.2;
@@ -3785,6 +3975,7 @@ function applyUpgrade(u) {
   if (u === 'magnet') upg.pull = 110;
   if (u === 'wide') upg.wide = 10;
   if (u === 'cdr') { upg.pow = 1.5; for (const q of pows) if (POW[q.id].u !== 'hit') { q.left *= 1.5; q.max *= 1.5; } }
+  if (live) return;                          // oyun içinden verildi: ekran yok, akış sürüyor
   show(null); state = 'play'; windOn(true);   // 1.2.1: sayaçsız, hemen devam
 }
 
@@ -3849,6 +4040,7 @@ function endRun(reason) {
   const best = recList()[0];
   const tiles = [[t('stScore'), score], win ? [t('stBest'), best ? fmt(best) : '—'] : [t('stTime'), fmt(elapsed)],
     [t('ovCombo'), bestCombo], [t('ovPerfect'), perfects]];
+  { const oc = $('overCoins'); oc.querySelector('b').textContent = nfmt(S.bank); oc.querySelector('em').textContent = coins > 0 ? '+' + nfmt(coins) : ''; }
   $('overStats').innerHTML = tiles.map(r => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('');
   if (list) renderList($('overList'), list.slice(0, 5), me); else $('overList').innerHTML = '';
   $('shareBtn').querySelector('span').textContent = t('share');
@@ -4196,7 +4388,7 @@ function botRound(id, b, n) {
     let m1 = Math.min(mEnd, Math.max(J.m0 + 0.5, due));
     if (due < mEnd && Math.random() < 0.06 && J.m0 > 20) m1 = Math.max(0, J.m0 - 3 - Math.random() * 6);   // ara sıra bir alt basamağa düşer
     const yT = -m1 * PX_PER_M; let best = null, bd = 60;
-    for (const p of plats) { const d = Math.abs(p.y - yT); if (d < bd && !p.broken && !p.gone && p.type !== 'x' && p.type !== 'w' && (m1 <= J.m0 || -p.y / PX_PER_M > J.m0 + 1.5)) { bd = d; best = p; } }
+    for (const p of plats) { const d = Math.abs(p.y - yT); if (d < bd && !p.broken && !p.gone && p.type !== 'x' && p.type !== 'w' && !(p.mo && ['f', 'L', 'k', 't', 'o'].includes(p.mo.k)) && (m1 <= J.m0 || -p.y / PX_PER_M > J.m0 + 1.5)) { bd = d; best = p; } }
     J.p = best && m1 < mEnd ? best : null; J.off = 0.25 + Math.random() * 0.5;
     if (J.p) { m1 = Math.min(mEnd, -best.y / PX_PER_M); J.x1 = best.x + best.w * J.off; }
     else J.x1 = Math.max(30, Math.min(W - 30, J.x0 + (Math.random() - 0.5) * 160));
@@ -4402,6 +4594,7 @@ document.addEventListener('click', e => {
   else if (go === 'leaveshop') { show(null); state = 'play'; windOn(true); }   // 1.2.1: sayaçsız, hemen devam
   else if (go === 'share') share();
   else if (go === 'saveimg') saveImage();
+  else if (go === 'ovstore') { bankRun(); menu(); $('tabbar').querySelector('[data-tab="1"]').click(); }   // 7 Ara: oyun sonundan mağazaya (karakter değiştirme)
   else if (go === 'records') { renderRecords(); show('records'); }
   else if (go === 'store') { renderStore(); show('storeScr'); }
   else if (go === 'settings') { syncSettings(); show('settings'); }
@@ -4506,7 +4699,7 @@ const LOGO = (() => {
   requestAnimationFrame(frame);
   return { L, step };
 })();
-window.__zz = { LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
+window.__zz = { drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
   bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, fgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); const st = state; state = 'play'; drawFG(FGC.last); state = st; }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };
