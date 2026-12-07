@@ -359,7 +359,7 @@
     background: linear-gradient(180deg,#ffe27a,#ffc23d); box-shadow: inset 0 -3px 0 rgba(150,95,0,.42); }
   .dRowP.wait em { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; }
   /* ---------- Sabit cam alt panel ---------- */
-  #tabbar { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 9px); max-width: 420px; height: 72px; margin: 0 auto;
+  #tabbar { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 9px); max-width: 400px; height: 66px; margin: 0 auto;
     z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; border-radius: 999px; isolation: isolate;
     background: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.05) 55%, rgba(255,255,255,.09));
     -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
@@ -369,14 +369,31 @@
   #tabbar button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0;
     border: 0; background: none; color: #fff; font: inherit; font-size: 11px; font-weight: 800; line-height: 1.1; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.6);
     -webkit-tap-highlight-color: transparent; }
-  #tabbar img { width: 33px; height: 33px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
-  /* 6 Ara (istek): düello ikonu yatay (eldivenler), yükseklikçe diğerlerinden küçük görünüyordu */
-  #tabbar img[src$="m_duel.png"] { transform: scale(1.3); }
+  /* 7 Ara (istek, ekran kaydı): yazısız beyaz çizgi ikonlar; seçilene yukarıdan renkli damla düşer, ikon o renge dolar,
+     çevresinde noktalı hale açılır. Seçim kapsülü yok. */
+  #tabbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #tabbar [data-tab="0"] { --c: #9a86ff; } #tabbar [data-tab="1"] { --c: #2fb2ff; } #tabbar [data-tab="2"] { --c: #ffc533; }
+  #tabbar [data-tab="3"] { --c: #ff6f5e; } #tabbar [data-tab="4"] { --c: #2fdc9b; }
+  #tabbar .ic { position: relative; display: block; width: 29px; height: 29px; }
+  #tabbar .ic svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .2s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
+  #tabbar .ic .s { color: rgba(255,255,255,.93); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  #tabbar .ic .f { color: var(--c); opacity: 0; transform: scale(.55); filter: drop-shadow(0 0 7px var(--c)); }
+  #tabbar button.on .ic .s { opacity: 0; transform: scale(1.15); }
+  #tabbar button.on .ic .f { opacity: 1; transform: scale(1); }
+  #tabbar .halo { position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, var(--c) 0 1.15px, transparent 1.6px) 0 0 / 5px 5px;
+    -webkit-mask: radial-gradient(circle, #000 0 24%, rgba(0,0,0,.55) 46%, transparent 70%); mask: radial-gradient(circle, #000 0 24%, rgba(0,0,0,.55) 46%, transparent 70%);
+    opacity: 0; transform: scale(.3); transition: opacity .25s ease, transform .55s cubic-bezier(.2,.9,.25,1); }
+  #tabbar button.on .halo { opacity: .85; transform: scale(1); animation: tbHalo 1.8s ease-in-out .5s infinite alternate; }
+  @keyframes tbHalo { to { opacity: .55; } }
+  .tbDrop { position: absolute; left: 0; top: 0; z-index: 2; width: 12px; height: 17px; margin: -8px 0 0 -6px; pointer-events: none; opacity: 0;
+    border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; background: radial-gradient(circle at 40% 70%, #fff8 0 1.5px, var(--c) 3px); box-shadow: 0 0 10px var(--c); }
+  @media (prefers-reduced-motion: reduce) { #tabbar .halo, #tabbar .ic svg { transition: none; animation: none; } }
   /* Sıvı cam (WebGL mercek, Aura Goaler LiquidGlass.shader): CSS camı yalnız yedek */
   #tbGlass { position: absolute; left: -30px; top: -30px; width: calc(100% + 60px); height: calc(100% + 60px); z-index: 0; pointer-events: none; display: none; }
   #tabbar.gl { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   #tabbar.gl #tbGlass { display: block; }
-  #tabbar.gl .tbSeat { display: none; }
+  #tabbar .tbSeat { display: none; }
   #tabbar button > * { pointer-events: none; }
   .tbSeat { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; pointer-events: none; will-change: transform;
     background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1) 60%, rgba(255,255,255,.16));
@@ -748,14 +765,23 @@
   </div>
 
   <!-- Sabit alt panel (Aura Goaler / Yalancı cam çubuğu): menü ekranları arasında geçiş, geri tuşu yok -->
+  <!-- Alt panel ikonlari: Keyline Icons (keylineicons.com) — MIT License, Copyright (c) 2026 Keyline Icons.
+       Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+       to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+       and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+       The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+       FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+       LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+       IN THE SOFTWARE. -->
   <nav id="tabbar" class="hide" aria-label="menu">
     <canvas id="tbGlass" aria-hidden="true"></canvas>
-    <i class="tbSeat" id="tbSeat"></i>
-    <button data-tab="0"><img src="icons/ov_home.png" alt=""><span data-t="tabPlay"></span></button>
-    <button data-tab="1"><img src="icons/shop.png" alt=""><span data-t="store"></span></button>
-    <button data-tab="2"><img src="icons/m_records.png" alt=""><span data-t="records"></span></button>
-    <button data-tab="3"><img src="icons/m_duel.png" alt=""><span data-t="navDuel"></span></button>
-    <button data-tab="4"><img src="icons/m_settings.png" alt=""><span data-t="settings"></span></button>
+    <i class="tbSeat" id="tbSeat"></i><i class="tbDrop" id="tbDrop"></i>
+    <button data-tab="0"><b class="ic"><i class="halo"></i><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2928 9.4009L13.2928 3.4703C12.5468 2.8383 11.4532 2.8383 10.7072 3.4703L3.7072 9.4009C3.2586 9.7809 3 10.339 3 10.9268L3 19C3 20.1046 3.8954 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 10.9268C21 10.339 20.7414 9.7809 20.2928 9.4009ZM9 21V14H15V21"/></svg><svg class="f" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.0605 2.7073C10.6025 2.2482 11.2897 1.9963 12 1.9963C12.7103 1.9963 13.3975 2.2482 13.9395 2.7073L20.9395 8.6379L21.0615 8.7483C21.6604 9.3147 21.9998 10.1027 22 10.927L22 19.0002C21.9999 20.657 20.6568 22.0001 19 22.0002L5 22.0002C3.3432 22.0001 2.0001 20.657 2 19.0002L2 10.927C2 10.0452 2.3878 9.208 3.0605 8.6379L10.0605 2.7073ZM9 20L15 20L15 16C15 14.8954 14.1046 14 13 14L11 14C9.8954 14 9 14.8954 9 16L9 20Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></b><span data-t="tabPlay"></span></button>
+    <button data-tab="1"><b class="ic"><i class="halo"></i><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0572 7H19.9428M15 11C15 12.6569 13.6569 14 12 14C10.3431 14 9 12.6569 9 11M6.1 4.2C6.66656 3.44458 7.55573 3 8.5 3H15.5C16.4443 3 17.3334 3.44458 17.9 4.2L19.8 6.73333C19.9298 6.90643 20 7.11696 20 7.33333V18C20 19.6569 18.6569 21 17 21H7C5.34315 21 4 19.6569 4 18V7.33333C4 7.11696 4.07018 6.90643 4.2 6.73333L6.1 4.2Z"/></svg><svg class="f" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.3 3.6C6.05542 2.59278 7.24097 2 8.5 2H15.5C16.759 2 17.9446 2.59278 18.7 3.6L20.6 6.13333C20.8596 6.47953 21 6.90059 21 7.33333V18C21 20.2091 19.2091 22 17 22H7C4.79086 22 3 20.2091 3 18V7.33333C3 6.90059 3.14036 6.47953 3.4 6.13333L5.3 3.6ZM8.5 4H15.5C16.1297 4 16.7222 4.2962 17.1 4.8L18 6H6L6.9 4.8C7.2778 4.2962 7.8703 4 8.5 4ZM16 11C16 13.2091 14.2091 15 12 15C9.79086 15 8 13.2091 8 11C8 10.4477 8.44771 10 9 10C9.55229 10 10 10.4477 10 11C10 12.1046 10.8954 13 12 13C13.1046 13 14 12.1046 14 11C14 10.4477 14.4477 10 15 10C15.5523 10 16 10.4477 16 11Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></b><span data-t="store"></span></button>
+    <button data-tab="2"><b class="ic"><i class="halo"></i><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2H15C16.65685 2 18 3.34315 18 5V9C18 12.31371 15.31371 15 12 15C8.68629 15 6 12.31371 6 9V5C6 3.34315 7.34315 2 9 2ZM6 5H4C2.89543 5 2 5.89543 2 7V9C2 10.10457 2.89543 11 4 11H6M18 5H20C21.10457 5 22 5.89543 22 7V9C22 10.10457 21.10457 11 20 11H18M12 15V19M9 19H15C16.65685 19 18 20.34315 18 22H6C6 20.34315 7.34315 19 9 19Z"/></svg><svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2H15C16.65685 2 18 3.34315 18 5V9C18 12.31371 15.31371 15 12 15C8.68629 15 6 12.31371 6 9V5C6 3.34315 7.34315 2 9 2ZM9 19H15C16.65685 19 18 20.34315 18 22H6C6 20.34315 7.34315 19 9 19Z" fill="currentColor" stroke="none"/> <path d="M9 2H15C16.65685 2 18 3.34315 18 5V9C18 12.31371 15.31371 15 12 15C8.68629 15 6 12.31371 6 9V5C6 3.34315 7.34315 2 9 2ZM6 5H4C2.89543 5 2 5.89543 2 7V9C2 10.10457 2.89543 11 4 11H6M18 5H20C21.10457 5 22 5.89543 22 7V9C22 10.10457 21.10457 11 20 11H18M12 15V19M9 19H15C16.65685 19 18 20.34315 18 22H6C6 20.34315 7.34315 19 9 19Z"/></svg></b><span data-t="records"></span></button>
+    <button data-tab="3"><b class="ic"><i class="halo"></i><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.7322 15.7322L15.4865 4.978C15.8158 4.6486 16.2173 4.4005 16.6591 4.2532L20.3419 3.0257C20.7328 2.8954 21.1046 3.2672 20.9743 3.6581L19.7468 7.3409C19.5995 7.7827 19.3514 8.1842 19.022 8.5135L8.2678 19.2678ZM3 14L10 21M6.5 17.5L3 21M9.1716 5.636L8.5135 4.978C8.1842 4.6486 7.7827 4.4005 7.3409 4.2532L3.6581 3.0257C3.2672 2.8954 2.8954 3.2672 3.0257 3.6581L4.2532 7.3409C4.4005 7.7827 4.6486 8.1842 4.978 8.5135L5.636 9.1716M15.5355 12L19.2678 15.7322L15.7322 19.2678L12 15.5355M21 14L14 21M17.5 17.5L21 21"/></svg><svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14L10 21M6.5 17.5L3 21M21 14L14 21M17.5 17.5L21 21"/> <path d="M9.4022 9.648L14.7794 4.2709C15.2184 3.8317 15.7538 3.5009 16.3428 3.3045L20.0257 2.077C20.6105 1.8821 21.1905 2.0692 21.5607 2.4393C21.9308 2.8095 22.1179 3.3895 21.923 3.9743L20.6955 7.6571C20.4991 8.2462 20.1683 8.7816 19.729 9.2207L8.9749 19.9749C8.7874 20.1624 8.533 20.2678 8.2678 20.2678C8.0026 20.2678 7.7482 20.1624 7.5607 19.9749L4.0251 16.4393C3.8376 16.2518 3.7322 15.9974 3.7322 15.7322C3.7322 15.467 3.8376 15.2126 4.0251 15.0251ZM5.6359 10.5859L4.9288 9.8787L4.271 9.2207C3.8317 8.7816 3.5009 8.2462 3.3045 7.6571L2.077 3.9743C1.8821 3.3895 2.0692 2.8095 2.4393 2.4393C2.8095 2.0692 3.3895 1.8821 3.9743 2.077L7.6572 3.3045C8.2462 3.5009 8.7816 3.8317 9.2206 4.2708L9.8787 4.9288L10.5859 5.6359L7.988 8.2338ZM18.364 13.4142L19.9749 15.0251C20.1624 15.2126 20.2678 15.467 20.2678 15.7322C20.2678 15.9974 20.1624 16.2518 19.9749 16.4393L16.4393 19.9749C16.2518 20.1624 15.9974 20.2678 15.7322 20.2678C15.467 20.2678 15.2126 20.1624 15.0251 19.9749L13.4142 18.364L15.7662 16.012Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="none"/></svg></b><span data-t="navDuel"></span></button>
+    <button data-tab="4"><b class="ic"><i class="halo"></i><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.8826 3.31L9.6447 5.26C9.5876 5.73 9.3203 6.14 8.9222 6.37L8.7712 6.46C8.3732 6.7 7.8905 6.73 7.467 6.55L5.6993 5.78C5.0174 5.49 4.228 5.76 3.8579 6.41L3.1967 7.59C2.8267 8.24 2.9918 9.07 3.5819 9.53L5.1117 10.71C5.4781 11 5.6935 11.44 5.6935 11.91V12.09C5.6935 12.56 5.4781 13 5.1117 13.29L3.5819 14.47C2.9918 14.93 2.8267 15.76 3.1967 16.41L3.8579 17.59C4.228 18.24 5.0174 18.51 5.6993 18.22L7.467 17.45C7.8905 17.27 8.3732 17.3 8.7712 17.54L8.9222 17.63C9.3203 17.86 9.5876 18.27 9.6447 18.74L9.8826 20.69C9.9744 21.44 10.5987 22 11.3388 22H12.6612C13.4013 22 14.0256 21.44 14.1173 20.69L14.3554 18.74C14.4124 18.27 14.6798 17.86 15.0778 17.63L15.2287 17.54C15.6268 17.3 16.1095 17.27 16.5329 17.45L18.3007 18.22C18.9826 18.51 19.772 18.24 20.1421 17.59L20.8033 16.41C21.1733 15.76 21.0082 14.93 20.4181 14.47L18.8883 13.29C18.5219 13 18.3066 12.56 18.3066 12.09V11.91C18.3066 11.44 18.5219 11 18.8883 10.71L20.4181 9.53C21.0082 9.07 21.1733 8.24 20.8033 7.59L20.1421 6.41C19.772 5.76 18.9826 5.49 18.3007 5.78L16.5329 6.55C16.1095 6.73 15.6268 6.7 15.2287 6.46L15.0778 6.37C14.6798 6.14 14.4124 5.73 14.3554 5.26L14.1173 3.31C14.0256 2.56 13.4013 2 12.6612 2H11.3388C10.5987 2 9.9744 2.56 9.8826 3.31ZM12 9.5C13.3807 9.5 14.5 10.6193 14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5Z"/></svg><svg class="f" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.6613 1C13.9227 1 14.9584 1.96 15.1096 3.19L15.3439 5.12C15.3448 5.12 15.3463 5.13 15.3478 5.14L15.3713 5.24C15.3734 5.25 15.3757 5.26 15.3791 5.26C15.4196 5.37 15.4927 5.45 15.5822 5.51L15.5851 5.51L15.7375 5.6C15.7434 5.6 15.7498 5.61 15.756 5.61L15.8107 5.63C15.8178 5.64 15.8258 5.64 15.8332 5.64C15.933 5.67 16.0406 5.67 16.1359 5.63L17.9035 4.86C19.0639 4.36 20.3958 4.83 21.012 5.92L21.673 7.09C22.245 8.11 22.046 9.39 21.205 10.17L21.022 10.33L19.5099 11.5L19.4982 11.5C19.4884 11.51 19.4807 11.52 19.4767 11.53L19.4201 11.58C19.3492 11.67 19.3058 11.88 19.3058 12C19.3058 12.17 19.3836 12.4 19.5002 12.49L21.031 13.68L21.206 13.83L21.351 13.98L21.487 14.14C22.084 14.93 22.175 16.02 21.673 16.91L21.012 18.08C20.3958 19.17 19.0648 19.64 17.9045 19.14L16.1354 18.37C16.0067 18.32 15.8589 18.33 15.7365 18.4L15.5929 18.48C15.5908 18.48 15.5883 18.49 15.5861 18.49L15.5754 18.49C15.4547 18.57 15.3663 18.7 15.3469 18.86L15.1096 20.81C14.9584 22.04 13.9227 23 12.6613 23H11.339C10.0773 23 9.0401 22.04 8.8888 20.81L8.6525 18.86L8.6496 18.85L8.6437 18.82L8.6359 18.79L8.6115 18.72C8.6089 18.71 8.6062 18.7 8.6027 18.7C8.5623 18.61 8.5 18.54 8.424 18.5C8.4212 18.49 8.4183 18.49 8.4152 18.49L8.4084 18.48L8.2619 18.4C8.1703 18.35 8.0056 18.34 7.9069 18.35L6.0959 19.14C5.14 19.55 3.8883 19.12 3.1958 18.41L2.9821 18.07L2.3254 16.91C1.7152 15.82 1.9819 14.44 2.9689 13.68L4.4992 12.49C4.5053 12.49 4.5113 12.48 4.5168 12.48L4.5637 12.43C4.5693 12.43 4.5753 12.42 4.5803 12.42C4.6503 12.33 4.6935 12.12 4.6935 12C4.6935 11.88 4.6504 11.67 4.5803 11.58L4.5637 11.57L4.5168 11.52C4.5113 11.52 4.5053 11.51 4.4992 11.51L2.9689 10.32C1.9819 9.56 1.7152 8.18 2.3254 7.09L2.9819 5.93L3.1115 5.73C3.7711 4.78 5.0111 4.4 6.0959 4.86L7.8566 5.62C7.864 5.63 7.8723 5.63 7.8801 5.63L7.9435 5.65C7.9513 5.65 7.96 5.65 7.9679 5.66C8.0671 5.67 8.2468 5.61 8.3378 5.56C8.462 5.48 8.6315 5.3 8.6515 5.14L8.8888 3.19C9.0401 1.96 10.0773 1 11.339 1H12.6613ZM12.09 8.5C10.1574 8.5 8.4992 10.07 8.4992 12C8.4992 13.93 10.1574 15.5 12.09 15.5C13.9389 15.4 15.5002 13.87 15.5002 12C15.5002 10.13 13.9389 8.6 12.09 8.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg></b><span data-t="settings"></span></button>
   </nav>
 </div></div>
 
@@ -1145,6 +1171,7 @@ const TAB = (() => {
   const SCR = ['menu', 'storeScr', 'records', 'duelScr', 'settings'], ALIAS = { gamesScr: 4 };   // Diğer Oyunlar ayarların altında
   const K = 420, D = 36, LK = 320, LD = 22, UP = 0.13, LAND = 0.15, SPV = 0.03, MAXS = 0.18, THIN = 0.05, LH = 0.15, LW = 0.08, SQ = 0.6, LZ = 0.04, IN = 5, PAD = 30;
   const bar = $('tabbar'), seat = $('tbSeat'), cv = $('tbGlass'), btns = [...bar.querySelectorAll('[data-tab]')], labs = btns.map(b => b.querySelector('span'));
+  const dropEl = $('tbDrop'); let lit = 0, dropA = null, dropT = 0;
   let tgt = 0, pos = 0, vel = 0, lift = 0, lv = 0, lf = 0, lt = 0, air = false, rising = false, raf = 0, last = 0, shown = false;
   const press = btns.map(() => ({ down: false, sc: 1 }));
   let geo = null;                                                      // kapsül/damla geometrisi (çubuk içi CSS px)
@@ -1165,7 +1192,7 @@ const TAB = (() => {
     for (let i = 0; i < n; i++) {
       let t = Math.max(0, 1 - Math.abs(pos - i)); if (t > 0.99) t = 1; else if (t < 0.01) t = 0;
       labs[i].style.color = `rgb(255,${Math.round(255 - 51 * t)},${Math.round(255 - 209 * t)})`;   // beyaz → altın (1, .80, .18)
-      btns[i].classList.toggle('on', i === tgt);
+      btns[i].classList.toggle('on', i === lit);
       btns[i].style.transform = press[i].sc < 0.999 ? `scale(${press[i].sc})` : '';
     }
   }
@@ -1266,8 +1293,6 @@ void main() {
     gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, grab);
     gl.uniform2f(U.RS, pw, ph);
     lens(LOOK.bar, PAD, PAD, geo.W, geo.H, 1, 1);
-    lens(LOOK.seat, PAD + geo.x, PAD + geo.y, geo.w, geo.h, geo.seatA, 1);
-    lens(LOOK.drop, PAD + geo.x, PAD + geo.y, geo.w, geo.h, geo.dropA, geo.zoom);
   }
   function loop(now) {
     let dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -1278,12 +1303,27 @@ void main() {
     raf = shown ? requestAnimationFrame(loop) : 0;                    // cam arkadaki canlı sahneyi göstersin diye görünürken her kare
   }
   function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
-  function snap(i) { tgt = pos = i; vel = lift = lv = 0; air = rising = false; layout(); render(); }
+  // 7 Ara: seçilen ikonun üstüne yukarıdan renkli damla düşer; değince ikon dolar, hale açılır
+  function drop(i) {
+    if (dropA) { dropA.cancel(); dropA = null; } clearTimeout(dropT);
+    const b = btns[i], r = b.getBoundingClientRect(), br = bar.getBoundingClientRect(), ic = b.querySelector('.ic').getBoundingClientRect();
+    const x = r.left - br.left + r.width / 2, y = ic.top - br.top + ic.height * 0.32;
+    dropEl.style.setProperty('--c', getComputedStyle(b).getPropertyValue('--c'));
+    lit = -1; layout();
+    dropA = dropEl.animate([
+      { transform: `translate(${x}px,${y - 170}px) scale(.6,1.1)`, opacity: 0 },
+      { transform: `translate(${x}px,${y - 140}px) scale(.8,1.35)`, opacity: 1, offset: 0.15 },
+      { transform: `translate(${x}px,${y - 6}px) scale(.85,1.6)`, opacity: 1, offset: 0.9 },
+      { transform: `translate(${x}px,${y + 2}px) scale(1.6,.5)`, opacity: 0 },
+    ], { duration: 360, easing: 'cubic-bezier(.55,0,.85,.55)' });
+    dropT = setTimeout(() => { if (dropA) { dropA.cancel(); dropA = null; } if (tgt === i) { lit = i; layout(); } }, 340);   // animasyon saati durursa da konar
+  }
+  function snap(i) { if (dropA) { dropA.cancel(); dropA = null; } clearTimeout(dropT); lit = i; tgt = pos = i; vel = lift = lv = 0; air = rising = false; layout(); render(); }
   function moveTo(i) {
     if (i === tgt && !air) return;
     tgt = i;
     if (S.reduced) return snap(i);
-    air = rising = true; lf = lift; lt = 0;
+    air = rising = true; lf = lift; lt = 0; drop(i);
   }
   function sync(id) {
     const i = SCR.indexOf(id) >= 0 ? SCR.indexOf(id) : (id in ALIAS ? ALIAS[id] : -1), vis = i >= 0 && state === 'menu';
