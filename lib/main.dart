@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,7 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
+import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 
+import 'ads.dart';
 import 'net.dart';
 
 /// Oyun tek bir HTML5 tuvali; cihazda, çevrimdışı, yerel bir HTTP sunucusundan
@@ -51,6 +55,15 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   // yerel ağ yarışı yalnız Android'de açık (iOS'ta hiç başlatılmaz, oyun eş listesini boş görür).
   static final bool _lanOk = !Platform.isIOS;
   late final LanNet _net = LanNet((js) => _web?.runJavaScript(js) ?? Future<void>.value());
+  // 8 Ara: ödüllü reklamla devam. Hazır olma durumu oyuna window.__adReady(bool) ile bildirilir.
+  late final RewardAds _ads = RewardAds((r) => _js('window.__adReady&&window.__adReady($r)'));
+
+  Future<void> _adStatus() async {
+    final p = await _ads.privacyRequired();
+    await _js('window.__adReady&&window.__adReady(${_ads.ready});window.__adPrivacy&&window.__adPrivacy($p)');
+  }
+
+  Future<void> _js(String code) => _web?.runJavaScript('try{$code}catch(e){}') ?? Future<void>.value();
 
   @override
   void initState() {
@@ -61,19 +74,27 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
   Future<void> _start() async {
     _server = await _serve();
-    final c = WebViewController()
+    // 8 Ara: müzik <audio> ile akar; dokunuş beklemeden (geri sayım bitince, menüye dönünce) çalabilsin.
+    final params = WebViewPlatform.instance is WebKitWebViewPlatform
+        ? WebKitWebViewControllerCreationParams(mediaTypesRequiringUserAction: const <PlaybackMediaTypes>{})
+        : const PlatformWebViewControllerCreationParams();
+    final c = WebViewController.fromPlatformCreationParams(params)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFF05040F))
       ..addJavaScriptChannel('HoptopApp', onMessageReceived: _onMessage)
       ..setNavigationDelegate(NavigationDelegate(
         onPageFinished: (_) {
           if (mounted) setState(() => _ready = true);
+          // reklam/onay akışı oyun açıldıktan sonra başlar (açılışı yavaşlatmaz)
+          unawaited(_ads.start().then((_) => _adStatus()));
         },
         // Oyun dışına hiçbir bağlantı açılmaz.
         onNavigationRequest: (r) => r.url.startsWith('http://127.0.0.1:')
             ? NavigationDecision.navigate
             : NavigationDecision.prevent,
       ));
+    final pl = c.platform;
+    if (pl is AndroidWebViewController) await pl.setMediaPlaybackRequiresUserGesture(false);
     await c.loadRequest(Uri.parse('http://127.0.0.1:${_server!.port}/index.html'));
     if (mounted) setState(() => _web = c);
   }
@@ -125,6 +146,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     if (p.endsWith('.jpg') || p.endsWith('.jpeg')) return ContentType('image', 'jpeg');
     if (p.endsWith('.json')) return ContentType.json;
     if (p.endsWith('.wav')) return ContentType('audio', 'wav');
+    if (p.endsWith('.mp3')) return ContentType('audio', 'mpeg');
     return ContentType.binary;
   }
 
@@ -139,6 +161,16 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     if (j['net'] is String) {
       if (_lanOk) _net.handle(j);
       return;
+    }
+    final ad = j['ad'];
+    if (ad == 'hello') return _adStatus();
+    if (ad == 'privacy') {
+      await _ads.showPrivacy();
+      return _adStatus();
+    }
+    if (ad == 'show') {
+      final ok = await _ads.show();
+      return _js('window.__adResult&&window.__adResult($ok)');
     }
     final h = j['haptic'];
     if (h is String) return _haptic(h);
@@ -246,6 +278,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _server?.close(force: true);
     if (_lanOk) _net.off();
+    _ads.dispose();
     super.dispose();
   }
 

@@ -333,6 +333,73 @@
   @keyframes hudIn { from { transform: translateY(-160%); opacity: 0; } }
   body.reduced .tapTxt, body.reduced .hud.enter, body.reduced #pauseBtn.enter { animation: none; }
   body.reduced #menu .mbot, body.reduced #menu .mtop { transition: none; }
+
+  /* 8 Ara (istek: "orman, çöl, deniz kilitli; kilit logosu + altın düğmesi; basınca kilit açılsın, animatif"):
+     yazı ile kilit aynı yerde üst üste durur (tapCenter ikisini birlikte ortalar) */
+  .tapSlot { display: grid; place-items: center; margin-bottom: 64px; }
+  .tapSlot > * { grid-area: 1 / 1; }
+  .tapSlot .tapTxt { margin-bottom: 0; transition: opacity .35s ease; }
+  #menu.locked .tapSlot .tapTxt { opacity: 0; animation: none; }
+  .lockBox { display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; pointer-events: none;
+    transform: scale(.85); transition: opacity .28s ease, transform .4s cubic-bezier(.3,1.5,.5,1); }
+  #menu.locked .lockBox { opacity: 1; pointer-events: auto; transform: none; }
+  .lockIc { position: relative; width: 74px; height: 88px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+  .lockIc::before { content: ''; position: absolute; inset: -26px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, rgba(255,226,120,.85), rgba(255,190,60,.25) 45%, transparent 70%); }
+  .lockIc svg { width: 100%; height: 100%; overflow: visible; }
+  .lockIc .lkSh { transform-box: view-box; transform-origin: 58px 46px; transition: transform .5s cubic-bezier(.3,1.8,.45,1); }
+  .lockBuy { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px 0 10px; border: 0; border-radius: 999px;
+    font: inherit; font-size: 20px; font-weight: 900; color: #3a2300; letter-spacing: .02em;
+    background: linear-gradient(180deg, #fff1a8, #ffd34d 48%, #ffb22e); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.8), 0 4px 0 #b9831a, 0 10px 22px rgba(255,180,40,.35);
+    transition: transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .15s ease; }
+  .lockBuy img { width: 32px; height: 32px; filter: drop-shadow(0 1px 2px rgba(120,70,0,.4)); }
+  .lockBuy:active { transform: translateY(3px) scale(.95); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.8), 0 1px 0 #b9831a; }
+  .lockBuy.poor { background: linear-gradient(180deg, #e9e4f2, #b9b2c9); color: #3b3550; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.6), 0 4px 0 #6f6886; }
+  .lockNeed { min-height: 16px; font-size: 13px; font-weight: 700; color: #ffb3b3; text-shadow: 0 1px 6px rgba(0,0,0,.8); opacity: 0; transition: opacity .2s; }
+  .lockNeed.on { opacity: 1; }
+  .lockBox.nudge .lockIc { animation: lkNudge .45s ease; }
+  .lockBox.no .lockBuy { animation: lkNo .4s ease; }
+  @keyframes lkNudge { 20% { transform: rotate(-9deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } }
+  @keyframes lkNo { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  /* açılış: düğme basılır → kilit titrer → kanca fırlar, parlama → kilit büyüyüp kaybolur → "başlamak için dokun" */
+  .lockBox.open .lockIc { animation: lkShake .42s ease, lkGone .5s .95s cubic-bezier(.5,0,.8,.4) forwards; }
+  .lockBox.open .lkSh { transform: translateY(-13px) rotate(30deg); transition-delay: .42s; }
+  .lockBox.open .lockIc::before { animation: lkFlash .7s .42s ease-out; }
+  .lockBox.open .lockBuy { animation: lkBuyOut .45s .25s ease-in forwards; }
+  @keyframes lkShake { 0%, 100% { transform: none; } 15% { transform: rotate(-7deg) scale(1.04); } 35% { transform: rotate(6deg) scale(1.06); }
+    55% { transform: rotate(-5deg) scale(1.08); } 75% { transform: rotate(3deg) scale(1.1); } }
+  @keyframes lkFlash { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes lkGone { 0% { transform: scale(1.1); opacity: 1; } 100% { transform: translateY(-26px) scale(1.5); opacity: 0; } }
+  @keyframes lkBuyOut { to { transform: translateY(16px) scale(.8); opacity: 0; } }
+  .lkCoin { position: fixed; z-index: 60; width: 26px; height: 26px; pointer-events: none; }
+  /* 8 Ara (istek: "yanarsa devam etmek için ödüllü reklam ekranı; güzelce haber verelim"): */
+  #revive { background: radial-gradient(120% 60% at 50% 30%, rgba(60,120,90,.55), rgba(10,14,30,.9) 62%, rgba(5,6,18,.95)); }
+  .rv { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; margin: auto 0; text-align: center; }
+  .rvRing { position: relative; width: 150px; height: 150px; margin-bottom: 14px; }
+  .rvRing svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .rvRing circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+  .rvRing .bg { stroke: rgba(255,255,255,.12); }
+  .rvRing .fg { stroke: url(#rvG); stroke-dasharray: 427; stroke-dashoffset: 0; }
+  .rvRing canvas { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; transform: translate(-50%, -50%); }
+  .rvRing b { position: absolute; right: -4px; top: -4px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 20px; font-weight: 900; color: #1b1433; background: linear-gradient(180deg,#fff1a8,#ffc23d); box-shadow: 0 3px 10px rgba(0,0,0,.45); }
+  #rvTitle { margin: 0; font-size: 30px; font-weight: 900; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.6); }
+  #rvSub { margin: 6px 0 24px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.82); }
+  #rvSub b { color: #ffe27a; }
+  .rvGo { font-family: inherit; width: 100%; height: 68px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; border-radius: 22px;
+    color: #06301c; background: linear-gradient(180deg, #b9ffcf, #4fe08a 55%, #23b866); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.7), 0 5px 0 #13844a, 0 12px 26px rgba(40,220,120,.3);
+    animation: rvPulse 1.6s ease-in-out infinite; }
+  .rvGo:active { transform: translateY(3px) scale(.98); box-shadow: 0 2px 0 #13844a; }
+  .rvGo svg { width: 30px; height: 30px; flex: none; }
+  .rvGo small { display: block; font-size: 12px; font-weight: 700; opacity: .7; letter-spacing: .04em; }
+  .rvGo > span { text-align: left; line-height: 1.15; white-space: nowrap; font-size: 19px; }
+  @keyframes rvPulse { 0%, 100% { transform: none; } 50% { transform: scale(1.03); } }
+  .rvNo { margin-top: 18px; padding: 10px 18px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.6); text-decoration: underline; text-underline-offset: 3px; }
+  #revive.wait .rvGo { animation: none; opacity: .75; }
+  #revive.wait .rvGo svg { animation: rvSpin 1s linear infinite; }
+  @keyframes rvSpin { to { transform: rotate(360deg); } }
+  #rvMsg { min-height: 18px; margin-top: 10px; font-size: 13px; font-weight: 700; color: #ffb3b3; }
+  body.reduced .rvGo { animation: none; }
   .prow { width: 100%; max-width: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
   .prow .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; height: 54px; padding: 0 8px; line-height: 1.1; text-align: center; }
   .prow .btn img { width: 28px; height: 28px; }
@@ -647,7 +714,21 @@
     <div class="mbot">
       <div class="peers" id="peers"></div>
       <div class="tapgo">
-        <div class="tapTxt"><span data-t="tapStart"></span><span class="tdots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></div>
+        <div class="tapSlot">
+          <div class="tapTxt"><span data-t="tapStart"></span><span class="tdots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></div>
+          <div class="lockBox" id="lockBox">
+            <div class="lockIc" aria-hidden="true"><svg viewBox="0 0 80 96">
+              <defs><linearGradient id="lkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".45" stop-color="#ffcf45"/><stop offset="1" stop-color="#e08a12"/></linearGradient>
+                <linearGradient id="lkS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa0b8"/><stop offset=".5" stop-color="#f4f6ff"/><stop offset="1" stop-color="#8a8fa8"/></linearGradient></defs>
+              <path class="lkSh" d="M22 48V30a18 18 0 0 1 36 0v18" fill="none" stroke="url(#lkS)" stroke-width="9" stroke-linecap="round"/>
+              <rect x="8" y="44" width="64" height="48" rx="14" fill="url(#lkB)"/>
+              <rect x="13" y="48" width="54" height="10" rx="5" fill="rgba(255,255,255,.45)"/>
+              <path d="M40 60a7.5 7.5 0 0 1 4 13.8V82h-8v-8.2A7.5 7.5 0 0 1 40 60z" fill="#7a4608"/>
+            </svg></div>
+            <button class="lockBuy" data-go="wbuy"><img src="icons/coin.png" alt=""><b id="lockPrice"></b></button>
+            <div class="lockNeed" id="lockNeed" aria-live="polite"></div>
+          </div>
+        </div>
         <div class="wsel"><button class="warr" data-go="wprev" aria-label="‹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span id="wName"></span><button class="warr" data-go="wnext" aria-label="›"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
         <div class="wdots" id="wDots"></div>
       </div>
@@ -708,6 +789,19 @@
           <button class="ovTile" data-go="ovstore"><img src="icons/shop.png" alt=""><span data-t="store"></span></button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="screen" id="revive">
+    <div class="rv">
+      <div class="rvRing"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="rvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9ffcf"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>
+        <circle class="bg" cx="75" cy="75" r="68"/><circle class="fg" id="rvArc" cx="75" cy="75" r="68"/></svg>
+        <canvas id="rvFace" width="192" height="192" aria-hidden="true"></canvas><b id="rvSec"></b></div>
+      <h2 id="rvTitle" data-t="rvTitle"></h2>
+      <div id="rvSub"></div>
+      <button class="btn rvGo" data-go="rvwatch"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="5" fill="rgba(6,48,28,.85)"/><path d="M13.5 11.5v9l7.5-4.5z" fill="#b9ffcf"/></svg><span><span data-t="rvWatch"></span><small data-t="rvWatchS"></small></span></button>
+      <div id="rvMsg" aria-live="polite"></div>
+      <button class="rvNo" data-go="rvno" data-t="rvNo"></button>
     </div>
   </div>
 
@@ -785,6 +879,7 @@
       <button class="lnk" data-go="rate"><img src="icons/m_rate.png" alt=""><span data-t="rateUs"></span><i>›</i></button>
       <button class="lnk" data-go="support"><img src="icons/m_settings.png" alt=""><span data-t="support"></span><i>›</i></button>
       <button class="lnk" data-go="privacy"><img src="icons/g_pshield.png" alt=""><span data-t="privacy"></span><i>›</i></button>
+      <button class="lnk" data-go="adprivacy" id="adPrivBtn" hidden><img src="icons/g_pshield.png" alt=""><span data-t="adPrivacy"></span><i>›</i></button>
     </div>
     <div class="prow one">
       <button class="btn ghost" data-go="resetrec" id="resetBtn" data-t="resetRec"></button>
@@ -842,6 +937,8 @@ if (typeof S.bank !== 'number' || !isFinite(S.bank) || S.bank < 0) S.bank = Math
 if (!S.titles) S.titles = [];
 if (!S.seenT) S.seenT = [];
 if (!(S.wn >= 0)) S.wn = 0;                     // 1.3.1: sıradaki dünya
+if (!Array.isArray(S.wun)) S.wun = ['sehir'];   // 8 Ara: açılmış dünyalar (orman 2000, çöl 4000, deniz 8000 altın)
+const ADS = { ready: false, used: false, busy: false, reason: '', left: 0, raf: 0, sim: /[?&]adtest\b/.test(location.search) };   // 8 Ara: ödüllü reklam durumu (reset() erken çağrılır)
 S.pocket = []; S.pocketShield = false;   // 1.3.0: güçler sonraki tura taşınmaz
 S.bigui = false; S.reduced = false;      // 6 Ara (istek): "Az hareket" ve "Büyük arayüz" ayarları kaldırıldı
 if (!Array.isArray(S.hist)) S.hist = [];  // son 10 sonsuz tırmanış (rekor grafiği)
@@ -862,7 +959,7 @@ const TX = {
     ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
     ss_heal: '+300 can', ss_pshield: 'Sonraki tura',
     store: 'Mağaza', ch_top: 'Hoptop', ch_damla: 'Damla', ch_jole: 'Jöle', ch_yildiz: 'Yıldız', ch_bulut: 'Pofuduk', ch_cilek: 'Çilek', ch_ahtapot: 'Ahtapot', ch_buz: 'Buzi', ch_kaktus: 'Kaktüs', choose: 'Seç', chosen: 'Seçili', needCoins: '{n} eksik',
-    tapStart: 'Başlamak için dokun', tabPlay: 'Oyna', navDuel: 'Düello', dSend: 'Davet et', dOnline: 'Çevrimiçi', dPh: 'Takma ad yaz…', dIn: 'çevrimiçi', dRace: 'Yarış', recent: 'Son 10 tırmanış', recentNone: 'Birkaç tırmanıştan sonra grafiğin burada görünecek.', slingHint: 'Geri çek, bırak: zıpla!', holdHint: 'Basılı tut, bırak: zıpla!', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Yakındaki altınlar hep sana uçar', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %50 uzun sürer, eldekiler de',
+    tapStart: 'Başlamak için dokun', adPrivacy: 'Reklam gizlilik tercihleri', wNeed: '{n} altın daha lazım', wOpen: '{w} açıldı!', rvTitle: 'Bir şans daha!', rvSub: 'Kısa bir reklam izle, <b>{m} m</b>’den kaldığın yerden devam et.', rvWatch: 'Reklam izle, devam et', rvWatchS: 'ÜCRETSİZ · TUR BAŞINA 1 KEZ', rvNo: 'Hayır, teşekkürler', rvFail: 'Reklam şu an hazır değil, birazdan tekrar dene.', rvBack: 'Devam!', tabPlay: 'Oyna', navDuel: 'Düello', dSend: 'Davet et', dOnline: 'Çevrimiçi', dPh: 'Takma ad yaz…', dIn: 'çevrimiçi', dRace: 'Yarış', recent: 'Son 10 tırmanış', recentNone: 'Birkaç tırmanıştan sonra grafiğin burada görünecek.', slingHint: 'Geri çek, bırak: zıpla!', holdHint: 'Basılı tut, bırak: zıpla!', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Yakındaki altınlar hep sana uçar', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %50 uzun sürer, eldekiler de',
     u_wide: 'Geniş basamak', u_wide_d: 'Platform kenarlarına daha kolay konarsın', saved: 'Kurtarıldın!', glued: 'Yapıştı!',
     mileCoin: '{m} m! +{n} altın', rocketReady: '{m} m! Roket hazır', rocketGo: 'Roket!',
     paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Turu bitir', toMenu: 'Ana menü',
@@ -888,7 +985,7 @@ const TX = {
     nick: 'Takma ad', duelVs: 'Yarış', duelWait: 'Bekleniyor…', duelAsk: '{n} seni yarışa çağırıyor!', duelAskSub: '3 oyun · 1000 m\'ye ilk çıkan oyunu alır',
     duelYes: 'Kabul et', duelNo: 'Hayır', duelDeclined: '{n} şimdi oynamak istemiyor', duelBusy: '{n} şu an meşgul', duelUnreach: 'Rakibe ulaşılamadı',
     duelVsT: '{n} ile yarış', duelStarting: 'Hazırlan!', duelRound: '{n}. oyun', duelYouWon: 'Sen kazandın!', duelWonBy: '{n} kazandı!', duelDraw: 'Berabere',
-    duelNext: 'Sonraki oyun {s} sn içinde', duelOppPlaying: '{n} hâlâ oynuyor · {m} m', duelChamp: 'Yarış bitti', duelLost: 'Bağlantı koptu', duelLeft: '{n} yarıştan çıktı',
+    duelNext: 'Sonraki oyun {s} sn içinde', duelOppPlaying: '{n} hâlâ oynuyor · {m} m', duelChamp: 'Yarış bitti', duelLost: 'Bağlantı koptu', duelLock: '{n} kilidini açmadığın bir dünya seçti', duelLeft: '{n} yarıştan çıktı',
     rematch: 'Rövanş', you: 'Sen',
     ghost: 'hayalet', newPlat: 'Yeni: {s}', w_sehir: 'Şehir', w_orman: 'Orman', w_col: 'Çöl', w_deniz: 'Deniz', newSkin: 'Yeni görünüm: {s}', newTitle: 'Unvan: {s}',
     st_time: 'Oyun süresi', gTitle: 'Diğer Oyunlarımız', statsShare: 'Hoptop istatistiklerim: {t} oyun, {m} m tırmanış!',
@@ -938,7 +1035,7 @@ const TX = {
     ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
     ss_heal: '+300 HP', ss_pshield: 'For next run',
     store: 'Store', ch_top: 'Hoptop', ch_damla: 'Droplet', ch_jole: 'Jelly', ch_yildiz: 'Star', ch_bulut: 'Puff', ch_cilek: 'Berry', ch_ahtapot: 'Octo', ch_buz: 'Icy', ch_kaktus: 'Cactus', choose: 'Select', chosen: 'Selected', needCoins: '{n} short',
-    tapStart: 'Tap to start', tabPlay: 'Play', navDuel: 'Duel', dSend: 'Invite', dOnline: 'Online', dPh: 'Type a nickname…', dIn: 'online', dRace: 'Race', recent: 'Last 10 climbs', recentNone: 'Your chart shows up here after a few climbs.', slingHint: 'Pull back, let go: jump!', holdHint: 'Hold, let go: jump!', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Nearby coins always fly to you', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 50% longer, current ones too',
+    tapStart: 'Tap to start', adPrivacy: 'Ad privacy choices', wNeed: '{n} more coins needed', wOpen: '{w} unlocked!', rvTitle: 'One more chance!', rvSub: 'Watch a short ad and keep going from <b>{m} m</b>.', rvWatch: 'Watch ad, continue', rvWatchS: 'FREE · ONCE PER RUN', rvNo: 'No thanks', rvFail: 'No ad ready right now, try again in a moment.', rvBack: 'Back in!', tabPlay: 'Play', navDuel: 'Duel', dSend: 'Invite', dOnline: 'Online', dPh: 'Type a nickname…', dIn: 'online', dRace: 'Race', recent: 'Last 10 climbs', recentNone: 'Your chart shows up here after a few climbs.', slingHint: 'Pull back, let go: jump!', holdHint: 'Hold, let go: jump!', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Nearby coins always fly to you', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 50% longer, current ones too',
     u_wide: 'Wide steps', u_wide_d: 'Land on platform edges more easily', saved: 'Saved!', glued: 'Stuck!',
     mileCoin: '{m} m! +{n} coins', rocketReady: '{m} m! Rocket ready', rocketGo: 'Rocket!',
     paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'End run', toMenu: 'Main menu',
@@ -964,7 +1061,7 @@ const TX = {
     nick: 'Nickname', duelVs: 'Race', duelWait: 'Waiting…', duelAsk: '{n} wants to race you!', duelAskSub: 'Best of 3 · first to 1000 m takes the game',
     duelYes: 'Accept', duelNo: 'No', duelDeclined: '{n} doesn\'t want to play now', duelBusy: '{n} is busy right now', duelUnreach: 'Couldn\'t reach the other player',
     duelVsT: 'Race with {n}', duelStarting: 'Get ready!', duelRound: 'Game {n}', duelYouWon: 'You won!', duelWonBy: '{n} won!', duelDraw: 'Draw',
-    duelNext: 'Next game in {s} s', duelOppPlaying: '{n} is still playing · {m} m', duelChamp: 'Race over', duelLost: 'Connection lost', duelLeft: '{n} left the race',
+    duelNext: 'Next game in {s} s', duelOppPlaying: '{n} is still playing · {m} m', duelChamp: 'Race over', duelLost: 'Connection lost', duelLock: '{n} picked a world you have not unlocked', duelLeft: '{n} left the race',
     rematch: 'Rematch', you: 'You',
     ghost: 'ghost', newPlat: 'New: {s}', w_sehir: 'City', w_orman: 'Forest', w_col: 'Desert', w_deniz: 'Sea', newSkin: 'New look: {s}', newTitle: 'Title: {s}',
     st_time: 'Play time', gTitle: 'Our Other Games', statsShare: 'My Hoptop stats: {t} played, {m} m climbed!',
@@ -1068,13 +1165,12 @@ function tone(f, d = 0.08, type = 'sine', v = 0.15, f2 = f * 1.6, delay = 0) {
 // 22 kHz mono, ~1,3 MB) + yumuşak döngü ezgisi (music.wav). Örnek yüklenmeden çalınırsa eski osilatör sesi çalar.
 const SAMP = {}, SAMP_K = ['bounce', 'perfect', 'spring', 'hurt', 'pop', 'pickup', 'coin', 'combo', 'goal', 'skill', 'crack', 'wave', 'splash',
   'goo', 'unstick', 'puff', 'click', 'stomp', 'hiss', 'bonk', 'swish', 'tick', 'go', 'over', 'record'];
-let sampBusy = false, music = null, musicBuf = null, musicWant = false;
+let sampBusy = false;
 function sampLoad() {
   if (sampBusy || !ac) return; sampBusy = true;
   const get = f => fetch('sfx/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
     .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).catch(() => null);
   for (const k of SAMP_K) get(k + '.wav').then(b => { if (b) SAMP[k] = b; });
-  get('music.wav').then(b => { musicBuf = b; if (b && musicWant) musicOn(true); });
 }
 // çal: hız (perde), ses, gecikme. Örnek yoksa false döner (çağıran osilatöre düşer)
 function samp(k, rate = 1, v = 1, delay = 0) {
@@ -1086,20 +1182,38 @@ function samp(k, rate = 1, v = 1, delay = 0) {
   return true;
 }
 const jit = (d = 0.04) => 1 + (Math.random() * 2 - 1) * d;      // aynı ses art arda makine gibi tınlamasın
-function musicOn(on) {
-  musicWant = on;
-  const a = on ? audio() : ac; if (!a) return;
-  if (on && !music && musicBuf) {
-    const src = a.createBufferSource(), g = a.createGain();
-    src.buffer = musicBuf; src.loop = true; g.gain.value = 0; src.connect(g).connect(master); src.start();
-    g.gain.setTargetAtTime(0.32, a.currentTime, 0.8);
-    music = { src, g };
-  } else if (!on && music) {
-    const m = music; music = null;
-    m.g.gain.setTargetAtTime(0, a.currentTime, 0.15);
-    try { m.src.stop(a.currentTime + 0.8); } catch {}
-  }
+// 8 Ara (istek: oyunsound1-4): gerçek müzik parçaları game/music/*.mp3 (128 kbps). Menü → menu, şehir → sehir (döngü),
+// orman/çöl/deniz → dunya1 ile dunya2 dönüşümlü (biri bitince öbürü). Uzun parçalar AudioBuffer'a açılırsa ~100 MB bellek
+// yer; bu yüzden <audio> akışı, sesi Web Audio kazancından (iOS'ta audio.volume salt okunur). Kapanınca yeri korunur.
+const MUS = { el: {}, cur: null, want: null, alt: 0, V: 0.5 };
+function musEl(k) {
+  let e = MUS.el[k]; if (e) return e;
+  e = new Audio('music/' + k + '.mp3'); e.preload = 'auto'; e.loop = k === 'menu' || k === 'sehir';
+  try { const g = ac.createGain(); g.gain.value = 0; ac.createMediaElementSource(e).connect(g).connect(master); e._g = g; } catch { e._g = null; }
+  if (!e.loop) e.onended = () => {
+    e.currentTime = 0;
+    if (MUS.cur !== e) return;
+    MUS.alt ^= 1; musicSet(MUS.want);
+  };
+  MUS.el[k] = e; return e;
 }
+function musGain(e, v, tc) { if (e._g) e._g.gain.setTargetAtTime(v, ac.currentTime, tc); else e.volume = v * S.vol; }
+function musicSet(k) {
+  MUS.want = k;
+  if (!S.sound) {                         // ses kapalı: audio() null döner; çalanı da hemen sustur (Codex P2)
+    for (const e of Object.values(MUS.el)) { e.pause(); if (e._g && ac) e._g.gain.value = 0; }
+    MUS.cur = null; return;
+  }
+  const a = k ? audio() : ac; if (!a) return;
+  const e = k ? musEl(k === 'world' ? (MUS.alt ? 'dunya2' : 'dunya1') : k) : null;
+  const o = MUS.cur;
+  if (o && o !== e) { musGain(o, 0, 0.12); setTimeout(() => { if (MUS.cur !== o) o.pause(); }, 700); }
+  MUS.cur = e;
+  if (e) { musGain(e, MUS.V, 0.45); const p = e.play(); if (p) p.catch(() => {}); }
+}
+// İlk dokunuştan önce tarayıcı/WebView çalmaya izin vermeyebilir: her dokunuşta beklenen parça duruyorsa yeniden dene.
+addEventListener('pointerdown', () => { if (MUS.cur && MUS.cur.paused && !document.hidden && audio()) MUS.cur.play().catch(() => {}); }, true);
+const musicOn = on => musicSet(on ? (WORLD.id === 'sehir' ? 'sehir' : 'world') : state === 'menu' ? 'menu' : null);
 // rüzgâr: süzgeçten geçen gürültü, yükseldikçe artar
 function windOn(on) {
   musicOn(on);
@@ -1170,8 +1284,9 @@ const LINKS = {
   privacy: 'https://futurastictech.github.io/hoptop/privacy-policy.html',
   support: 'mailto:futuristicapps1@gmail.com?subject=Hoptop'
 };
-// Diğer oyunlarımız (Aura Goaler'daki liste, ikonlar game/games/<anahtar>.jpg). iOS kimliği yoksa Play açılır.
+// Diğer oyunlarımız (8 Ara: iki mağazanın geliştirici sayfasıyla eşitlendi; Aura Goaler'daki liste, ikonlar game/games/<anahtar>.jpg). iOS kimliği yoksa Play açılır.
 const OTHER_APPS = [
+  ['auragoaler', 'Aura Goaler', 'Frikik at, golü kurtar', 'Free kicks and saves', '6835171684', 'com.futurastic.auragoaler'],
   ['hooop', 'Hooop!', 'Zıpla, adaları keşfet', 'Hop and explore islands', '6827739095', 'com.futurastic.hooop'],
   ['kixstix', 'KixStix', 'Çöp adamlarla tekme tokat', 'Stickman brawling', '6825799555', 'com.futurastic.kixstix'],
   ['yalanci', 'Yalancı', 'Doğru mu, yalan mı?', 'Truth or lie?', '6448210215', 'com.futurastic.magnusjet'],
@@ -1183,7 +1298,9 @@ const OTHER_APPS = [
   ['matematikcik', 'Matematikçik', 'Oynarken hesap yapmayı öğren', 'Learn maths by playing', '6779563082', 'com.matematikcik.app'],
   ['magnus', 'Magnus', 'Kahve falı, tarot, astroloji', 'Coffee reading, tarot, astrology', '1612979368', 'com.futurastic.Magnus'],
   ['perfumella', 'Perfumella', 'Kendi kokunu keşfet', 'Find your scent', '6783397859', 'com.perfumator.app'],
+  ['delil', 'Delil', "Allah'ın delilleri", "Signs of God's creation", '6780416985', 'com.delilapp.delil'],
   ['amin', 'Amin', 'Dualar, tesbihler, zikirmatik', 'Prayers and dhikr counter', '6779628851', 'com.amin.amin'],
+  ['leaderreader', 'Leader Reader', 'Sade, hızlı e-kitap okuyucu', 'A calm, fast e-book reader', null, 'com.futurastic.palma_okuyucu'],
 ];
 const DEV_IOS = 'https://apps.apple.com/developer/id1612979370';
 const DEV_PLAY = 'https://play.google.com/store/apps/developer?id=Futurastic+Teknoloji+Limited+%C5%9Eirketi';
@@ -1456,7 +1573,8 @@ void main() {
 function openGames(from) {
   gamesFrom = from;
   const ap = '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>', pl = '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4l8.9-9.2-8.9-9.2zM14.6 13.2l2.9 3-11 6.3c-.5.3-1 .3-1.4.1l9.5-9.4zM14.6 10.8L5.1 1.4c.4-.2.9-.2 1.4.1l11 6.3-2.9 3zM18.9 8.6l3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-3.2-2.9 3.2-2.8z"/></svg>';
-  $('gsGrid').innerHTML = OTHER_APPS.map((a, i) => `<button class="gsCard" data-app="${i}"><img src="games/${a[0]}.jpg" alt="" loading="lazy"><b>${a[1]}</b><small>${S.lang === 'tr' ? a[2] : a[3]}</small><i>${a[4] ? ap : ''}${a[5] ? pl : ''}</i></button>`).join('');
+  // 8 Ara (Codex P3): iPhone'da yalnız App Store'da olanlar (Play sayfası iPhone'a kurulamaz)
+  $('gsGrid').innerHTML = OTHER_APPS.map((a, i) => IS_IOS && !a[4] ? '' : `<button class="gsCard" data-app="${i}"><img src="games/${a[0]}.jpg" alt="" loading="lazy"><b>${a[1]}</b><small>${S.lang === 'tr' ? a[2] : a[3]}</small><i>${a[4] ? ap : ''}${a[5] ? pl : ''}</i></button>`).join('');
   show('gamesScr'); $('gamesScr').scrollTop = 0;
 }
 function openUrl(u) {
@@ -1598,7 +1716,7 @@ function reset() {
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
   upg = { h: 1, coin: 1, reach: 0, pow: 1, pull: 0, wide: 0, got: {} };   // h: zıplama yüksekliği çarpanı
   echoNext = false; rocketQ = 0; echoTop = 0; luckTop = 0; pgt = 0; P.boostT = 0; P.ringT = 0;
-  bankRun(); combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0; coinsBanked = false;
+  bankRun(); combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0; coinsBanked = false; ADS.used = false;
   pows = []; iframes = 0; hurtT = 0; lastLandY = 0; chain = 0; perfects = 0; bounces = 0;
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true; scoreF = 0; perfTop = 0; landPY = 0; edgeTop = 0;
   nextMilestone = 100; nextShopM = SHOP_FIRST; nextUpgM = UPG_EVERY; nextCosM = 1000;
@@ -2366,7 +2484,7 @@ game.addEventListener('pointerup', e => {
   if (state === 'menu') {                         // 1.3.2: kaydır (yalnız ana menü açıkken; Ayarlar/Rekorlar üstteyse değil)
     if (!$('menu').classList.contains('on')) return;
     // kaydırma sekme değiştirir (yakalama aşamasındaki dinleyicide), dokun → oyun başlar
-    if (dt < 400 && drag.far < 14) goPlay();
+    if (dt < 400 && drag.far < 14 && !e.target.closest('.lockBox')) goPlay();
     return;
   }
   if (e.pointerId === SL.id) slingRelease();
@@ -4303,7 +4421,7 @@ function showCount() {
 /* =====================================================================
    15. EKRANLAR
    ===================================================================== */
-const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'records', 'settings', 'gamesScr', 'storeScr', 'duelScr', 'duelAsk', 'duelRes'];
+const SCREENS = ['menu', 'pause', 'confirm', 'shop', 'upgrade', 'over', 'revive', 'records', 'settings', 'gamesScr', 'storeScr', 'duelScr', 'duelAsk', 'duelRes'];
 function show(id) {
   try { dropDrags(); } catch (_) {}                 // ekran değişince süren dokunuşlar yeni duruma taşınmasın (Codex)
   SCREENS.forEach(s => $(s).classList.toggle('on', s === id));
@@ -4315,7 +4433,7 @@ function menu() {
   duelLeave();
   clearTimeout(goPlay.to); $('hud').classList.remove('enter'); $('pauseBtn').classList.remove('enter');
   setWorld(S.wn); bgPinMenu();
-  state = 'menu'; mode = 'endless'; reset(); show('menu'); windOn(false); $('menu').classList.remove('go'); renderWorldSel();
+  state = 'menu'; mode = 'endless'; reset(); show('menu'); windOn(false); musicSet('menu'); $('menu').classList.remove('go'); renderWorldSel();
   camY = -menuGround(); P.y = -R - 60; P.vy = 0; P.tx = W / 2;
   $('titleNote').textContent = S.titles.length ? '« ' + t(S.titles[S.titles.length - 1]) + ' »' : '';
   $('chipBest').textContent = S.best + ' m';
@@ -4325,7 +4443,7 @@ function menu() {
 // 7 Ara (istek: "başlamak için dokun yazısını banner ile alt şehir seçimi arasına dikeyde ortala"): logonun altı ile
 // dünya seçicinin üstü arasının ortasına kaydırılır (CSS translate; ekran boyu değişince yeniden ölçülür)
 function tapCenter() {
-  const tp = document.querySelector('#menu .tapTxt'), lg = $('logo'), ws = document.querySelector('#menu .wsel');
+  const tp = document.querySelector('#menu .tapSlot'), lg = $('logo'), ws = document.querySelector('#menu .wsel');
   if (!tp || !lg || !ws || !tp.offsetHeight || !lg.offsetHeight || $('menu').classList.contains('go')) return;
   tp.style.translate = '';
   const r = tp.getBoundingClientRect(), k = r.height / tp.offsetHeight || 1;
@@ -4336,6 +4454,7 @@ addEventListener('resize', () => setTimeout(tapCenter, 50));
 // Ana menü zaten oyunun başlangıç anı: dokununca top zıplar, alt düğmeler aşağı, üst kısım yukarı kayar, gösterge yukarıdan iner.
 function goPlay() {
   if (state !== 'menu' || WT.t < 1 || !$('menu').classList.contains('on')) return;
+  if (wLocked(WORLD) || LK.busy) { if (!LK.busy) lockNudge(); return; }
   if (duel.inv) { duel.inv = null; renderPeers(); }
   mode = 'endless'; state = 'play'; windOn(true); bgLoDrop(); camIntro = 0.9;
   S.st.runs++; save();
@@ -4348,6 +4467,7 @@ function goPlay() {
 }
 // Tekrar: aynı mekânda hemen yeniden (sayaçsız, zeminden zıplayarak)
 function start() {
+  if (wLocked(WORLDS[S.wn])) S.wn = 0;
   mode = 'endless'; setWorld(S.wn); bgLoDrop();
   reset(); state = 'play'; show(null); windOn(true); camIntro = 0; slingPlant();
   S.st.runs++; save();
@@ -4366,8 +4486,67 @@ function switchWorld(d) {
   WT.dir = d; WT.t = S.reduced ? 1 : 0; WT.last = performance.now();
   renderWorldSel(); tone(180, 0.22, 'sine', 0.05, 420); haptic('light');
 }
+
+/* ---- 8 Ara: dünya kilitleri ---- */
+const WPRICE = { orman: 2000, col: 4000, deniz: 8000 };
+const wLocked = w => !!w && (WPRICE[w.id] || 0) > 0 && !S.wun.includes(w.id);
+const LK = { busy: false, to: 0 };
+function renderLock() {
+  if (LK.busy) return;
+  const lk = wLocked(WORLD), box = $('lockBox'), btn = box.querySelector('.lockBuy');
+  $('menu').classList.toggle('locked', lk);
+  box.classList.remove('no', 'nudge'); $('lockNeed').classList.remove('on');
+  if (!lk) return;                                    // açıldıysa 'open' kalır: kilit sönük kaybolurken yeniden belirmesin
+  box.classList.remove('open');
+  const pr = WPRICE[WORLD.id];
+  $('lockPrice').textContent = nfmt(pr);
+  btn.classList.toggle('poor', S.bank < pr);
+  btn.setAttribute('aria-label', t('w_' + WORLD.id) + ' · ' + nfmt(pr));
+}
+function lockNudge() {
+  const box = $('lockBox'); box.classList.remove('nudge'); void box.offsetWidth; box.classList.add('nudge');
+  tone(140, 0.08, 'square', 0.04, 110); haptic('light');
+}
+function buyWorld() {
+  if (state !== 'menu' || LK.busy || !wLocked(WORLD) || WT.t < 1) return;
+  const w = WORLD, pr = WPRICE[w.id], box = $('lockBox');
+  if (S.bank < pr) {                                   // yetmiyor: düğme sallanır, eksik miktar yazar
+    box.classList.remove('no'); void box.offsetWidth; box.classList.add('no');
+    const nd = $('lockNeed'); nd.textContent = t('wNeed', { n: nfmt(pr - S.bank) }); nd.classList.add('on');
+    clearTimeout(LK.to); LK.to = setTimeout(() => nd.classList.remove('on'), 2200);
+    SFX.hurt(); haptic('medium'); return;
+  }
+  LK.busy = true; clearTimeout(LK.to); $('lockNeed').classList.remove('on');
+  const from = S.bank; S.bank -= pr; S.wun.push(w.id); save();
+  // altınlar düğmeden kilide uçar, kasa sayacı geriye sayar
+  const b = box.querySelector('.lockBuy').getBoundingClientRect(), l = box.querySelector('.lockIc').getBoundingClientRect();
+  const n = S.reduced ? 0 : 9;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('img'); c.src = 'icons/coin.png'; c.className = 'lkCoin'; c.alt = '';
+    c.style.left = (b.left + b.width * 0.3 - 13) + 'px'; c.style.top = (b.top + b.height / 2 - 13) + 'px';
+    document.body.appendChild(c);
+    const dx = l.left + l.width / 2 - (b.left + b.width * 0.3), dy = l.top + l.height * 0.62 - (b.top + b.height / 2), side = (i % 2 ? 1 : -1) * (20 + i * 6);
+    c.animate([{ transform: 'translate(0,0) scale(.6)', opacity: 0 }, { transform: `translate(${dx / 2 + side}px,${dy / 2}px) scale(1.1)`, opacity: 1, offset: .5 },
+      { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .2 }], { duration: 480, delay: i * 30, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).onfinish = () => c.remove();
+    setTimeout(() => SFX.coin(), i * 30 + 420);
+  }
+  const chip = $('chipCoins'), t0 = performance.now();
+  const cnt = now => { const p = Math.min(1, (now - t0) / 600); chip.textContent = nfmt(Math.round(from - pr * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(cnt); };
+  requestAnimationFrame(cnt);
+  haptic('medium');
+  box.classList.add('open');
+  setTimeout(() => {                                   // kanca fırlar: parlama, ses, konfeti
+    SFX.record(); haptic('heavy'); confetti();
+    ring(P.x, P.y, 80, '255,211,77'); burst(P.x, P.y, '#ffd34d', 18);
+    banner(t('wOpen', { w: t('w_' + w.id) }));
+  }, S.reduced ? 0 : 450);
+  setTimeout(() => {                                   // kilit kaybolur, yazı gelir
+    LK.busy = false; renderLock();
+  }, S.reduced ? 300 : 1500);
+}
 function renderWorldSel() {
   $('wName').textContent = t('w_' + WORLD.id).toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en');
+  renderLock();
   $('wDots').innerHTML = WORLDS.map(w => `<i class="${w === WORLD ? 'on' : ''}"></i>`).join('');
 }
 function togglePause() {
@@ -4461,11 +4640,84 @@ function loadGhost() {
 }
 function saveGhost() { S.ghosts[ghostKey()] = { d: todayStr(), pts: ghostRec }; }
 
+
+/* ---- 8 Ara: ödüllü reklamla devam (uygulamada; reklam hazırsa, tur başına bir kez) ---- */
+// Köprü: oyun → {ad:'hello'|'show'}; uygulama → window.__adReady(bool), window.__adResult(bool)
+window.__adReady = v => { ADS.ready = !!v; };
+window.__adResult = ok => reviveResult(!!ok);
+window.__adPrivacy = v => { const b = $('adPrivBtn'); if (b) b.hidden = !v; };   // AB/BK: onayı değiştirme düğmesi (UMP gerektirdiğinde)
+const adPost = o => { try { window.HoptopApp.postMessage(JSON.stringify(o)); } catch {} };
+if (window.HoptopApp) adPost({ ad: 'hello' });
+const REVIVE_S = 7;
+function reviveOffer(reason) {
+  if (mode !== 'endless' || ADS.used || !(reason === 'fall' || reason === 'pop')) return false;
+  if (!(window.HoptopApp ? ADS.ready : ADS.sim)) return false;
+  const m = Math.floor(-maxY / PX_PER_M);
+  if (m < 25) return false;
+  state = 'revive'; ADS.reason = reason; ADS.busy = false; windOn(false);
+  $('rvSub').innerHTML = t('rvSub', { m }); $('rvMsg').textContent = ''; $('revive').classList.remove('wait');
+  setTimeout(() => {
+    if (state !== 'revive') return;
+    show('revive'); rvFace(); SFX.over(); haptic('medium');
+    ADS.left = REVIVE_S; ADS.last = performance.now();
+    const tick = now => {
+      if (state !== 'revive') return;
+      // reklam sırasında sayaç durur; dönüşte reklamda geçen süre düşülmez (Codex), kare başı en çok 0,1 sn
+      if (!ADS.busy) ADS.left -= Math.min(0.1, Math.max(0, (now - ADS.last) / 1000));
+      ADS.last = now;
+      const f = Math.max(0, ADS.left / REVIVE_S);
+      $('rvArc').style.strokeDashoffset = (427 * (1 - f)).toFixed(1);
+      $('rvSec').textContent = Math.max(0, Math.ceil(ADS.left));
+      if (ADS.left <= 0) return reviveDecline();
+      ADS.raf = requestAnimationFrame(tick);
+    };
+    cancelAnimationFrame(ADS.raf); ADS.raf = requestAnimationFrame(tick);
+  }, 450);
+  return true;
+}
+function rvFace() {
+  const c = $('rvFace').getContext('2d'), ch = curChar(), o = { mood: 'sad', gx: 0, gy: -0.6, blink: 0 };
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 192, 192);
+  if (isSprite(ch)) c.setTransform(5, 0, 0, 5, 96, 96 - 5 * (2 * R - CH_SZ) / 2); else c.setTransform(7, 0, 0, 7, 96, 96);
+  drawBody(c, ch, o);
+}
+function reviveWatch() {
+  if (state !== 'revive' || ADS.busy) return;
+  ADS.busy = true; $('revive').classList.add('wait'); $('rvMsg').textContent = '';
+  if (window.HoptopApp) adPost({ ad: 'show' });
+  else setTimeout(() => reviveResult(true), 900);        // tarayıcı denemesi (?adtest): sahte reklam
+}
+function reviveResult(ok) {
+  if (state !== 'revive' || !ADS.busy) return;
+  ADS.busy = false; ADS.last = performance.now(); $('revive').classList.remove('wait');
+  if (!ok) { $('rvMsg').textContent = t('rvFail'); ADS.left = Math.max(ADS.left, 3); return; }   // izlenmedi/yüklenemedi: teklif açık kalır
+  ADS.used = true; cancelAnimationFrame(ADS.raf);
+  reviveRun();
+}
+function reviveDecline() {
+  if (state !== 'revive' || ADS.busy) return;
+  cancelAnimationFrame(ADS.raf); ADS.used = true;
+  state = 'play'; endRun(ADS.reason, true);
+}
+function reviveRun() {
+  show(null); state = 'play'; windOn(true);
+  P.popped = false; P.stand = null; P.stick = 0; P.vax = 0; P.mx = 0;
+  P.x = Math.max(R + 8, Math.min(W - R - 8, P.x));
+  if (ADS.reason === 'fall' || P.y + R > camY + H - 10) P.y = camY + H - 8 - R;
+  P.vy = -JUMP * 1.6; P.sq = 0.4;
+  iframes = 2.6; combo = 0; chain = 0; fishSave = 0; hurtT = 0;
+  // 2,6 sn dokunulmazlık: devam eder etmez diken/uzaylı yeniden yakmasın
+  popup(P.x, P.y - 34, t('rvBack'), '#7dffb0'); ring(P.x, P.y + R, 70, '125,255,176');
+  SFX.spring(); SFX.skill(); haptic('heavy'); mood('wow', 1.6); shake(4);
+  for (let i = 0; i < (S.reduced ? 6 : 18); i++) pfx(P.x + fx(-16, 16), P.y + R, { k: 'puff', vx: fx(-90, 90), vy: -fx(40, 180), g: -60, l: 0.8, s: fx(3, 6), c: i % 2 ? 'rgba(255,255,255,.9)' : 'rgba(125,255,176,.85)' });
+}
+
 /* ---- sonuç ---- */
 let lastResult = null;
-function endRun(reason) {
+function endRun(reason, noOffer) {
   if (mode === 'duel') return duelDone(reason);
-  if (state === 'over') return;
+  if (state === 'over' || state === 'revive') return;
+  if (!noOffer && reviveOffer(reason)) return;
   state = 'over'; windOn(false);
   bankRun();                                         // turda kalan altın kasaya
   const m = Math.floor(-maxY / PX_PER_M), prevBest = S.best;
@@ -4738,7 +4990,7 @@ function netSync() {
 }
 function duelSend(m, to) {
   const id = to || (duel.opp && duel.opp.id); if (!id) return;
-  m.from = S.nid; m.nick = S.nick; m.ch = S.char; duel.sentT = performance.now();
+  m.from = S.nid; m.nick = S.nick; m.ch = S.char; m.wun = S.wun; duel.sentT = performance.now();   // wun: açık dünyalar (8 Ara, Codex P1)
   if (BOTS.has(id)) return botRecv(id, m);
   if (NATIVE) { try { window.HoptopApp.postMessage(JSON.stringify({ net: 'send', to: id, m })); } catch (_) {} }
   else if (NET.bc) NET.bc.postMessage({ t: 'msg', to: id, m });
@@ -4885,16 +5137,18 @@ function botRound(id, b, n) {
 }
 function duelMsg(m) {
   const from = String(m.from), nick = cleanNick(m.nick) || '?', ch = String(m.ch || 'top');
-  if (duel.on && duel.opp && from === duel.opp.id) { duel.lastRx = performance.now(); duel.opp.nick = nick; duel.opp.ch = ch; }
+  // Rakibin açık dünyaları; alan yoksa (kilitsiz eski sürüm ya da yerel rakip) hepsi açık sayılır
+  const wun = Array.isArray(m.wun) ? m.wun.filter(x => typeof x === 'string').slice(0, 8) : null;
+  if (duel.on && duel.opp && from === duel.opp.id) { duel.lastRx = performance.now(); duel.opp.nick = nick; duel.opp.ch = ch; duel.opp.wun = wun; }
   switch (m.t) {
     case 'inv':
       if (duel.on || !advertise() || duel.ask) return duelSend({ t: 'busy' }, from);
       if (duel.inv && duel.inv.id === from) {                    // ikisi aynı anda davet etti: küçük kimlik ev sahibi
-        duel.inv = null; duelBegin({ id: from, nick, ch }, S.nid < from); return; }
-      duel.ask = { id: from, nick, ch, t: performance.now() }; $('dAskT').textContent = t('duelAsk', { n: nick }); show('duelAsk'); SFX.combo(); haptic('medium');
+        duel.inv = null; duelBegin({ id: from, nick, ch, wun }, S.nid < from); return; }
+      duel.ask = { id: from, nick, ch, wun, t: performance.now() }; $('dAskT').textContent = t('duelAsk', { n: nick }); show('duelAsk'); SFX.combo(); haptic('medium');
       return;
     case 'acc':
-      if (duel.inv && duel.inv.id === from && !duel.on && advertise()) { duel.inv = null; duelBegin({ id: from, nick, ch }, true); }
+      if (duel.inv && duel.inv.id === from && !duel.on && advertise()) { duel.inv = null; duelBegin({ id: from, nick, ch, wun }, true); }
       else duelSend({ t: 'bye' }, from);                           // süresi dolmuş/oyundayken gelen kabul: karşı taraf beklemesin (Codex)
       return;
     case 'no': case 'busy':
@@ -4905,6 +5159,9 @@ function duelMsg(m) {
     case 'round':
       if (!duel.host && +m.n === duel.round + 1) {
         const r = { n: +m.n, seed: m.seed >>> 0, world: Math.abs(m.world | 0) % WORLDS.length };
+        // Yeni ev sahibi ortak açık dünyayı seçer. Seçilen dünya yine de bende kilitliyse (wun göndermeyen eski sürüm
+        // ev sahibi): tek başıma şehre geçersem parkurlar ayrışır; düelloyu kibarca bitir (Codex P1, 2. tur).
+        if (wLocked(WORLDS[r.world])) { duelSend({ t: 'bye' }); duelBroken('duelLock'); break; }
         if (duel.round && duel.res.length < duel.round) duel.pending = r;   // önceki oyunun sonucu henüz işlenmedi (Codex)
         else { duelSend({ t: 'go', n: r.n }); duelRound(r); }
       } break;
@@ -4927,7 +5184,9 @@ function duelBegin(opp, host) {
 }
 function duelHostNext() {
   if (!duel.on || !duel.host) return;
-  const r = { n: duel.round + 1, seed: (Math.random() * 4294967295) >>> 0, world: S.wn };
+  // 8 Ara (Codex P1): yalnız İKİ oyuncunun da açtığı dünya; değilse şehir. Misafir kilitli dünyaya giremez.
+  const ow = duel.opp && duel.opp.wun, wid = WORLDS[S.wn].id;
+  const r = { n: duel.round + 1, seed: (Math.random() * 4294967295) >>> 0, world: wLocked(WORLDS[S.wn]) || (ow && (WPRICE[wid] || 0) > 0 && !ow.includes(wid)) ? 0 : S.wn };
   duel.waitGo = r; duelSend({ t: 'round', ...r });                // misafir başlayınca 'go' döner: iki sayaç aynı anda (Codex)
   clearTimeout(duel.nextTO); duel.nextTO = setTimeout(() => { if (duel.on && duel.waitGo === r) duelBroken('duelLost'); }, 6000);
 }
@@ -5051,6 +5310,10 @@ document.addEventListener('click', e => {
   const go = b.dataset.go;
   if (go === 'endless') goPlay();
   else if (go === 'restart') start();
+  else if (go === 'wbuy') buyWorld();
+  else if (go === 'adprivacy') adPost({ ad: 'privacy' });
+  else if (go === 'rvwatch') reviveWatch();
+  else if (go === 'rvno') reviveDecline();
   else if (go === 'resume') togglePause();
   else if (go === 'wprev' || go === 'wnext') switchWorld(go === 'wprev' ? -1 : 1);
   else if (go === 'askquit') show('confirm');
@@ -5085,14 +5348,15 @@ document.addEventListener('click', e => {
 $('pauseBtn').onclick = togglePause;
 $('nick').onchange = $('nick').onblur = e => { const v = cleanNick(e.target.value); if (v) { S.nick = v; save(); netSync(); } e.target.value = S.nick; };
 $('nick').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
-$('tSound').onclick = () => { S.sound = !S.sound; save(); syncSettings(); if (!S.sound) windOn(false); SFX.pickup(); };
+$('tSound').onclick = () => { S.sound = !S.sound; save(); syncSettings(); if (!S.sound) windOn(false); else if (state === 'menu') musicSet('menu'); SFX.pickup(); };
 $('tVib').onclick = () => { S.vib = !S.vib; save(); syncSettings(); haptic('heavy'); };
 $('tLang').onclick = () => { S.lang = S.lang === 'tr' ? 'en' : 'tr'; save(); applyLang(); syncSettings(); };
 $('tSkin').onclick = () => { const i = S.skins.indexOf(S.skin); S.skin = S.skins[(i + 1) % S.skins.length]; save(); syncSettings(); };
 $('sens').oninput = e => { S.sens = +e.target.value; save(); };
 $('vol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };
 $('vol').onchange = () => SFX.coin();
-document.addEventListener('visibilitychange', () => { if (ac) { try { document.hidden ? ac.suspend() : S.sound && ac.resume().catch(() => {}); } catch {} } if (!document.hidden) return; if (state === 'play' || state === 'count') togglePause(); flushTime(); });
+document.addEventListener('visibilitychange', () => { if (ac) { try { document.hidden ? ac.suspend() : S.sound && ac.resume().catch(() => {}); } catch {} }
+  if (MUS.cur) { if (document.hidden) MUS.cur.pause(); else if (S.sound) MUS.cur.play().catch(() => {}); } if (!document.hidden) return; if (state === 'play' || state === 'count') togglePause(); flushTime(); });
 addEventListener('pagehide', flushTime);
 
 /* =====================================================================
@@ -5172,7 +5436,7 @@ const LOGO = (() => {
   requestAnimationFrame(frame);
   return { L, step };
 })();
-window.__zz = { TAB, get aliens() { return aliens; }, get orbs() { return orbs; }, ALN, alienSpawn, ALN_IM, drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
+window.__zz = { TAB, MUS, get aliens() { return aliens; }, get orbs() { return orbs; }, ALN, alienSpawn, ALN_IM, drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
   bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, fgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); const st = state; state = 'play'; drawFG(FGC.last); state = st; }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, warp(m) { const y = -m * PX_PER_M; P.y = y - R; P.vy = -JUMP; P.stand = null; maxY = y; camY = P.y - H * 0.42; topGen = y - 20; plats = [{ x: W / 2 - 50, y, w: 100, type: 'n' }]; items = []; aliens = []; orbs = []; ALN.hold = null; alnT = 4; alnSeen = false; P.mx = P.vax = 0; P.stick = 0; P.tele = null; nextMilestone = Math.ceil(m / 100) * 100 + 100; nextUpgM = nextCosM = nextShopM = Infinity; genUpTo(camY - 60); }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };
