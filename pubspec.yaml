@@ -1,7 +1,7 @@
 name: hoptop
 description: "Hoptop - zıpla, tırman, uzaya çık."
 publish_to: 'none'
-version: 1.6.0+21
+version: 1.6.1+22
 
 environment:
   sdk: ^3.11.3
@@ -42,3 +42,4 @@ flutter:
     - assets/game/sfx/
     - assets/game/music/
     - assets/game/alien/
+    - assets/game/badges/

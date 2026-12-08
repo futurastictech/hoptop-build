@@ -170,10 +170,8 @@
   #over { background: radial-gradient(120% 55% at 50% 16%, rgba(98,58,190,.78), rgba(14,9,36,.93) 62%, rgba(7,5,20,.97));
     -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
   #over.dead { background: radial-gradient(120% 55% at 50% 16%, rgba(140,48,112,.72), rgba(20,8,32,.93) 62%, rgba(9,5,20,.97)); }
-  /* 6 Ara (istek): ölünce yüz + başlık üstteki boş alanın dikey ortasında; skor ve düğmeler altta */
-  #over.dead .ov { align-self: stretch; min-height: 100%; margin: 0 auto; }
-  #over.dead #ovFace { margin-top: auto; }
-  #over.dead #overTitle { margin-bottom: auto; padding-bottom: 8px; }
+  /* 8 Ara (istek): yüz + "Düştün!" ile metre, göstergeler ve düğmeler tek blok; blok ekranın dikey ortasında */
+  #over.dead #overTitle { margin-bottom: 10px; }
   .ov { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; margin: auto 0; }
   .screen.on .ov > * { animation: rise .42s cubic-bezier(.2,.8,.2,1) both; }
   .screen.on .ov > :nth-child(2) { animation-delay: .05s; } .screen.on .ov > :nth-child(3) { animation-delay: .1s; }
@@ -420,6 +418,12 @@
   .stChart h3 { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .7; text-align: left; }
   .stChart svg { display: block; width: 100%; height: auto; overflow: visible; }
   .stChart .ce { font-size: 13px; opacity: .65; padding: 18px 4px; }
+  .chSl { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+  .chSl::-webkit-scrollbar { display: none; }
+  .chSl > section { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .chDots { display: flex; justify-content: center; gap: 7px; margin-top: 6px; }
+  .chDots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); transition: background .2s, transform .2s; cursor: pointer; }
+  .chDots i.on { background: var(--gold); transform: scale(1.25); }
   /* düello ekranı */
   .dSub { margin-top: 6px; opacity: .75; font-size: 13px; text-align: center; }
   .dFind { width: 100%; display: flex; gap: 8px; margin-top: 14px; }
@@ -429,6 +433,9 @@
   .dFind .btn { min-width: 0; height: 50px; padding: 0 16px; display: flex; align-items: center; gap: 6px; font-size: 16px;
     box-shadow: inset 0 -4px 0 rgba(150,95,0,.42); }
   .dFind .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .dFee { margin-top: 10px; padding: 7px 14px; border-radius: 999px; background: rgba(255,211,77,.12); border: 1px solid rgba(255,211,77,.35); color: #ffe39a; font-size: 13px; font-weight: 800; text-align: center; }
+  .dFee.poor { background: rgba(255,90,90,.12); border-color: rgba(255,110,110,.4); color: #ffb3b3; }
+  .dRowP.poor em { opacity: .45; }
   .dHead { width: 100%; display: flex; align-items: center; gap: 8px; margin: 18px 2px 8px; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .85; }
   .dHead i { width: 8px; height: 8px; border-radius: 50%; background: #5dff9a; box-shadow: 0 0 8px #5dff9a; }
   .dHead b { margin-left: auto; color: var(--gold); }
@@ -570,6 +577,7 @@
   .dRes .dBig { margin: 6px 0 16px; font-size: 34px; font-weight: 900; line-height: 1.1; text-align: center; color: #fff; overflow-wrap: anywhere; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
   #duelRes.won .dBig { color: var(--gold); }
   #duelRes.final .dBig { font-size: 40px; animation: peerIn .5s cubic-bezier(.3,1.6,.5,1) both; }
+  .dRes .dBig:empty { margin: 0 0 8px; }
   .dBoard { width: 100%; display: flex; flex-direction: column; gap: 10px; }
   .dRow { display: grid; grid-template-columns: 52px minmax(0, 1fr) 34px; grid-template-areas: "f n s" "f d s"; align-items: center; column-gap: 10px; row-gap: 5px;
     padding: 9px 14px 9px 8px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
@@ -584,7 +592,46 @@
     background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); color: rgba(255,255,255,.75); }
   .dDots i.w { background: linear-gradient(180deg,#ffe27a,#ffc23d); color: #3a2600; box-shadow: none; }
   .dDots i.d { background: rgba(127,208,255,.25); }
-  #dResAct.one { grid-template-columns: 1fr; max-width: 200px; }
+  /* 8 Ara (istek): üstte metre · başlık · altın; altta geniş Ana menü, altında Rövanş | Devam et (100 altın) */
+  .dTop { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: -18px 0 4px; }
+  .dRes .dTop .dT { font-size: 22px; letter-spacing: 1.2px; color: #e6dcff; text-align: center; }
+  .dTop span { font-size: 15px; font-weight: 900; white-space: nowrap; }
+  #dResM { text-align: left; color: #fff; } #dResC { text-align: right; color: var(--gold); }
+  #dResAct { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 14px; }
+  #dResAct[hidden] { display: none; }
+  #dResAct .dMenu { grid-column: 1 / -1; }
+  #dResAct .btn { min-width: 0; }
+  #dResAct .btn:disabled { opacity: .38; filter: grayscale(.7); pointer-events: none; }
+  #dResAct .dContB { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; gap: 2px; }
+  #dResAct .dContB small { font-size: 11px; font-weight: 800; opacity: .85; }
+  .dRowP.rej em { background: rgba(255,90,90,.22); color: #ffb3b3; box-shadow: none; }
+  .dRowP.rej.busy em { background: rgba(255,255,255,.12); color: #d8ccff; }
+  .gb { width: 26px; height: 26px; flex: none; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  .dRow .dNick .gb { width: 20px; height: 20px; vertical-align: -4px; margin-right: 5px; }
+  /* Rütbe kartı (Rekorlar) ve rütbe kutlaması */
+  #records .stx { margin-top: 0; padding-top: 4px; }
+  .gCard { width: 100%; margin-top: 12px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 20px; text-align: left;
+    background: linear-gradient(135deg, rgba(255,211,77,.16), rgba(140,90,255,.14)); box-shadow: inset 0 0 0 1.5px rgba(255,211,77,.35); }
+  .gCard img { width: 76px; height: 76px; flex: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+  .gCard div { flex: 1; min-width: 0; }
+  .gCard small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .7; }
+  .gCard b { display: block; font-size: 24px; font-weight: 900; color: var(--gold); line-height: 1.15; }
+  .gCard .gBar { height: 7px; margin-top: 8px; border-radius: 9px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .gCard .gBar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #7fd0ff, #ffd34d); }
+  .gCard em { display: block; margin-top: 5px; font-style: normal; font-size: 12px; font-weight: 700; opacity: .8; }
+  #gradePop { position: absolute; inset: 0; z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+    background: radial-gradient(90% 55% at 50% 42%, rgba(120,70,20,.55), rgba(20,10,48,.96) 62%, rgba(6,4,20,.98)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  #gradePop.on { display: flex; }
+  #gradePop .gpRays { position: absolute; width: 520px; height: 520px; left: 50%; top: 42%; translate: -50% -50%; pointer-events: none; opacity: .55;
+    background: repeating-conic-gradient(from 0deg, rgba(255,226,122,.28) 0 9deg, transparent 9deg 24deg); border-radius: 50%;
+    mask: radial-gradient(circle, #000 18%, transparent 68%); -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); animation: gpSpin 14s linear infinite; }
+  #gradePop img { position: relative; width: 190px; height: 190px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); animation: gpIn .9s cubic-bezier(.25,1.6,.45,1) both; }
+  #gradePop small { position: relative; margin-top: 10px; font-size: 14px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #fff3c2; }
+  #gradePop h2 { position: relative; margin: 4px 0 20px; font-size: 40px; color: var(--gold); text-shadow: 0 4px 14px rgba(0,0,0,.5); animation: gpIn .7s .25s cubic-bezier(.25,1.6,.45,1) both; }
+  #gradePop .btn { position: relative; min-width: 180px; }
+  @keyframes gpIn { from { transform: scale(.2) rotate(-25deg); opacity: 0; } }
+  @keyframes gpSpin { to { rotate: 360deg; } }
+  body.reduced #gradePop img, body.reduced #gradePop h2, body.reduced #gradePop .gpRays { animation: none !important; }
   .dRow b { font-size: 26px; font-weight: 900; text-align: center; color: var(--gold); }
   body.reduced .peer, body.reduced .dRow.champ .dFace, body.reduced #duelRes.final .dBig, body.reduced .dAsk .dBolt, body.reduced .peer.wait small { animation: none !important; }
 
@@ -655,6 +702,12 @@
   .tog.on::after { transform: translateX(22px); }
   .tog.txt { width: auto; min-width: 92px; height: 32px; padding: 0 12px; font-size: 14px; color: var(--ink); background: var(--gold); }
   .tog.txt::after { display: none; }
+  .langSheet { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; background: rgba(5,4,15,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .langSheet.on { display: flex; }
+  .langBox { width: min(300px, 86vw); max-height: 80vh; overflow: auto; display: grid; gap: 6px; padding: 10px; border-radius: 20px; background: #1d1838; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .langBox button { font: inherit; font-weight: 700; font-size: 16px; padding: 12px 14px; border: 0; border-radius: 14px; background: rgba(255,255,255,.08); color: #fff; text-align: left; }
+  .langBox button.sel { background: #ffd34d; color: #2a1a00; }
+  .lnk[hidden] { display: none; }   /* reklam gizlilik düğmesi yalnız UMP gerektirince */
   .lnk { width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.08);
     background: none; color: #fff; font-size: 15.5px; font-weight: 700; text-align: left; transition: transform .08s ease-out; }
   .lnk:last-child { border-bottom: 0; }
@@ -808,6 +861,7 @@
   <div class="screen" id="records">
     <div class="stx">
       <div class="stHead"><img src="icons/m_records.png" alt=""><h2 data-t="records"></h2></div>
+      <div class="gCard" id="gCard"></div>
       <div class="stHero"><img src="icons/m_peak.png" alt=""><div><small data-t="bestHeight"></small><b id="recBest"></b></div></div>
       <div class="stChart" id="recChart"></div>
       <div class="stGrid" id="recGrid"></div>
@@ -838,6 +892,7 @@
     <div class="stx">
       <div class="stHead"><img src="icons/m_duel.png" alt=""><h2 data-t="navDuel"></h2></div>
       <div class="info dSub" data-t="duelAskSub"></div>
+      <div class="dFee" id="dFee"></div>
       <form class="dFind" id="dFind" autocomplete="off"><input type="text" id="dNick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-t="dSend"></span></button></form>
       <div class="dHead"><i></i><span data-t="dOnline"></span><b id="dCount"></b></div>
       <div class="dList" id="dList"></div>
@@ -853,13 +908,15 @@
     </div>
   </div>
 
+  <div id="gradePop" role="dialog" aria-live="polite"><div class="gpRays"></div><img id="gpImg" alt=""><small data-t="gUp"></small><h2 id="gpName"></h2><button class="btn" data-go="gradeok" data-t="gOk"></button></div>
+
   <div class="screen" id="duelRes">
     <div class="ov dRes">
-      <div class="dT" id="dResT"></div>
+      <div class="dTop"><span id="dResM"></span><div class="dT" id="dResT"></div><span id="dResC"></span></div>
       <div class="dBig" id="dResBig"></div>
       <div class="dBoard" id="dBoard"></div>
       <div class="info" id="dResNote"></div>
-      <div class="prow" id="dResAct" hidden><button class="btn ghost" data-go="duelhome" data-t="toMenu"></button><button class="btn" data-go="rematch" data-t="rematch"></button></div>
+      <div id="dResAct" hidden><button class="btn ghost dMenu" data-go="duelhome" data-t="toMenu"></button><button class="btn ghost" data-go="rematch" data-t="rematch"></button><button class="btn dContB" data-go="duelcont"><span data-t="dCont"></span><small id="dContC"></small></button></div>
     </div>
   </div>
 
@@ -868,6 +925,7 @@
     <div class="panel">
       <div class="set"><span data-t="nick"></span> <input type="text" id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
       <div class="set"><span data-t="sound"></span> <button class="tog" id="tSound"></button></div>
+      <div class="set"><span data-t="musicVol"></span> <input type="range" id="mvol" min="0" max="1" step="0.05"></div>
       <div class="set"><span data-t="volume"></span> <input type="range" id="vol" min="0" max="1" step="0.05"></div>
       <div class="set"><span data-t="vibration"></span> <button class="tog" id="tVib"></button></div>
       <div class="set"><span data-t="sensitivity"></span> <input type="range" id="sens" min="0.6" max="2.2" step="0.1"></div>
@@ -877,9 +935,8 @@
     <div class="panel">
       <button class="lnk" data-go="games"><img src="icons/m_games.png" alt=""><span data-t="otherGames"></span><i>›</i></button>
       <button class="lnk" data-go="rate"><img src="icons/m_rate.png" alt=""><span data-t="rateUs"></span><i>›</i></button>
-      <button class="lnk" data-go="support"><img src="icons/m_settings.png" alt=""><span data-t="support"></span><i>›</i></button>
       <button class="lnk" data-go="privacy"><img src="icons/g_pshield.png" alt=""><span data-t="privacy"></span><i>›</i></button>
-      <button class="lnk" data-go="adprivacy" id="adPrivBtn" hidden><img src="icons/g_pshield.png" alt=""><span data-t="adPrivacy"></span><i>›</i></button>
+      <button class="lnk" data-go="adprivacy" id="adPrivBtn" hidden><img src="icons/shield.png" alt=""><span data-t="adPrivacy"></span><i>›</i></button>
     </div>
     <div class="prow one">
       <button class="btn ghost" data-go="resetrec" id="resetBtn" data-t="resetRec"></button>
@@ -908,6 +965,7 @@
   </nav>
 </div></div>
 
+<div id="langSheet" class="langSheet" role="dialog"><div id="langBox" class="langBox"></div></div>
 <script>
 (() => {
 'use strict';
@@ -921,9 +979,25 @@ const S = Object.assign({
   pocket: [], pocketShield: false, unlocked: ['dj'], skins: ['classic'], skin: 'classic', titles: [], ghosts: {},
   st: { dist: 0, bounces: 0, maxCombo: 0, runs: 0, coins: 0, pickups: 0, perfects: 0, types: {} },
   // mağaza uygulamasında ses açık başlar; tarayıcıda kapalı
-  sound: !!window.HoptopApp, vol: 0.6, vib: true, sens: 1.3, lang: 'tr', bigui: false, reduced: false
+  sound: !!window.HoptopApp, vol: 0.6, mvol: 0.6, vib: true, sens: 1.3, lang: 'tr', bigui: false, reduced: false
 }, (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; } })());
-try { if (!localStorage.getItem(SAVE_KEY) && !/^tr/i.test(navigator.language || 'tr')) S.lang = 'en'; } catch {}
+// Codex P1: düello sürerken uygulama kapandıysa düşen katılım ücreti açılışta geri verilir
+if (S.dFee > 0) { S.bank = (S.bank || 0) + S.dFee; S.dFee = 0; try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} }
+// 8 Ara: 10 dil. Kod → [görünen ad, Intl yerel ayarı]. Kayıt yoksa cihaz diline göre seçilir.
+const LANGS = { tr: ['Türkçe', 'tr-TR'], en: ['English', 'en-US'], pt: ['Português (Brasil)', 'pt-BR'], es: ['Español (Latinoamérica)', 'es-419'],
+  ja: ['日本語', 'ja-JP'], id: ['Bahasa Indonesia', 'id-ID'], de: ['Deutsch', 'de-DE'], ko: ['한국어', 'ko-KR'], fr: ['Français', 'fr-FR'], zh: ['繁體中文', 'zh-TW'] };
+function devLang() {
+  const all = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map(x => String(x).toLowerCase());
+  for (const l of all) {
+    if (/^zh/.test(l)) { if (/hant|tw|hk|mo/.test(l)) return 'zh'; continue; }   // sadeleştirilmiş Çince yok: sıradaki tercih
+    const k = l.slice(0, 2); if (k === 'in') return 'id';                         // eski Android Endonezce kodu
+    if (LANGS[k]) return k;
+  }
+  return 'en';
+}
+const LOC = () => (LANGS[S.lang] || LANGS.en)[1];
+try { if (!localStorage.getItem(SAVE_KEY)) S.lang = devLang(); } catch {}
+if (!LANGS[S.lang]) S.lang = 'en';
 if (Array.isArray(S.race)) { S.race1000 = S.race; delete S.race; }     // eski kayıt
 if (!S.st || typeof S.st !== 'object') S.st = { dist: 0, bounces: 0, maxCombo: 0, runs: 0, coins: 0, pickups: 0, perfects: 0, types: {} };
 if (!S.st.types) S.st.types = {};
@@ -936,12 +1010,18 @@ if (typeof S.char !== 'string' || !S.chars.includes(S.char)) S.char = 'top';
 if (typeof S.bank !== 'number' || !isFinite(S.bank) || S.bank < 0) S.bank = Math.max(0, +S.st.coins || 0);      // 1.3.2: kalıcı altın kasası (eski oyunculara toplanan altın hediye)
 if (!S.titles) S.titles = [];
 if (!S.seenT) S.seenT = [];
+if (!(S.mvol >= 0 && S.mvol <= 1)) S.mvol = 0.6;   // 8 Ara: ayrı müzik ses düzeyi
 if (!(S.wn >= 0)) S.wn = 0;                     // 1.3.1: sıradaki dünya
 if (!Array.isArray(S.wun)) S.wun = ['sehir'];   // 8 Ara: açılmış dünyalar (orman 2000, çöl 4000, deniz 8000 altın)
 const ADS = { ready: false, used: false, busy: false, reason: '', left: 0, raf: 0, sim: /[?&]adtest\b/.test(location.search) };   // 8 Ara: ödüllü reklam durumu (reset() erken çağrılır)
 S.pocket = []; S.pocketShield = false;   // 1.3.0: güçler sonraki tura taşınmaz
 S.bigui = false; S.reduced = false;      // 6 Ara (istek): "Az hareket" ve "Büyük arayüz" ayarları kaldırıldı
 if (!Array.isArray(S.hist)) S.hist = [];  // son 10 sonsuz tırmanış (rekor grafiği)
+// 8 Ara (istek): tüm zamanların en yüksek 10 tırmanışı (2. grafik); eski kayıtlardan son 10 + rekorla başlar
+if (!Array.isArray(S.top)) S.top = [...S.hist, (S.best || 0) > Math.max(0, ...S.hist) ? S.best : 0].filter(v => v > 0).sort((a, b) => b - a).slice(0, 10);
+// 3. grafik: "dünyanın zirvesi". İlk değer 25.000-30.000; her açılışta değişir, hiç düşmez, öncekinden en çok 5.000 fazla (istek)
+S.wTop = S.wTop >= 25000 ? S.wTop + 1 + Math.floor(Math.random() * 5000) : 25000 + Math.floor(Math.random() * 5001);
+try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {}
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
 
 /* =====================================================================
@@ -959,7 +1039,7 @@ const TX = {
     ss_pound: 'Dikenleri ez', ss_flick: 'Havada fırla', ss_cling: 'Duvara yapış', ss_echo: 'Şok dalgası',
     ss_heal: '+300 can', ss_pshield: 'Sonraki tura',
     store: 'Mağaza', ch_top: 'Hoptop', ch_damla: 'Damla', ch_jole: 'Jöle', ch_yildiz: 'Yıldız', ch_bulut: 'Pofuduk', ch_cilek: 'Çilek', ch_ahtapot: 'Ahtapot', ch_buz: 'Buzi', ch_kaktus: 'Kaktüs', choose: 'Seç', chosen: 'Seçili', needCoins: '{n} eksik',
-    tapStart: 'Başlamak için dokun', adPrivacy: 'Reklam gizlilik tercihleri', wNeed: '{n} altın daha lazım', wOpen: '{w} açıldı!', rvTitle: 'Bir şans daha!', rvSub: 'Kısa bir reklam izle, <b>{m} m</b>’den kaldığın yerden devam et.', rvWatch: 'Reklam izle, devam et', rvWatchS: 'ÜCRETSİZ · TUR BAŞINA 1 KEZ', rvNo: 'Hayır, teşekkürler', rvFail: 'Reklam şu an hazır değil, birazdan tekrar dene.', rvBack: 'Devam!', tabPlay: 'Oyna', navDuel: 'Düello', dSend: 'Davet et', dOnline: 'Çevrimiçi', dPh: 'Takma ad yaz…', dIn: 'çevrimiçi', dRace: 'Yarış', recent: 'Son 10 tırmanış', recentNone: 'Birkaç tırmanıştan sonra grafiğin burada görünecek.', slingHint: 'Geri çek, bırak: zıpla!', holdHint: 'Basılı tut, bırak: zıpla!', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Yakındaki altınlar hep sana uçar', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %50 uzun sürer, eldekiler de',
+    tapStart: 'Başlamak için dokun', adPrivacy: 'Reklam gizlilik tercihleri', wNeed: '{n} altın daha lazım', wOpen: '{w} açıldı!', rvTitle: 'Bir şans daha!', rvSub: 'Kısa bir reklam izle, <b>{m} m</b>’den kaldığın yerden devam et.', rvWatch: 'Reklam izle, devam et', rvWatchS: 'ÜCRETSİZ · TUR BAŞINA 1 KEZ', rvNo: 'Hayır, teşekkürler', rvFail: 'Reklam şu an hazır değil, birazdan tekrar dene.', rvBack: 'Devam!', tabPlay: 'Oyna', navDuel: 'Düello', dSend: 'Davet et', dOnline: 'Çevrimiçi (Son 10)', dPh: 'Takma ad yaz…', dIn: 'çevrimiçi', dRace: 'Yarış', recent: 'Son 10 tırmanış', recentNone: 'Birkaç tırmanıştan sonra grafiğin burada görünecek.', slingHint: 'Geri çek, bırak: zıpla!', holdHint: 'Basılı tut, bırak: zıpla!', popped: 'Patladın!', u_magnet: 'Uzun kol', u_magnet_d: 'Yakındaki altınlar hep sana uçar', u_cdr: 'Uzun güçler', u_cdr_d: 'Güçler %50 uzun sürer, eldekiler de',
     u_wide: 'Geniş basamak', u_wide_d: 'Platform kenarlarına daha kolay konarsın', saved: 'Kurtarıldın!', glued: 'Yapıştı!',
     mileCoin: '{m} m! +{n} altın', rocketReady: '{m} m! Roket hazır', rocketGo: 'Roket!',
     paused: 'Duraklatıldı', resume: 'Devam', restart: 'Baştan', retire: 'Turu bitir', toMenu: 'Ana menü',
@@ -970,7 +1050,7 @@ const TX = {
     upgTitle: '{m} m ödülü', upgNote: 'Bu tırmanış boyunca kalıcı bir güçlendirme seç.',
     again: 'Tekrar', share: 'Paylaş', saveImg: 'Resmi kaydet', ovSave: 'Kaydet', copied: 'Kopyalandı', back: 'Geri',
     noRec: 'Henüz kayıt yok', today: 'Bugün',
-    sound: 'Ses', volume: 'Ses düzeyi', vibration: 'Titreşim', sensitivity: 'Hassasiyet', language: 'Dil',
+    sound: 'Ses', volume: 'Efekt sesi', musicVol: 'Müzik', vibration: 'Titreşim', sensitivity: 'Hassasiyet', language: 'Dil',
     bigUi: 'Büyük arayüz', reduced: 'Az hareket', skin: 'Görünüm',
     on: 'Açık', off: 'Kapalı', resetRec: 'Rekorları sil', deleted: 'Silindi',
     record: 'Rekor {v}', noRecord: 'Rekor —', hudScore: 'Skor', hudBest: 'Rekor',
@@ -1035,7 +1115,7 @@ const TX = {
     ss_pound: 'Smash spikes', ss_flick: 'Mid-air boost', ss_cling: 'Stick to walls', ss_echo: 'Shockwave',
     ss_heal: '+300 HP', ss_pshield: 'For next run',
     store: 'Store', ch_top: 'Hoptop', ch_damla: 'Droplet', ch_jole: 'Jelly', ch_yildiz: 'Star', ch_bulut: 'Puff', ch_cilek: 'Berry', ch_ahtapot: 'Octo', ch_buz: 'Icy', ch_kaktus: 'Cactus', choose: 'Select', chosen: 'Selected', needCoins: '{n} short',
-    tapStart: 'Tap to start', adPrivacy: 'Ad privacy choices', wNeed: '{n} more coins needed', wOpen: '{w} unlocked!', rvTitle: 'One more chance!', rvSub: 'Watch a short ad and keep going from <b>{m} m</b>.', rvWatch: 'Watch ad, continue', rvWatchS: 'FREE · ONCE PER RUN', rvNo: 'No thanks', rvFail: 'No ad ready right now, try again in a moment.', rvBack: 'Back in!', tabPlay: 'Play', navDuel: 'Duel', dSend: 'Invite', dOnline: 'Online', dPh: 'Type a nickname…', dIn: 'online', dRace: 'Race', recent: 'Last 10 climbs', recentNone: 'Your chart shows up here after a few climbs.', slingHint: 'Pull back, let go: jump!', holdHint: 'Hold, let go: jump!', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Nearby coins always fly to you', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 50% longer, current ones too',
+    tapStart: 'Tap to start', adPrivacy: 'Ad privacy choices', wNeed: '{n} more coins needed', wOpen: '{w} unlocked!', rvTitle: 'One more chance!', rvSub: 'Watch a short ad and keep going from <b>{m} m</b>.', rvWatch: 'Watch ad, continue', rvWatchS: 'FREE · ONCE PER RUN', rvNo: 'No thanks', rvFail: 'No ad ready right now, try again in a moment.', rvBack: 'Back in!', tabPlay: 'Play', navDuel: 'Duel', dSend: 'Invite', dOnline: 'Online (Latest 10)', dPh: 'Type a nickname…', dIn: 'online', dRace: 'Race', recent: 'Last 10 climbs', recentNone: 'Your chart shows up here after a few climbs.', slingHint: 'Pull back, let go: jump!', holdHint: 'Hold, let go: jump!', popped: 'Popped!', u_magnet: 'Long reach', u_magnet_d: 'Nearby coins always fly to you', u_cdr: 'Lasting powers', u_cdr_d: 'Powers last 50% longer, current ones too',
     u_wide: 'Wide steps', u_wide_d: 'Land on platform edges more easily', saved: 'Saved!', glued: 'Stuck!',
     mileCoin: '{m} m! +{n} coins', rocketReady: '{m} m! Rocket ready', rocketGo: 'Rocket!',
     paused: 'Paused', resume: 'Resume', restart: 'Restart', retire: 'End run', toMenu: 'Main menu',
@@ -1046,7 +1126,7 @@ const TX = {
     upgTitle: '{m} m reward', upgNote: 'Pick a permanent boost for this climb.',
     again: 'Again', share: 'Share', saveImg: 'Save image', ovSave: 'Save', copied: 'Copied', back: 'Back',
     noRec: 'No records yet', today: 'Today',
-    sound: 'Sound', volume: 'Volume', vibration: 'Vibration', sensitivity: 'Sensitivity', language: 'Language',
+    sound: 'Sound', volume: 'Effects', musicVol: 'Music', vibration: 'Vibration', sensitivity: 'Sensitivity', language: 'Language',
     bigUi: 'Large UI', reduced: 'Reduced motion', skin: 'Look',
     on: 'On', off: 'Off', resetRec: 'Delete records', deleted: 'Deleted',
     record: 'Best {v}', noRecord: 'Best —', hudScore: 'Score', hudBest: 'Best',
@@ -1099,9 +1179,31 @@ const TX = {
     ptc_x: 'Cactus', ptc_d: 'Mirage', ptc_q: 'Oasis', ptc_i: 'Salt', ptc_j: 'Date syrup', ptc_u: 'Sand cloud', ptc_v: 'Sand chute', ptc_a: 'Scarab', ptc_b: 'Drum', ptc_m: 'Flying carpet',
     ptd_x: 'Sea urchin', ptd_j: 'Jellyfish', ptd_i: 'Slick moss', ptd_u: 'Bubbles', ptd_q: 'Sponge', ptd_d: 'Sea foam', ptd_v: 'Current', ptd_a: 'Anemone', ptd_m: 'Sea turtle', ptd_c: 'Brittle coral', ptd_b: 'Seashell', ptd_p: 'Pufferfish',
     pt_x: 'Spiked', pt_d: 'Vanishing', pt_v: 'Conveyor', pt_s: 'Shop', pt_g: 'Ground', pt_j: 'Honey', pt_u: 'Cloud', pt_q: 'Puddle'
-  }
+  },
+  pt: {"start":"JOGAR","bestHeight":"Maior altura","st_bestScore":"Melhor pontuação","race1000":"Corrida de 1000 m","race2000":"2000 m","endless":"Subida infinita","daily":"Desafio diário · {d}","records":"Recordes","stats":"Estatísticas","settings":"Ajustes","testBuild":"","endlessShort":"Infinito","dailyShort":"Diário","otherGames":"Mais jogos","navGames":"Jogos","rateUs":"Avalie o jogo","privacy":"Privacidade","sureQ":"Tem certeza?","play":"Jogar","bestAt":"Recorde {v}","firstRun":"Sua primeira subida","shopHint":"Toque para comprar. Você tem <b>3 espaços</b> para poderes.","cantAfford":"Faltam {n} moedas","slotFull":"3 poderes equipados","tagPassive":"PASSIVO","tagItem":"ITEM","ss_dj":"+3 pulos no ar","ss_shield":"4 s sem dano","ss_charge":"Segure e voe","ss_dash":"Impulso lateral","ss_pound":"Esmague espinhos","ss_flick":"Impulso no ar","ss_cling":"Grude nas paredes","ss_echo":"Onda de choque","ss_heal":"+300 HP","ss_pshield":"Na próxima partida","store":"Loja","ch_top":"Hoptop","ch_damla":"Gotinha","ch_jole":"Gelatina","ch_yildiz":"Estrelinha","ch_bulut":"Nuvinha","ch_cilek":"Moranguinho","ch_ahtapot":"Polvinho","ch_buz":"Gelinho","ch_kaktus":"Cactinho","choose":"Escolher","chosen":"Escolhido","needCoins":"Faltam {n}","tapStart":"Toque para jogar","adPrivacy":"Privacidade de anúncios","wNeed":"Faltam {n} moedas","wOpen":"{w} desbloqueado!","rvTitle":"Mais uma chance!","rvSub":"Veja um anúncio curto e continue de onde parou: <b>{m} m</b>.","rvWatch":"Ver anúncio e continuar","rvWatchS":"GRÁTIS · UMA VEZ POR PARTIDA","rvNo":"Não, valeu","rvFail":"Nenhum anúncio disponível agora. Tente daqui a pouco.","rvBack":"De volta ao jogo!","tabPlay":"Jogar","navDuel":"Duelo","dSend":"Convidar","dOnline":"Online (últimos 10)","dPh":"Digite um apelido…","dIn":"online","dRace":"Corrida","recent":"Últimas 10 subidas","recentNone":"Seu gráfico aparece aqui depois de algumas subidas.","slingHint":"Puxe e solte: pule!","holdHint":"Segure e solte: pule!","popped":"Estourou!","u_magnet":"Alcance maior","u_magnet_d":"Moedas próximas sempre voam até você","u_cdr":"Poderes duradouros","u_cdr_d":"Os poderes duram 50% mais, inclusive os atuais","u_wide":"Passos largos","u_wide_d":"Pouse nas bordas das plataformas com mais facilidade","saved":"Salvo!","glued":"Grudou!","mileCoin":"{m} m! +{n} moedas","rocketReady":"{m} m! Foguete pronto","rocketGo":"Foguete!","paused":"Pausado","resume":"Continuar","restart":"Reiniciar","retire":"Encerrar","toMenu":"Menu principal","quitQ":"Sair desta partida?","quitNote":"Não vai contar como recorde, mas você mantém suas moedas.","no":"Cancelar","yesQuit":"Sair","shop":"Loja","leaveShop":"Continuar","coins":"● {n} moedas","buy":"Comprar","owned":"Equipado","full":"Sem espaço","bought":"Comprado","pocketQ":"Guardar para a próxima partida?","pocketNote2":"Leve até 3 poderes à sua escolha para a próxima subida.","retireOk":"Encerrar e guardar","never":"Cancelar","upgTitle":"Prêmio de {m} m","upgNote":"Escolha um bônus que dura até o fim desta subida.","again":"De novo","share":"Compartilhar","saveImg":"Salvar imagem","ovSave":"Salvar","copied":"Copiado","back":"Voltar","noRec":"Sem recordes ainda","today":"Hoje","sound":"Som","volume":"Efeitos","musicVol":"Música","vibration":"Vibração","sensitivity":"Sensibilidade","language":"Idioma","bigUi":"Interface grande","reduced":"Menos movimento","skin":"Visual","on":"Sim","off":"Não","resetRec":"Apagar recordes","deleted":"Apagado","record":"Recorde {v}","noRecord":"Recorde —","hudScore":"Pontos","hudBest":"Recorde","hint":"Deslize para os lados · toque antes de pousar: pulo perfeito · deslize para baixo: mergulho","fell":"Você caiu!","dead":"Sem HP!","summit":"No topo! 🎉","retired":"Partida encerrada","newRec":"Novo recorde!","rankN":"Você está em #{n}","left":"Faltam {m} m","ovCombo":"Combo","ovPerfect":"Perfeitos","ovRec":"Recorde {v}","ovGoal":"Meta {m} m","stHeight":"Altura","stBest":"Recorde","stScore":"Pontos","stTime":"Tempo","stCombo":"Maior combo","stPerfect":"Pulos perfeitos","combo":"Combo ×{n}","mult":" · pontos ×{m}","milestone":"{m} m!","comboMs":"Combo {n}!","hurt":"-{n}","perfect":"Perfeito!","perfectN":"Perfeito ×{n}","near":"Por pouco! +15","blocked":"Bloqueado","aliens":"Zona alienígena! Cuidado","zapped":"Eletrocutado!","grabbed":"Capturado! Mexa de um lado para o outro","freed":"Livre!","pocketMenu":"No seu bolso: {s}","pocketShieldMenu":"Você começa com um escudo","shareText":"Fiz {v} no Hoptop! Experimente:","nick":"Apelido","duelVs":"Corrida","duelWait":"Aguardando…","duelAsk":"{n} quer disputar uma corrida com você!","duelAskSub":"Melhor de 3 · quem chegar a 1000 m primeiro vence a rodada","duelYes":"Aceitar","duelNo":"Não","duelDeclined":"{n} não quer jogar agora","duelBusy":"{n} está ocupado agora","duelUnreach":"Não foi possível contatar o outro jogador","duelVsT":"Corrida com {n}","duelStarting":"Prepare-se!","duelRound":"Rodada {n}","duelYouWon":"Você venceu!","duelWonBy":"{n} venceu!","duelDraw":"Empate","duelNext":"Próxima rodada em {s} s","duelOppPlaying":"{n} ainda está jogando · {m} m","duelChamp":"Fim da corrida","duelLost":"Conexão perdida","duelLock":"{n} escolheu um mundo que você ainda não desbloqueou","duelLeft":"{n} saiu da corrida","rematch":"Revanche","you":"Você","ghost":"fantasma","newPlat":"Novo: {s}","w_sehir":"Cidade","w_orman":"Floresta","w_col":"Deserto","w_deniz":"Mar","newSkin":"Novo visual: {s}","newTitle":"Título: {s}","st_time":"Tempo de jogo","gTitle":"Nossos outros jogos","statsShare":"Minhas estatísticas no Hoptop: {t} de jogo, {m} m de subida!","st_dist":"Altura total acumulada","st_bounces":"Total de pulos","st_maxCombo":"Maior combo","st_runs":"Partidas jogadas","st_coins":"Moedas coletadas","st_pickups":"Itens coletados","st_perfects":"Pulos perfeitos","st_fav":"Plataforma favorita","st_titles":"Títulos","sk_dj":"Pulo duplo","sk_dj_d":"Toque no ar para pular de novo (3 usos)","sk_shield":"Escudo","sk_shield_d":"Sem dano por 4 s (recarga de 20 s)","sk_charge":"Superpulo","sk_charge_d":"Segure para carregar e solte para um superpulo (12 s)","sk_dash":"Arrancada","sk_dash_d":"Dê um impulso lateral na direção em que está virado (4 s)","sk_pound":"Impacto","sk_pound_d":"Bata com força no chão, destrua espinhos e pule alto (10 s)","sk_flick":"Impulso aéreo","sk_flick_d":"Ganhe um impulso para cima no ar (8 s)","sk_cling":"Aderência","sk_cling_d":"Passivo: grude nas paredes por um instante e salte delas","sk_echo":"Pulo eco","sk_echo_d":"Passivo: a cada 5 pulos, uma onda de choque destrói espinhos e atrai moedas","pw_ring":"Boia salva-vidas","pw_ring_s":"1 resgate","pw_ring_d":"Joga você de volta para cima uma vez ao cair da tela.","pw_glue":"Cola","pw_glue_s":"5 salvamentos","pw_glue_d":"Se errar uma plataforma por pouco, você gruda na borda.","pw_shield":"Escudo","pw_shield_s":"2 impactos","pw_shield_d":"Protege contra dois impactos de espinhos, ferroadas ou peixes.","pw_spring":"Supermola","pw_spring_s":"8 pulos ×1.5","pw_spring_d":"Pule uma vez e meia mais alto por 8 pulos.","pw_magnet":"Ímã","pw_magnet_s":"250 m de atração","pw_magnet_d":"Moedas distantes voam até você durante 250 m.","pw_feather":"Pena","pw_feather_s":"8 s de queda lenta","pw_feather_d":"Desça devagar. Só é usada durante a queda.","pw_echo":"Eco","pw_echo_s":"6 ondas","pw_echo_d":"A cada 3 pousos em novas alturas, uma onda destrói espinhos, coleta moedas e reforça o pulo.","pw_frost":"Relógio de gelo","pw_frost_s":"10 s de lentidão","pw_frost_d":"Plataformas móveis e peixes ficam em câmera lenta por 10 s. Você mantém sua velocidade.","pw_luck":"Centro da sorte","pw_luck_s":"5 acertos","pw_luck_d":"Pouse bem no centro de uma plataforma em uma nova altura e ganhe +3 moedas.","pw_crys":"Cristal","pw_crys_s":"4 salvamentos","pw_crys_d":"Tábuas frágeis, vidros e bolhas viram cristal resistente quando você pousa.","bullseye":"Na mosca! +{n}","crysOn":"Cristal!","tele":"Teletransporte!","whoosh":"Vuuush!","pw_heal":"Poção de vida","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"Supermola!","i_ring":"Boia salva-vidas!","i_glue":"Cola!","g_heal":"Poção de vida","g_heal_d":"+300 HP","g_pshield":"Escudo de bolso","g_pshield_d":"Comece a próxima subida com um escudo","passive":"PASSIVO","i_heart":"+{n} HP","i_shield":"Escudo!","i_crystal":"+1 pulo duplo","i_feather":"Queda lenta!","i_magnet":"Ímã!","i_mult":"Pontos ×{n}!","i_freeze":"Tempo congelado!","i_extender":"Plataformas largas!","i_lucky":"Moeda da sorte!","u_bounce":"Molas potentes","u_bounce_d":"Todos os pulos 20% mais altos","u_coin":"Chuva de moedas","u_coin_d":"Cada moeda vale o dobro","skin_classic":"Clássico","skin_mint":"Menta","skin_rose":"Rosa","skin_nebula":"Nebulosa","skin_gold":"Dourado","title1":"Explorador de telhados","title2":"Caçador de nuvens","title3":"Viajante orbital","title4":"Poeira estelar","title5":"Saltador planetário","pt_n":"Pedra","pt_b":"Impulso","pt_c":"Frágil","pt_m":"Móvel","pt_p":"Mola","pt_i":"Gelo","pt_a":"Ímã","ptc_x":"Cacto","ptc_d":"Miragem","ptc_q":"Oásis","ptc_i":"Sal","ptc_j":"Xarope de tâmaras","ptc_u":"Nuvem de areia","ptc_v":"Tobogã de areia","ptc_a":"Escaravelho","ptc_b":"Tambor","ptc_m":"Tapete voador","ptd_x":"Ouriço-do-mar","ptd_j":"Água-viva","ptd_i":"Musgo escorregadio","ptd_u":"Bolhas","ptd_q":"Esponja","ptd_d":"Espuma do mar","ptd_v":"Correnteza","ptd_a":"Anêmona","ptd_m":"Tartaruga marinha","ptd_c":"Coral frágil","ptd_b":"Concha","ptd_p":"Baiacu","pt_x":"Espinhos","pt_d":"Desaparece","pt_v":"Esteira","pt_s":"Loja","pt_g":"Chão","pt_j":"Mel","pt_u":"Nuvem","pt_q":"Poça"},
+  es: {"start":"JUGAR","bestHeight":"Mayor altura","st_bestScore":"Mejor puntuación","race1000":"Carrera de 1000 m","race2000":"2000 m","endless":"Ascenso infinito","daily":"Reto diario · {d}","records":"Récords","stats":"Estadísticas","settings":"Ajustes","testBuild":"","endlessShort":"Infinito","dailyShort":"Reto diario","otherGames":"Más juegos","navGames":"Juegos","rateUs":"Califícanos","privacy":"Privacidad","sureQ":"¿Estás seguro?","play":"Jugar","bestAt":"Récord {v}","firstRun":"Tu primer ascenso","shopHint":"Toca para comprar. Tienes <b>3 espacios</b> para poderes.","cantAfford":"Te faltan {n} monedas","slotFull":"3 poderes equipados","tagPassive":"PASIVO","tagItem":"OBJETO","ss_dj":"+3 saltos en el aire","ss_shield":"4 s sin daño","ss_charge":"Mantén y vuela","ss_dash":"Impulso lateral","ss_pound":"Aplasta pinchos","ss_flick":"Impulso aéreo","ss_cling":"Pégate a las paredes","ss_echo":"Onda de choque","ss_heal":"+300 HP","ss_pshield":"Para la próxima partida","store":"Tienda","ch_top":"Hoptop","ch_damla":"Gotita","ch_jole":"Gelatín","ch_yildiz":"Estrellita","ch_bulut":"Nubecita","ch_cilek":"Fresita","ch_ahtapot":"Pulpito","ch_buz":"Hielito","ch_kaktus":"Cactito","choose":"Elegir","chosen":"Elegido","needCoins":"Faltan {n}","tapStart":"Toca para jugar","adPrivacy":"Privacidad de anuncios","wNeed":"Te faltan {n} monedas","wOpen":"¡{w} desbloqueado!","rvTitle":"¡Una oportunidad más!","rvSub":"Mira un anuncio corto y continúa desde los <b>{m} m</b>.","rvWatch":"Ver anuncio y seguir","rvWatchS":"GRATIS · UNA VEZ POR PARTIDA","rvNo":"No, gracias","rvFail":"No hay anuncios disponibles. Inténtalo en un momento.","rvBack":"¡De vuelta al juego!","tabPlay":"Jugar","navDuel":"Duelo","dSend":"Invitar","dOnline":"En línea (últimos 10)","dPh":"Escribe un apodo…","dIn":"en línea","dRace":"Carrera","recent":"Últimos 10 ascensos","recentNone":"Tu gráfica aparecerá aquí después de algunas partidas.","slingHint":"¡Jala, suelta y salta!","holdHint":"¡Mantén, suelta y salta!","popped":"¡Reventaste!","u_magnet":"Mayor alcance","u_magnet_d":"Las monedas cercanas siempre vuelan hacia ti","u_cdr":"Poderes duraderos","u_cdr_d":"Los poderes duran un 50% más, incluso los actuales","u_wide":"Pasos amplios","u_wide_d":"Aterriza en los bordes de las plataformas con más facilidad","saved":"¡A salvo!","glued":"¡Pegado!","mileCoin":"¡{m} m! +{n} monedas","rocketReady":"¡{m} m! Cohete listo","rocketGo":"¡Cohete!","paused":"En pausa","resume":"Continuar","restart":"Reiniciar","retire":"Terminar","toMenu":"Menú principal","quitQ":"¿Salir de esta partida?","quitNote":"No contará como récord, pero conservarás tus monedas.","no":"Cancelar","yesQuit":"Salir","shop":"Tienda","leaveShop":"Seguir","coins":"● {n} monedas","buy":"Comprar","owned":"Equipado","full":"Sin espacio","bought":"Comprado","pocketQ":"¿Guardar para la próxima partida?","pocketNote2":"Elige hasta 3 poderes para llevar a tu próximo ascenso.","retireOk":"Terminar y guardar","never":"Cancelar","upgTitle":"Premio de {m} m","upgNote":"Elige una mejora que dure todo este ascenso.","again":"Otra vez","share":"Compartir","saveImg":"Guardar imagen","ovSave":"Guardar","copied":"Copiado","back":"Volver","noRec":"Aún no hay récords","today":"Hoy","sound":"Sonido","volume":"Efectos","musicVol":"Música","vibration":"Vibración","sensitivity":"Sensibilidad","language":"Idioma","bigUi":"Interfaz grande","reduced":"Menos movimiento","skin":"Estilo","on":"Sí","off":"No","resetRec":"Borrar récords","deleted":"Borrado","record":"Récord {v}","noRecord":"Récord —","hudScore":"Puntos","hudBest":"Récord","hint":"Desliza a los lados · toca justo antes de aterrizar: rebote perfecto · desliza hacia abajo: caída en picada","fell":"¡Te caíste!","dead":"¡Sin HP!","summit":"¡En la cima! 🎉","retired":"Partida terminada","newRec":"¡Nuevo récord!","rankN":"Estás en el puesto #{n}","left":"Faltan {m} m","ovCombo":"Combo","ovPerfect":"Perfectos","ovRec":"Récord {v}","ovGoal":"Meta {m} m","stHeight":"Altura","stBest":"Récord","stScore":"Puntos","stTime":"Tiempo","stCombo":"Mayor combo","stPerfect":"Rebotes perfectos","combo":"Combo ×{n}","mult":" · puntos ×{m}","milestone":"¡{m} m!","comboMs":"¡Combo {n}!","hurt":"-{n}","perfect":"¡Perfecto!","perfectN":"Perfecto ×{n}","near":"¡Por poco! +15","blocked":"Bloqueado","aliens":"¡Zona alienígena! Cuidado","zapped":"¡Electrocutado!","grabbed":"¡Atrapado! Muévete de lado a lado","freed":"¡Libre!","pocketMenu":"En tu bolsillo: {s}","pocketShieldMenu":"Empiezas con un escudo","shareText":"¡Conseguí {v} en Hoptop! Pruébalo:","nick":"Apodo","duelVs":"Carrera","duelWait":"Esperando…","duelAsk":"¡{n} quiere competir contigo!","duelAskSub":"Al mejor de 3 · quien llegue primero a 1000 m gana la ronda","duelYes":"Aceptar","duelNo":"No","duelDeclined":"{n} no quiere jugar ahora","duelBusy":"{n} está ocupado ahora","duelUnreach":"No se pudo contactar al otro jugador","duelVsT":"Carrera con {n}","duelStarting":"¡Prepárate!","duelRound":"Ronda {n}","duelYouWon":"¡Ganaste!","duelWonBy":"¡{n} ganó!","duelDraw":"Empate","duelNext":"Siguiente ronda en {s} s","duelOppPlaying":"{n} sigue jugando · {m} m","duelChamp":"Fin de la carrera","duelLost":"Conexión perdida","duelLock":"{n} eligió un mundo que aún no has desbloqueado","duelLeft":"{n} abandonó la carrera","rematch":"Revancha","you":"Tú","ghost":"fantasma","newPlat":"Nuevo: {s}","w_sehir":"Ciudad","w_orman":"Bosque","w_col":"Desierto","w_deniz":"Mar","newSkin":"Nuevo estilo: {s}","newTitle":"Título: {s}","st_time":"Tiempo de juego","gTitle":"Nuestros otros juegos","statsShare":"¡Mis estadísticas de Hoptop: {t} de juego y {m} m de ascenso!","st_dist":"Ascenso total","st_bounces":"Rebotes totales","st_maxCombo":"Mayor combo","st_runs":"Partidas jugadas","st_coins":"Monedas recogidas","st_pickups":"Objetos recogidos","st_perfects":"Rebotes perfectos","st_fav":"Plataforma favorita","st_titles":"Títulos","sk_dj":"Doble salto","sk_dj_d":"Toca en el aire para volver a saltar (3 usos)","sk_shield":"Escudo","sk_shield_d":"Sin daño durante 4 s (recarga de 20 s)","sk_charge":"Salto cargado","sk_charge_d":"Mantén para cargar y suelta para dar un supersalto (12 s)","sk_dash":"Acelerón","sk_dash_d":"Impúlsate hacia el lado al que miras (4 s)","sk_pound":"Golpe al suelo","sk_pound_d":"Golpea el suelo, destruye pinchos y rebota más alto (10 s)","sk_flick":"Impulso aéreo","sk_flick_d":"Impúlsate hacia arriba en pleno vuelo (8 s)","sk_cling":"Adherencia","sk_cling_d":"Pasivo: pégate a las paredes un instante y rebota desde ellas","sk_echo":"Rebote eco","sk_echo_d":"Pasivo: cada 5 rebotes, una onda de choque destruye pinchos y atrae monedas","pw_ring":"Salvavidas","pw_ring_s":"1 rescate","pw_ring_d":"Te impulsa hacia arriba una vez si caes fuera de la pantalla.","pw_glue":"Pegamento","pw_glue_s":"5 agarres","pw_glue_d":"Si fallas una plataforma por poco, te pegas a su borde.","pw_shield":"Escudo","pw_shield_s":"2 golpes","pw_shield_d":"Absorbe dos golpes de pinchos, picaduras o peces.","pw_spring":"Superresorte","pw_spring_s":"8 saltos ×1.5","pw_spring_d":"Salta una vez y media más alto durante 8 saltos.","pw_magnet":"Imán","pw_magnet_s":"250 m de atracción","pw_magnet_d":"Las monedas lejanas vuelan hacia ti durante 250 m.","pw_feather":"Pluma","pw_feather_s":"8 s de caída lenta","pw_feather_d":"Desciende lentamente. Solo se usa mientras caes.","pw_echo":"Eco","pw_echo_s":"6 ondas","pw_echo_d":"Cada 3 aterrizajes en nuevas alturas, una onda elimina pinchos, recoge monedas y potencia ese salto.","pw_frost":"Reloj helado","pw_frost_s":"10 s de lentitud","pw_frost_d":"Las plataformas móviles y los peces van en cámara lenta durante 10 s. Tú mantienes tu velocidad.","pw_luck":"Centro de la suerte","pw_luck_s":"5 aciertos","pw_luck_d":"Aterriza justo en el centro de una plataforma a una nueva altura y gana +3 monedas.","pw_crys":"Cristal","pw_crys_s":"4 rescates","pw_crys_d":"Las tablas frágiles, el vidrio y las burbujas se convierten en cristal resistente al aterrizar.","bullseye":"¡En el blanco! +{n}","crysOn":"¡Cristal!","tele":"¡Teletransporte!","whoosh":"¡Fiuuu!","pw_heal":"Poción de vida","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"¡Superresorte!","i_ring":"¡Salvavidas!","i_glue":"¡Pegamento!","g_heal":"Poción de vida","g_heal_d":"+300 HP","g_pshield":"Escudo de bolsillo","g_pshield_d":"Empieza tu próximo ascenso con un escudo","passive":"PASIVO","i_heart":"+{n} HP","i_shield":"¡Escudo!","i_crystal":"+1 doble salto","i_feather":"¡Caída lenta!","i_magnet":"¡Imán!","i_mult":"¡Puntos ×{n}!","i_freeze":"¡Tiempo congelado!","i_extender":"¡Plataformas anchas!","i_lucky":"¡Moneda de la suerte!","u_bounce":"Resortes potentes","u_bounce_d":"Todos los saltos un 20% más altos","u_coin":"Lluvia de monedas","u_coin_d":"Cada moneda vale el doble","skin_classic":"Clásico","skin_mint":"Menta","skin_rose":"Rosa","skin_nebula":"Nebulosa","skin_gold":"Dorado","title1":"Explorador de azoteas","title2":"Cazador de nubes","title3":"Viajero orbital","title4":"Polvo estelar","title5":"Saltador planetario","pt_n":"Piedra","pt_b":"Impulsor","pt_c":"Frágil","pt_m":"Móvil","pt_p":"Resorte","pt_i":"Hielo","pt_a":"Imán","ptc_x":"Cactus","ptc_d":"Espejismo","ptc_q":"Oasis","ptc_i":"Sal","ptc_j":"Miel de dátiles","ptc_u":"Nube de arena","ptc_v":"Tobogán de arena","ptc_a":"Escarabajo","ptc_b":"Tambor","ptc_m":"Alfombra voladora","ptd_x":"Erizo de mar","ptd_j":"Medusa","ptd_i":"Musgo resbaloso","ptd_u":"Burbujas","ptd_q":"Esponja","ptd_d":"Espuma marina","ptd_v":"Corriente","ptd_a":"Anémona","ptd_m":"Tortuga marina","ptd_c":"Coral frágil","ptd_b":"Concha","ptd_p":"Pez globo","pt_x":"Pinchos","pt_d":"Desaparece","pt_v":"Cinta móvil","pt_s":"Tienda","pt_g":"Suelo","pt_j":"Miel","pt_u":"Nube","pt_q":"Charco"},
+  ja: {"start":"スタート","bestHeight":"最高到達点","st_bestScore":"最高スコア","race1000":"1000 m レース","race2000":"2000 m","endless":"無限ジャンプ","daily":"デイリー · {d}","records":"記録","stats":"成績","settings":"設定","testBuild":"","endlessShort":"無限","dailyShort":"デイリー","otherGames":"他のゲーム","navGames":"ゲーム","rateUs":"評価する","privacy":"プライバシー","sureQ":"本当にいい？","play":"プレイ","bestAt":"最高 {v}","firstRun":"初めてのジャンプ","shopHint":"タップで購入。スキルは<b>3枠</b>まで装備できるよ。","cantAfford":"あと{n}コイン必要","slotFull":"3枠装備済み","tagPassive":"常時発動","tagItem":"アイテム","ss_dj":"空中ジャンプ+3回","ss_shield":"4 s 無敵","ss_charge":"長押しで大ジャンプ","ss_dash":"横ダッシュ","ss_pound":"トゲを破壊","ss_flick":"空中ブースト","ss_cling":"壁にくっつく","ss_echo":"衝撃波","ss_heal":"+300 HP","ss_pshield":"次のプレイ用","store":"ストア","ch_top":"Hoptop","ch_damla":"しずく","ch_jole":"ぷるるん","ch_yildiz":"おほし","ch_bulut":"もくもく","ch_cilek":"いちご","ch_ahtapot":"たこまる","ch_buz":"ひえひえ","ch_kaktus":"サボちゃん","choose":"選ぶ","chosen":"選択中","needCoins":"あと{n}","tapStart":"タップで開始","adPrivacy":"広告のプライバシー設定","wNeed":"あと{n}コイン必要","wOpen":"{w}解放！","rvTitle":"もう一度チャンス！","rvSub":"短い広告を見て<b>{m} m</b>から再開しよう！","rvWatch":"広告を見て続ける","rvWatchS":"無料 · 1プレイ1回","rvNo":"やめておく","rvFail":"今は広告を表示できません。少し待ってから再試行してね。","rvBack":"復活！","tabPlay":"プレイ","navDuel":"対戦","dSend":"招待","dOnline":"オンライン（最新10人）","dPh":"ニックネームを入力…","dIn":"オンライン","dRace":"レース","recent":"直近10回の記録","recentNone":"何回かプレイすると、ここにグラフが表示されるよ。","slingHint":"引っ張って離すとジャンプ！","holdHint":"長押しして離すとジャンプ！","popped":"パーン！","u_magnet":"広範囲マグネット","u_magnet_d":"近くのコインをいつでも引き寄せる","u_cdr":"パワー長持ち","u_cdr_d":"発動中のものも含め、パワーの持続時間が50%アップ","u_wide":"着地上手","u_wide_d":"足場の端にも着地しやすくなる","saved":"助かった！","glued":"くっついた！","mileCoin":"{m} m！ +{n}コイン","rocketReady":"{m} m！ ロケット準備OK","rocketGo":"ロケット！","paused":"一時停止","resume":"再開","restart":"やり直す","retire":"終了","toMenu":"メインメニュー","quitQ":"プレイを終了する？","quitNote":"記録には残らないけど、コインはそのままだよ。","no":"キャンセル","yesQuit":"終了する","shop":"ショップ","leaveShop":"続ける","coins":"● {n}コイン","buy":"購入","owned":"装備中","full":"空きなし","bought":"購入済み","pocketQ":"次のプレイに持ち越す？","pocketNote2":"好きなスキルを最大3つ、次のプレイに持っていけるよ。","retireOk":"終了して保存","never":"キャンセル","upgTitle":"{m} m 到達報酬","upgNote":"今回のプレイ中ずっと続く強化を1つ選ぼう。","again":"もう一回","share":"シェア","saveImg":"画像を保存","ovSave":"保存","copied":"コピー完了","back":"戻る","noRec":"まだ記録がないよ","today":"今日","sound":"サウンド","volume":"効果音","musicVol":"音楽","vibration":"振動","sensitivity":"感度","language":"言語","bigUi":"UI拡大","reduced":"動きを抑える","skin":"テーマ","on":"オン","off":"オフ","resetRec":"記録を削除","deleted":"削除済み","record":"最高 {v}","noRecord":"最高 —","hudScore":"スコア","hudBest":"最高","hint":"左右にスライド · 着地直前にタップでパーフェクトジャンプ · 下にフリックで急降下","fell":"落ちちゃった！","dead":"HP切れ！","summit":"頂上到達！ 🎉","retired":"プレイ終了","newRec":"新記録！","rankN":"あなたは#{n}位","left":"あと{m} m","ovCombo":"コンボ","ovPerfect":"パーフェクト","ovRec":"最高 {v}","ovGoal":"目標 {m} m","stHeight":"高さ","stBest":"最高","stScore":"スコア","stTime":"タイム","stCombo":"最大コンボ","stPerfect":"パーフェクトジャンプ","combo":"コンボ ×{n}","mult":" · スコア ×{m}","milestone":"{m} m！","comboMs":"{n}コンボ！","hurt":"-{n}","perfect":"パーフェクト！","perfectN":"パーフェクト ×{n}","near":"ギリギリ！ +15","blocked":"ガード！","aliens":"宇宙人エリア！ 気をつけて","zapped":"ビリビリ！","grabbed":"捕まった！ 左右に動かして","freed":"脱出成功！","pocketMenu":"持ち越し：{s}","pocketShieldMenu":"シールドを装備してスタート","shareText":"Hoptopで{v}を達成！ 君も挑戦してみて：","nick":"ニックネーム","duelVs":"レース","duelWait":"待機中…","duelAsk":"{n}から対戦のお誘い！","duelAskSub":"2本先取 · 先に1000 mに到達した方が1勝","duelYes":"対戦する","duelNo":"断る","duelDeclined":"{n}は今プレイできないみたい","duelBusy":"{n}はただいま取り込み中","duelUnreach":"相手に接続できませんでした","duelVsT":"{n}と対戦","duelStarting":"準備して！","duelRound":"第{n}戦","duelYouWon":"勝利！","duelWonBy":"{n}の勝利！","duelDraw":"引き分け","duelNext":"次の対戦まで{s} s","duelOppPlaying":"{n}はプレイ中 · {m} m","duelChamp":"対戦終了","duelLost":"接続が切れました","duelLock":"{n}が未解放のワールドを選んだよ","duelLeft":"{n}が対戦から退出しました","rematch":"再戦","you":"あなた","ghost":"ゴースト","newPlat":"新登場：{s}","w_sehir":"街","w_orman":"森","w_col":"砂漠","w_deniz":"海","newSkin":"新テーマ：{s}","newTitle":"称号：{s}","st_time":"プレイ時間","gTitle":"おすすめのゲーム","statsShare":"Hoptopのプレイ記録：プレイ時間{t}、合計{m} mも登ったよ！","st_dist":"合計到達距離","st_bounces":"総ジャンプ数","st_maxCombo":"最大コンボ","st_runs":"プレイ回数","st_coins":"獲得コイン数","st_pickups":"獲得アイテム数","st_perfects":"パーフェクトジャンプ","st_fav":"お気に入りの足場","st_titles":"称号","sk_dj":"二段ジャンプ","sk_dj_d":"空中でタップするともう一度ジャンプ（3回まで）","sk_shield":"シールド","sk_shield_d":"4 s ダメージ無効（再使用まで20 s）","sk_charge":"チャージジャンプ","sk_charge_d":"長押しでパワーをため、離すと大ジャンプ（12 s）","sk_dash":"ダッシュ","sk_dash_d":"向いている方向へ横ダッシュ（4 s）","sk_pound":"急降下アタック","sk_pound_d":"急降下してトゲを破壊し、高く跳ね返る（10 s）","sk_flick":"空中ブースト","sk_flick_d":"空中からさらに上へ飛び上がる（8 s）","sk_cling":"壁ジャンプ","sk_cling_d":"常時発動：壁に少しくっついてから跳ね返る","sk_echo":"エコージャンプ","sk_echo_d":"常時発動：5回ジャンプするごとに衝撃波でトゲを破壊し、コインを引き寄せる","pw_ring":"浮き輪","pw_ring_s":"1回救助","pw_ring_d":"画面外に落ちたとき、1回だけ上に跳ね返してくれる。","pw_glue":"接着剤","pw_glue_s":"5回キャッチ","pw_glue_d":"足場から少し外れても、端にくっついて助かるよ。","pw_shield":"シールド","pw_shield_s":"2回ガード","pw_shield_d":"トゲや刺し攻撃、魚との衝突を2回防ぐ。","pw_spring":"スーパーバネ","pw_spring_s":"8回ジャンプ ×1.5","pw_spring_d":"8回のジャンプが1.5倍の高さになる。","pw_magnet":"マグネット","pw_magnet_s":"250 m 持続","pw_magnet_d":"250 mの間、遠くのコインも引き寄せる。","pw_feather":"羽根","pw_feather_s":"8 s ゆっくり落下","pw_feather_d":"ふんわりゆっくり落下する。落下中だけ効果時間を消費する。","pw_echo":"エコー","pw_echo_s":"衝撃波6回","pw_echo_d":"新しい高さへの着地3回ごとに衝撃波を放ち、トゲを破壊してコインを集め、ジャンプを強化する。","pw_frost":"氷の時計","pw_frost_s":"10 s スロー","pw_frost_d":"10 sの間、動く足場や魚がスローになる。自分の速さはそのまま。","pw_luck":"ラッキー着地","pw_luck_s":"5回ど真ん中","pw_luck_d":"新しい高さの足場のど真ん中に着地すると+3コイン。","pw_crys":"クリスタル","pw_crys_s":"4回救助","pw_crys_d":"壊れやすい板やガラス、泡が着地した瞬間に丈夫なクリスタルに変わる。","bullseye":"ど真ん中！ +{n}","crysOn":"クリスタル！","tele":"ワープ！","whoosh":"ビューン！","pw_heal":"回復ポーション","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"スーパーバネ！","i_ring":"浮き輪！","i_glue":"接着剤！","g_heal":"回復ポーション","g_heal_d":"+300 HP","g_pshield":"持ち越しシールド","g_pshield_d":"次のプレイをシールド付きでスタート","passive":"常時発動","i_heart":"+{n} HP","i_shield":"シールド！","i_crystal":"二段ジャンプ+1回","i_feather":"ふんわり落下！","i_magnet":"マグネット！","i_mult":"スコア ×{n}！","i_freeze":"時間停止！","i_extender":"足場拡大！","i_lucky":"ラッキーコイン！","u_bounce":"強力バネ","u_bounce_d":"すべてのジャンプの高さが20%アップ","u_coin":"コインの雨","u_coin_d":"コインの獲得数が2倍になる","skin_classic":"クラシック","skin_mint":"ミント","skin_rose":"ローズ","skin_nebula":"星雲","skin_gold":"ゴールド","title1":"屋上探検家","title2":"雲のハンター","title3":"軌道の旅人","title4":"星くず","title5":"惑星ジャンパー","pt_n":"石","pt_b":"ブースター","pt_c":"壊れる足場","pt_m":"動く足場","pt_p":"バネ","pt_i":"氷","pt_a":"磁石","ptc_x":"サボテン","ptc_d":"蜃気楼","ptc_q":"オアシス","ptc_i":"塩","ptc_j":"デーツシロップ","ptc_u":"砂雲","ptc_v":"砂の滑り台","ptc_a":"スカラベ","ptc_b":"太鼓","ptc_m":"空飛ぶじゅうたん","ptd_x":"ウニ","ptd_j":"クラゲ","ptd_i":"滑るコケ","ptd_u":"泡","ptd_q":"スポンジ","ptd_d":"海の泡","ptd_v":"海流","ptd_a":"イソギンチャク","ptd_m":"ウミガメ","ptd_c":"壊れるサンゴ","ptd_b":"貝殻","ptd_p":"フグ","pt_x":"トゲ","pt_d":"消える足場","pt_v":"ベルトコンベア","pt_s":"ショップ","pt_g":"地面","pt_j":"ハチミツ","pt_u":"雲","pt_q":"水たまり"},
+  id: {"start":"MULAI","bestHeight":"Tinggi tertinggi","st_bestScore":"Skor terbaik","race1000":"Balapan 1000 m","race2000":"2000 m","endless":"Lompat Tanpa Batas","daily":"Tantangan Harian · {d}","records":"Rekor","stats":"Statistik","settings":"Pengaturan","testBuild":"","endlessShort":"Tanpa Batas","dailyShort":"Harian","otherGames":"Game Lain","navGames":"Game","rateUs":"Beri rating","privacy":"Privasi","sureQ":"Kamu yakin?","play":"Main","bestAt":"Rekor {v}","firstRun":"Pendakian pertamamu","shopHint":"Ketuk untuk membeli. Tersedia <b>3 slot</b> untuk skill.","cantAfford":"Kurang {n} koin lagi","slotFull":"3 slot penuh","tagPassive":"PASIF","tagItem":"ITEM","ss_dj":"+3 lompatan udara","ss_shield":"4 s kebal","ss_charge":"Tahan, lalu melesat","ss_dash":"Dorongan samping","ss_pound":"Hancurkan duri","ss_flick":"Dorongan di udara","ss_cling":"Menempel di dinding","ss_echo":"Gelombang kejut","ss_heal":"+300 HP","ss_pshield":"Untuk sesi berikutnya","store":"Toko","ch_top":"Hoptop","ch_damla":"Tetes","ch_jole":"Jeli","ch_yildiz":"Bintang","ch_bulut":"Awan Imut","ch_cilek":"Beri","ch_ahtapot":"Guri","ch_buz":"Si Es","ch_kaktus":"Kakti","choose":"Pilih","chosen":"Terpilih","needCoins":"Kurang {n}","tapStart":"Ketuk untuk mulai","adPrivacy":"Pilihan privasi iklan","wNeed":"Butuh {n} koin lagi","wOpen":"{w} terbuka!","rvTitle":"Satu kesempatan lagi!","rvSub":"Tonton iklan singkat dan lanjutkan dari <b>{m} m</b>.","rvWatch":"Tonton iklan & lanjut","rvWatchS":"GRATIS · SEKALI PER SESI","rvNo":"Tidak, makasih","rvFail":"Belum ada iklan tersedia. Coba lagi sebentar ya.","rvBack":"Main lagi!","tabPlay":"Main","navDuel":"Duel","dSend":"Undang","dOnline":"Online (10 terbaru)","dPh":"Masukkan nama panggilan…","dIn":"online","dRace":"Balapan","recent":"10 pendakian terakhir","recentNone":"Grafikmu akan muncul di sini setelah beberapa kali bermain.","slingHint":"Tarik, lepas, lompat!","holdHint":"Tahan, lepas, lompat!","popped":"Meletus!","u_magnet":"Jangkauan luas","u_magnet_d":"Koin di sekitarmu selalu terbang mendekat","u_cdr":"Power-up tahan lama","u_cdr_d":"Power-up bertahan 50% lebih lama, termasuk yang sedang aktif","u_wide":"Pijakan lebar","u_wide_d":"Lebih mudah mendarat di tepi platform","saved":"Selamat!","glued":"Menempel!","mileCoin":"{m} m! +{n} koin","rocketReady":"{m} m! Roket siap","rocketGo":"Roket!","paused":"Dijeda","resume":"Lanjut","restart":"Ulangi","retire":"Akhiri","toMenu":"Menu utama","quitQ":"Keluar dari sesi ini?","quitNote":"Tidak dihitung sebagai rekor, tapi koinmu tetap tersimpan.","no":"Batal","yesQuit":"Keluar","shop":"Toko","leaveShop":"Lanjutkan","coins":"● {n} koin","buy":"Beli","owned":"Terpasang","full":"Slot penuh","bought":"Terbeli","pocketQ":"Simpan untuk sesi berikutnya?","pocketNote2":"Pilih hingga 3 skill untuk dibawa ke pendakian berikutnya.","retireOk":"Akhiri & simpan","never":"Batal","upgTitle":"Hadiah {m} m","upgNote":"Pilih peningkatan yang berlaku hingga sesi ini berakhir.","again":"Main lagi","share":"Bagikan","saveImg":"Simpan gambar","ovSave":"Simpan","copied":"Disalin","back":"Kembali","noRec":"Belum ada rekor","today":"Hari ini","sound":"Suara","volume":"Efek suara","musicVol":"Musik","vibration":"Getaran","sensitivity":"Sensitivitas","language":"Bahasa","bigUi":"UI besar","reduced":"Kurangi animasi","skin":"Tampilan","on":"Aktif","off":"Nonaktif","resetRec":"Hapus rekor","deleted":"Dihapus","record":"Rekor {v}","noRecord":"Rekor —","hudScore":"Skor","hudBest":"Rekor","hint":"Geser kiri-kanan · ketuk tepat sebelum mendarat: pantulan sempurna · jentik ke bawah: terjun","fell":"Kamu jatuh!","dead":"HP habis!","summit":"Sampai puncak! 🎉","retired":"Sesi berakhir","newRec":"Rekor baru!","rankN":"Kamu di peringkat #{n}","left":"Tinggal {m} m","ovCombo":"Kombo","ovPerfect":"Sempurna","ovRec":"Rekor {v}","ovGoal":"Target {m} m","stHeight":"Tinggi","stBest":"Rekor","stScore":"Skor","stTime":"Waktu","stCombo":"Kombo terpanjang","stPerfect":"Pantulan sempurna","combo":"Kombo ×{n}","mult":" · skor ×{m}","milestone":"{m} m!","comboMs":"Kombo {n}!","hurt":"-{n}","perfect":"Sempurna!","perfectN":"Sempurna ×{n}","near":"Nyaris! +15","blocked":"Ditahan","aliens":"Zona alien! Hati-hati","zapped":"Kesetrum!","grabbed":"Tertangkap! Goyang kiri-kanan","freed":"Bebas!","pocketMenu":"Di sakumu: {s}","pocketShieldMenu":"Kamu mulai dengan perisai","shareText":"Aku berhasil meraih {v} di Hoptop! Yuk, coba:","nick":"Nama panggilan","duelVs":"Balapan","duelWait":"Menunggu…","duelAsk":"{n} mengajakmu balapan!","duelAskSub":"Menang 2 dari 3 · yang pertama mencapai 1000 m memenangkan ronde","duelYes":"Terima","duelNo":"Tolak","duelDeclined":"{n} tidak ingin bermain sekarang","duelBusy":"{n} sedang sibuk","duelUnreach":"Tidak bisa menghubungi pemain lain","duelVsT":"Balapan dengan {n}","duelStarting":"Bersiap!","duelRound":"Ronde {n}","duelYouWon":"Kamu menang!","duelWonBy":"{n} menang!","duelDraw":"Seri","duelNext":"Ronde berikutnya dalam {s} s","duelOppPlaying":"{n} masih bermain · {m} m","duelChamp":"Balapan selesai","duelLost":"Koneksi terputus","duelLock":"{n} memilih dunia yang belum kamu buka","duelLeft":"{n} keluar dari balapan","rematch":"Tanding ulang","you":"Kamu","ghost":"bayangan","newPlat":"Baru: {s}","w_sehir":"Kota","w_orman":"Hutan","w_col":"Gurun","w_deniz":"Laut","newSkin":"Tampilan baru: {s}","newTitle":"Gelar: {s}","st_time":"Waktu bermain","gTitle":"Game Kami Lainnya","statsShare":"Statistik Hoptop-ku: bermain selama {t}, mendaki sejauh {m} m!","st_dist":"Total pendakian","st_bounces":"Total pantulan","st_maxCombo":"Kombo terpanjang","st_runs":"Jumlah permainan","st_coins":"Koin terkumpul","st_pickups":"Item terkumpul","st_perfects":"Pantulan sempurna","st_fav":"Platform favorit","st_titles":"Gelar","sk_dj":"Lompat ganda","sk_dj_d":"Ketuk saat di udara untuk melompat lagi (3 kali)","sk_shield":"Perisai","sk_shield_d":"Kebal selama 4 s (jeda 20 s)","sk_charge":"Lompatan daya","sk_charge_d":"Tahan untuk mengisi daya, lalu lepas untuk lompatan tinggi (12 s)","sk_dash":"Melesat","sk_dash_d":"Melesat ke samping sesuai arah hadapmu (4 s)","sk_pound":"Hantaman","sk_pound_d":"Hantam ke bawah, hancurkan duri dan memantul tinggi (10 s)","sk_flick":"Dorongan udara","sk_flick_d":"Melesat ke atas saat berada di udara (8 s)","sk_cling":"Lekat dinding","sk_cling_d":"Pasif: menempel sebentar di dinding, lalu memantul menjauh","sk_echo":"Pantulan gema","sk_echo_d":"Pasif: setiap 5 pantulan menghasilkan gelombang kejut yang menghancurkan duri dan menarik koin","pw_ring":"Pelampung","pw_ring_s":"1 penyelamatan","pw_ring_d":"Memantulkanmu kembali ke atas satu kali saat jatuh keluar layar.","pw_glue":"Lem","pw_glue_s":"5 kali menempel","pw_glue_d":"Saat nyaris meleset dari platform, kamu akan menempel di tepinya.","pw_shield":"Perisai","pw_shield_s":"2 benturan","pw_shield_d":"Menahan dua serangan duri, sengatan, atau benturan ikan.","pw_spring":"Pegas super","pw_spring_s":"8 lompatan ×1.5","pw_spring_d":"Melompat satu setengah kali lebih tinggi selama 8 lompatan.","pw_magnet":"Magnet","pw_magnet_s":"250 m daya tarik","pw_magnet_d":"Koin dari kejauhan terbang ke arahmu selama 250 m.","pw_feather":"Bulu","pw_feather_s":"8 s melayang","pw_feather_d":"Turun perlahan. Durasi hanya berkurang saat kamu jatuh.","pw_echo":"Gema","pw_echo_s":"6 gelombang","pw_echo_d":"Setiap 3 pendaratan di ketinggian baru menghasilkan gelombang kejut yang menghancurkan duri, mengumpulkan koin, dan memperkuat lompatan.","pw_frost":"Jam es","pw_frost_s":"10 s perlambatan","pw_frost_d":"Platform bergerak dan ikan melambat selama 10 s, sementara kamu tetap bergerak dengan kecepatan penuh.","pw_luck":"Titik hoki","pw_luck_s":"5 kali tepat sasaran","pw_luck_d":"Mendarat tepat di tengah platform pada ketinggian baru untuk mendapat +3 koin.","pw_crys":"Kristal","pw_crys_s":"4 penyelamatan","pw_crys_d":"Papan rapuh, kaca, dan gelembung berubah menjadi kristal kokoh saat kamu mendarat.","bullseye":"Tepat sasaran! +{n}","crysOn":"Kristal!","tele":"Teleportasi!","whoosh":"Wusss!","pw_heal":"Ramuan HP","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"Pegas super!","i_ring":"Pelampung!","i_glue":"Lem!","g_heal":"Ramuan HP","g_heal_d":"+300 HP","g_pshield":"Perisai saku","g_pshield_d":"Mulai pendakian berikutnya dengan perisai","passive":"PASIF","i_heart":"+{n} HP","i_shield":"Perisai!","i_crystal":"+1 lompat ganda","i_feather":"Jatuh perlahan!","i_magnet":"Magnet!","i_mult":"Skor ×{n}!","i_freeze":"Waktu berhenti!","i_extender":"Platform lebar!","i_lucky":"Koin hoki!","u_bounce":"Pegas kuat","u_bounce_d":"Semua lompatan 20% lebih tinggi","u_coin":"Hujan koin","u_coin_d":"Setiap koin bernilai dua kali lipat","skin_classic":"Klasik","skin_mint":"Mint","skin_rose":"Mawar","skin_nebula":"Nebula","skin_gold":"Emas","title1":"Penjelajah Atap","title2":"Pemburu Awan","title3":"Pengembara Orbit","title4":"Debu Bintang","title5":"Pelompat Planet","pt_n":"Batu","pt_b":"Pendorong","pt_c":"Rapuh","pt_m":"Bergerak","pt_p":"Pegas","pt_i":"Es","pt_a":"Magnet","ptc_x":"Kaktus","ptc_d":"Fatamorgana","ptc_q":"Oasis","ptc_i":"Garam","ptc_j":"Sirup kurma","ptc_u":"Awan pasir","ptc_v":"Seluncuran pasir","ptc_a":"Kumbang skarab","ptc_b":"Gendang","ptc_m":"Karpet terbang","ptd_x":"Bulu babi","ptd_j":"Ubur-ubur","ptd_i":"Lumut licin","ptd_u":"Gelembung","ptd_q":"Spons","ptd_d":"Buih laut","ptd_v":"Arus laut","ptd_a":"Anemon","ptd_m":"Penyu","ptd_c":"Karang rapuh","ptd_b":"Kerang","ptd_p":"Ikan buntal","pt_x":"Berduri","pt_d":"Menghilang","pt_v":"Konveyor","pt_s":"Toko","pt_g":"Tanah","pt_j":"Madu","pt_u":"Awan","pt_q":"Genangan"},
+  de: {"start":"START","bestHeight":"Größte Höhe","st_bestScore":"Highscore","race1000":"1000 m Rennen","race2000":"2000 m","endless":"Endlos nach oben","daily":"Tageschallenge · {d}","records":"Rekorde","stats":"Statistik","settings":"Einstellungen","testBuild":"","endlessShort":"Endlos","dailyShort":"Tageslauf","otherGames":"Mehr Spiele","navGames":"Spiele","rateUs":"Bewerten","privacy":"Datenschutz","sureQ":"Bist du sicher?","play":"Spielen","bestAt":"Rekord {v}","firstRun":"Dein erster Aufstieg","shopHint":"Tippe zum Kaufen. Du hast <b>3 Plätze</b> für Fähigkeiten.","cantAfford":"Noch {n} Münzen nötig","slotFull":"3 Plätze belegt","tagPassive":"PASSIV","tagItem":"ITEM","ss_dj":"+3 Luftsprünge","ss_shield":"4 s unverwundbar","ss_charge":"Halten und hochfliegen","ss_dash":"Seitlicher Schub","ss_pound":"Stacheln zerstören","ss_flick":"Schub in der Luft","ss_cling":"An Wänden haften","ss_echo":"Schockwelle","ss_heal":"+300 HP","ss_pshield":"Für den nächsten Lauf","store":"Shop","ch_top":"Hoptop","ch_damla":"Tröpfchen","ch_jole":"Wackelpudding","ch_yildiz":"Sternchen","ch_bulut":"Wölkchen","ch_cilek":"Beerchen","ch_ahtapot":"Okti","ch_buz":"Eisi","ch_kaktus":"Kakti","choose":"Wählen","chosen":"Gewählt","needCoins":"Fehlen: {n}","tapStart":"Tippe zum Starten","adPrivacy":"Werbe-Datenschutz","wNeed":"Noch {n} Münzen nötig","wOpen":"{w} freigeschaltet!","rvTitle":"Noch eine Chance!","rvSub":"Schau dir einen kurzen Werbeclip an und spiele ab <b>{m} m</b> weiter.","rvWatch":"Werbung & weiter","rvWatchS":"GRATIS · EINMAL PRO LAUF","rvNo":"Nein, danke","rvFail":"Gerade ist keine Werbung verfügbar. Versuch es gleich noch mal.","rvBack":"Zurück im Spiel!","tabPlay":"Spielen","navDuel":"Duell","dSend":"Einladen","dOnline":"Online (letzte 10)","dPh":"Spitznamen eingeben…","dIn":"online","dRace":"Rennen","recent":"Letzte 10 Aufstiege","recentNone":"Nach ein paar Aufstiegen erscheint hier dein Diagramm.","slingHint":"Zurückziehen, loslassen, springen!","holdHint":"Halten, loslassen, springen!","popped":"Geplatzt!","u_magnet":"Große Reichweite","u_magnet_d":"Münzen in der Nähe fliegen immer zu dir","u_cdr":"Dauerpower","u_cdr_d":"Power-ups halten 50% länger, auch bereits aktive","u_wide":"Breite Schritte","u_wide_d":"Lande leichter auf Plattformkanten","saved":"Gerettet!","glued":"Festgeklebt!","mileCoin":"{m} m! +{n} Münzen","rocketReady":"{m} m! Rakete bereit","rocketGo":"Rakete!","paused":"Pause","resume":"Weiter","restart":"Neustart","retire":"Lauf beenden","toMenu":"Hauptmenü","quitQ":"Diesen Lauf beenden?","quitNote":"Der Lauf zählt nicht als Rekord, aber deine Münzen bleiben erhalten.","no":"Abbrechen","yesQuit":"Beenden","shop":"Shop","leaveShop":"Weiter","coins":"● {n} Münzen","buy":"Kaufen","owned":"Ausgerüstet","full":"Kein Platz","bought":"Gekauft","pocketQ":"Für den nächsten Lauf behalten?","pocketNote2":"Nimm bis zu 3 Fähigkeiten deiner Wahl zum nächsten Aufstieg mit.","retireOk":"Beenden & behalten","never":"Abbrechen","upgTitle":"{m} m Belohnung","upgNote":"Wähle eine Verstärkung, die für diesen Aufstieg dauerhaft gilt.","again":"Noch mal","share":"Teilen","saveImg":"Bild speichern","ovSave":"Speichern","copied":"Kopiert","back":"Zurück","noRec":"Noch keine Rekorde","today":"Heute","sound":"Ton","volume":"Effekte","musicVol":"Musik","vibration":"Vibration","sensitivity":"Empfindlichkeit","language":"Sprache","bigUi":"Große UI","reduced":"Weniger Bewegung","skin":"Design","on":"An","off":"Aus","resetRec":"Rekorde löschen","deleted":"Gelöscht","record":"Rekord {v}","noRecord":"Rekord —","hudScore":"Punkte","hudBest":"Rekord","hint":"Seitlich wischen · kurz vor der Landung tippen: perfekter Sprung · nach unten wischen: Sturzflug","fell":"Abgestürzt!","dead":"Keine HP mehr!","summit":"Gipfel erreicht! 🎉","retired":"Lauf beendet","newRec":"Neuer Rekord!","rankN":"Du bist auf Platz #{n}","left":"Noch {m} m","ovCombo":"Kombo","ovPerfect":"Perfekt","ovRec":"Rekord {v}","ovGoal":"Ziel {m} m","stHeight":"Höhe","stBest":"Rekord","stScore":"Punkte","stTime":"Zeit","stCombo":"Längste Kombo","stPerfect":"Perfekte Sprünge","combo":"Kombo ×{n}","mult":" · Punkte ×{m}","milestone":"{m} m!","comboMs":"{n}er-Kombo!","hurt":"-{n}","perfect":"Perfekt!","perfectN":"Perfekt ×{n}","near":"Knapp daneben! +15","blocked":"Abgeblockt","aliens":"Alien-Zone! Pass auf","zapped":"Stromschlag!","grabbed":"Gefangen! Wackle nach links und rechts","freed":"Befreit!","pocketMenu":"In deiner Tasche: {s}","pocketShieldMenu":"Du startest mit einem Schild","shareText":"Ich habe {v} in Hoptop geschafft! Probier's aus:","nick":"Spitzname","duelVs":"Rennen","duelWait":"Warten…","duelAsk":"{n} fordert dich zum Rennen heraus!","duelAskSub":"Best of 3 · wer zuerst 1000 m erreicht, gewinnt die Runde","duelYes":"Annehmen","duelNo":"Ablehnen","duelDeclined":"{n} möchte gerade nicht spielen","duelBusy":"{n} ist gerade beschäftigt","duelUnreach":"Der andere Spieler ist nicht erreichbar","duelVsT":"Rennen mit {n}","duelStarting":"Mach dich bereit!","duelRound":"Runde {n}","duelYouWon":"Du hast gewonnen!","duelWonBy":"{n} hat gewonnen!","duelDraw":"Unentschieden","duelNext":"Nächste Runde in {s} s","duelOppPlaying":"{n} spielt noch · {m} m","duelChamp":"Rennen beendet","duelLost":"Verbindung verloren","duelLock":"{n} hat eine Welt gewählt, die du noch nicht freigeschaltet hast","duelLeft":"{n} hat das Rennen verlassen","rematch":"Revanche","you":"Du","ghost":"Geist","newPlat":"Neu: {s}","w_sehir":"Stadt","w_orman":"Wald","w_col":"Wüste","w_deniz":"Meer","newSkin":"Neues Design: {s}","newTitle":"Titel: {s}","st_time":"Spielzeit","gTitle":"Unsere anderen Spiele","statsShare":"Meine Hoptop-Statistik: {t} gespielt, {m} m erklommen!","st_dist":"Gesamtaufstieg","st_bounces":"Sprünge gesamt","st_maxCombo":"Längste Kombo","st_runs":"Gespielte Läufe","st_coins":"Gesammelte Münzen","st_pickups":"Gesammelte Items","st_perfects":"Perfekte Sprünge","st_fav":"Lieblingsplattform","st_titles":"Titel","sk_dj":"Doppelsprung","sk_dj_d":"Tippe in der Luft für einen weiteren Sprung (3 Anwendungen)","sk_shield":"Schild","sk_shield_d":"4 s kein Schaden (20 s Abklingzeit)","sk_charge":"Ladesprung","sk_charge_d":"Halten zum Aufladen, loslassen für einen Riesensprung (12 s)","sk_dash":"Sprint","sk_dash_d":"Schieße seitlich in deine Blickrichtung (4 s)","sk_pound":"Stampfer","sk_pound_d":"Schlage nach unten, zerstöre Stacheln und springe hoch (10 s)","sk_flick":"Luftschub","sk_flick_d":"Schieße mitten in der Luft nach oben (8 s)","sk_cling":"Wandhaftung","sk_cling_d":"Passiv: Hafte kurz an Wänden und springe dann ab","sk_echo":"Echosprung","sk_echo_d":"Passiv: Jeder 5. Sprung erzeugt eine Schockwelle, die Stacheln zerstört und Münzen anzieht","pw_ring":"Rettungsring","pw_ring_s":"1 Rettung","pw_ring_d":"Befördert dich einmal zurück nach oben, wenn du aus dem Bildschirm fällst.","pw_glue":"Kleber","pw_glue_s":"5 Rettungen","pw_glue_d":"Verfehlst du eine Plattform knapp, bleibst du an ihrer Kante kleben.","pw_shield":"Schild","pw_shield_s":"2 Treffer","pw_shield_d":"Schützt vor zwei Treffern durch Stacheln, Stiche oder Fische.","pw_spring":"Superfeder","pw_spring_s":"8 Sprünge ×1.5","pw_spring_d":"Springe für 8 Sprünge auf das Anderthalbfache deiner normalen Sprunghöhe.","pw_magnet":"Magnet","pw_magnet_s":"250 m Anziehung","pw_magnet_d":"Münzen fliegen dir über eine Strecke von 250 m auch aus großer Entfernung zu.","pw_feather":"Feder","pw_feather_s":"8 s Schweben","pw_feather_d":"Gleite langsam nach unten. Wird nur beim Fallen verbraucht.","pw_echo":"Echo","pw_echo_s":"6 Wellen","pw_echo_d":"Jede 3. Landung auf neuer Höhe erzeugt eine Schockwelle: Sie zerstört Stacheln, sammelt Münzen und verstärkt den Sprung.","pw_frost":"Frostuhr","pw_frost_s":"10 s Zeitlupe","pw_frost_d":"Bewegliche Plattformen und Fische bewegen sich 10 s lang in Zeitlupe. Du behältst dein volles Tempo.","pw_luck":"Glücksmitte","pw_luck_s":"5 Volltreffer","pw_luck_d":"Lande auf neuer Höhe genau in der Mitte einer Plattform und erhalte +3 Münzen.","pw_crys":"Kristall","pw_crys_s":"4 Rettungen","pw_crys_d":"Zerbrechliche Bretter, Glas und Blasen werden bei deiner Landung zu festem Kristall.","bullseye":"Volltreffer! +{n}","crysOn":"Kristall!","tele":"Teleport!","whoosh":"Wusch!","pw_heal":"Heiltrank","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"Superfeder!","i_ring":"Rettungsring!","i_glue":"Kleber!","g_heal":"Heiltrank","g_heal_d":"+300 HP","g_pshield":"Taschenschild","g_pshield_d":"Beginne deinen nächsten Aufstieg mit einem Schild","passive":"PASSIV","i_heart":"+{n} HP","i_shield":"Schild!","i_crystal":"+1 Doppelsprung","i_feather":"Sanfter Fall!","i_magnet":"Magnet!","i_mult":"Punkte ×{n}!","i_freeze":"Zeitstopp!","i_extender":"Breite Plattformen!","i_lucky":"Glücksmünze!","u_bounce":"Starke Federn","u_bounce_d":"Alle Sprünge sind 20% höher","u_coin":"Münzregen","u_coin_d":"Jede Münze zählt doppelt","skin_classic":"Klassisch","skin_mint":"Minze","skin_rose":"Rosa","skin_nebula":"Sternennebel","skin_gold":"Gold","title1":"Dachentdecker","title2":"Wolkenjäger","title3":"Orbitwanderer","title4":"Sternenstaub","title5":"Planetenspringer","pt_n":"Stein","pt_b":"Booster","pt_c":"Zerbrechlich","pt_m":"Beweglich","pt_p":"Feder","pt_i":"Eis","pt_a":"Magnet","ptc_x":"Kaktus","ptc_d":"Fata Morgana","ptc_q":"Oase","ptc_i":"Salz","ptc_j":"Dattelsirup","ptc_u":"Sandwolke","ptc_v":"Sandrutsche","ptc_a":"Skarabäus","ptc_b":"Trommel","ptc_m":"Fliegender Teppich","ptd_x":"Seeigel","ptd_j":"Qualle","ptd_i":"Rutschmoos","ptd_u":"Blasen","ptd_q":"Schwamm","ptd_d":"Meeresschaum","ptd_v":"Strömung","ptd_a":"Seeanemone","ptd_m":"Meeresschildkröte","ptd_c":"Brüchige Koralle","ptd_b":"Muschel","ptd_p":"Kugelfisch","pt_x":"Stacheln","pt_d":"Verschwindend","pt_v":"Förderband","pt_s":"Shop","pt_g":"Boden","pt_j":"Honig","pt_u":"Wolke","pt_q":"Pfütze"},
+  ko: {"start":"시작","bestHeight":"최고 높이","st_bestScore":"최고 점수","race1000":"1000 m 레이스","race2000":"2000 m","endless":"무한 점프","daily":"일일 도전 · {d}","records":"기록","stats":"통계","settings":"설정","testBuild":"","endlessShort":"무한","dailyShort":"일일 도전","otherGames":"다른 게임","navGames":"게임","rateUs":"평가하기","privacy":"개인정보","sureQ":"정말 할까요?","play":"플레이","bestAt":"최고 {v}","firstRun":"첫 번째 도전","shopHint":"터치해서 구매하세요. 스킬은 <b>3칸</b>까지 장착할 수 있어요.","cantAfford":"코인 {n}개 부족","slotFull":"3칸 장착 완료","tagPassive":"패시브","tagItem":"아이템","ss_dj":"공중 점프 +3회","ss_shield":"4 s 무적","ss_charge":"꾹 눌러 높이 점프","ss_dash":"측면 돌진","ss_pound":"가시 파괴","ss_flick":"공중 가속","ss_cling":"벽에 붙기","ss_echo":"충격파","ss_heal":"+300 HP","ss_pshield":"다음 도전용","store":"스토어","ch_top":"Hoptop","ch_damla":"물방울이","ch_jole":"말랑이","ch_yildiz":"별이","ch_bulut":"몽글이","ch_cilek":"딸기쨩","ch_ahtapot":"문어콩","ch_buz":"얼음이","ch_kaktus":"선인콩","choose":"선택","chosen":"선택 완료","needCoins":"{n}개 부족","tapStart":"터치해서 시작","adPrivacy":"광고 개인정보 설정","wNeed":"코인 {n}개 더 필요","wOpen":"{w} 해금!","rvTitle":"한 번 더 기회!","rvSub":"짧은 광고를 보고 <b>{m} m</b>부터 다시 시작하세요.","rvWatch":"광고 보고 계속","rvWatchS":"무료 · 도전당 1회","rvNo":"괜찮아요","rvFail":"지금은 볼 수 있는 광고가 없어요. 잠시 후 다시 시도해 주세요.","rvBack":"부활!","tabPlay":"플레이","navDuel":"대결","dSend":"초대","dOnline":"온라인 (최근 10명)","dPh":"닉네임 입력…","dIn":"접속 중","dRace":"레이스","recent":"최근 10회 기록","recentNone":"몇 번 도전하면 여기에 그래프가 나타나요.","slingHint":"당겼다 놓으면 점프!","holdHint":"꾹 눌렀다 떼면 점프!","popped":"펑!","u_magnet":"넓은 자력","u_magnet_d":"주변 코인이 항상 내게 날아와요","u_cdr":"지속력 강화","u_cdr_d":"사용 중인 파워업을 포함해 지속 시간이 50% 늘어나요","u_wide":"넓은 발판","u_wide_d":"발판 가장자리에도 쉽게 착지할 수 있어요","saved":"살았다!","glued":"착 붙었다!","mileCoin":"{m} m! 코인 +{n}개","rocketReady":"{m} m! 로켓 준비 완료","rocketGo":"로켓 발사!","paused":"일시 정지","resume":"계속하기","restart":"다시 시작","retire":"도전 종료","toMenu":"메인 메뉴","quitQ":"이번 도전을 끝낼까요?","quitNote":"기록에는 반영되지 않지만 획득한 코인은 유지돼요.","no":"취소","yesQuit":"나가기","shop":"상점","leaveShop":"계속하기","coins":"● 코인 {n}개","buy":"구매","owned":"장착 중","full":"빈칸 없음","bought":"구매 완료","pocketQ":"다음 도전으로 가져갈까요?","pocketNote2":"원하는 스킬을 최대 3개까지 다음 도전으로 가져갈 수 있어요.","retireOk":"종료 후 보관","never":"취소","upgTitle":"{m} m 보상","upgNote":"이번 도전이 끝날 때까지 유지되는 강화 효과를 선택하세요.","again":"한 판 더","share":"공유","saveImg":"이미지 저장","ovSave":"저장","copied":"복사 완료","back":"뒤로","noRec":"아직 기록이 없어요","today":"오늘","sound":"사운드","volume":"효과음","musicVol":"음악","vibration":"진동","sensitivity":"민감도","language":"언어","bigUi":"큰 UI","reduced":"움직임 줄이기","skin":"테마","on":"켜기","off":"끄기","resetRec":"기록 삭제","deleted":"삭제 완료","record":"최고 {v}","noRecord":"최고 —","hudScore":"점수","hudBest":"최고","hint":"좌우로 슬라이드 · 착지 직전에 터치: 퍼펙트 점프 · 아래로 빠르게 밀기: 급강하","fell":"떨어졌어요!","dead":"HP 소진!","summit":"정상 도착! 🎉","retired":"도전 종료","newRec":"신기록!","rankN":"현재 #{n}위","left":"남은 거리 {m} m","ovCombo":"콤보","ovPerfect":"퍼펙트","ovRec":"최고 {v}","ovGoal":"목표 {m} m","stHeight":"높이","stBest":"최고","stScore":"점수","stTime":"시간","stCombo":"최대 콤보","stPerfect":"퍼펙트 점프","combo":"콤보 ×{n}","mult":" · 점수 ×{m}","milestone":"{m} m!","comboMs":"{n} 콤보!","hurt":"-{n}","perfect":"퍼펙트!","perfectN":"퍼펙트 ×{n}","near":"아슬아슬! +15","blocked":"방어 성공","aliens":"외계인 구역! 조심하세요","zapped":"찌릿!","grabbed":"붙잡혔어요! 좌우로 흔드세요","freed":"탈출 성공!","pocketMenu":"보관 중: {s}","pocketShieldMenu":"보호막을 장착하고 시작해요","shareText":"Hoptop에서 {v} 달성! 너도 도전해 봐:","nick":"닉네임","duelVs":"레이스","duelWait":"대기 중…","duelAsk":"{n}님이 대결을 신청했어요!","duelAskSub":"3판 2선승 · 먼저 1000 m에 도달하면 승리","duelYes":"수락","duelNo":"거절","duelDeclined":"{n}님이 지금은 플레이하고 싶지 않대요","duelBusy":"{n}님이 지금 바빠요","duelUnreach":"상대방과 연결할 수 없어요","duelVsT":"{n}님과 대결","duelStarting":"준비하세요!","duelRound":"{n}라운드","duelYouWon":"승리!","duelWonBy":"{n}님 승리!","duelDraw":"무승부","duelNext":"다음 라운드까지 {s} s","duelOppPlaying":"{n}님 플레이 중 · {m} m","duelChamp":"대결 종료","duelLost":"연결이 끊겼어요","duelLock":"{n}님이 아직 해금하지 않은 월드를 선택했어요","duelLeft":"{n}님이 대결에서 나갔어요","rematch":"재대결","you":"나","ghost":"고스트","newPlat":"신규: {s}","w_sehir":"도시","w_orman":"숲","w_col":"사막","w_deniz":"바다","newSkin":"새 테마: {s}","newTitle":"칭호: {s}","st_time":"플레이 시간","gTitle":"다른 추천 게임","statsShare":"나의 Hoptop 기록: {t} 플레이, 총 {m} m 올라갔어요!","st_dist":"누적 상승 거리","st_bounces":"총 점프 횟수","st_maxCombo":"최대 콤보","st_runs":"총 도전 횟수","st_coins":"획득 코인","st_pickups":"획득 아이템","st_perfects":"퍼펙트 점프","st_fav":"선호 발판","st_titles":"칭호","sk_dj":"더블 점프","sk_dj_d":"공중에서 터치하면 한 번 더 점프해요 (3회 사용)","sk_shield":"보호막","sk_shield_d":"4 s 동안 피해 무효 (재사용 대기 20 s)","sk_charge":"차지 점프","sk_charge_d":"꾹 눌러 힘을 모으고 떼면 높이 점프해요 (12 s)","sk_dash":"대시","sk_dash_d":"바라보는 방향으로 빠르게 돌진해요 (4 s)","sk_pound":"내려찍기","sk_pound_d":"아래로 강하게 내려찍어 가시를 부수고 높이 튀어 올라요 (10 s)","sk_flick":"공중 부스트","sk_flick_d":"공중에서 위로 한 번 더 솟아올라요 (8 s)","sk_cling":"벽 타기","sk_cling_d":"패시브: 벽에 잠깐 붙었다가 튀어 올라요","sk_echo":"메아리 점프","sk_echo_d":"패시브: 5번째 점프마다 충격파가 가시를 제거하고 코인을 끌어당겨요","pw_ring":"구명튜브","pw_ring_s":"1회 구조","pw_ring_d":"화면 밖으로 떨어지면 한 번 위로 튕겨 올려 줘요.","pw_glue":"접착제","pw_glue_s":"5회 붙잡기","pw_glue_d":"발판을 아슬아슬하게 놓치면 가장자리에 붙을 수 있어요.","pw_shield":"보호막","pw_shield_s":"2회 방어","pw_shield_d":"가시, 쏘임 또는 물고기 충돌로 받는 피해를 두 번 막아 줘요.","pw_spring":"슈퍼 스프링","pw_spring_s":"8회 점프 ×1.5","pw_spring_d":"8번의 점프 동안 평소보다 1.5배 높이 뛰어요.","pw_magnet":"자석","pw_magnet_s":"250 m 지속","pw_magnet_d":"250 m 동안 멀리 있는 코인까지 끌어당겨요.","pw_feather":"깃털","pw_feather_s":"8 s 활공","pw_feather_d":"천천히 내려와요. 떨어지는 동안에만 지속 시간이 줄어들어요.","pw_echo":"메아리","pw_echo_s":"충격파 6회","pw_echo_d":"새로운 높이에 3번 착지할 때마다 충격파가 가시를 제거하고 코인을 모으며 점프를 강화해요.","pw_frost":"얼음 시계","pw_frost_s":"10 s 감속","pw_frost_d":"10 s 동안 움직이는 발판과 물고기가 느려져요. 내 속도는 그대로 유지돼요.","pw_luck":"행운의 착지","pw_luck_s":"정중앙 5회","pw_luck_d":"새로운 높이의 발판 정중앙에 착지하면 코인 +3개를 얻어요.","pw_crys":"크리스탈","pw_crys_s":"4회 구조","pw_crys_d":"부서지기 쉬운 나무판, 유리, 거품이 착지하는 순간 단단한 크리스탈로 변해요.","bullseye":"정중앙 명중! +{n}","crysOn":"크리스탈!","tele":"순간이동!","whoosh":"슈웅!","pw_heal":"회복 물약","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"슈퍼 스프링!","i_ring":"구명튜브!","i_glue":"접착제!","g_heal":"회복 물약","g_heal_d":"+300 HP","g_pshield":"휴대용 보호막","g_pshield_d":"다음 도전을 보호막과 함께 시작해요","passive":"패시브","i_heart":"+{n} HP","i_shield":"보호막!","i_crystal":"더블 점프 +1회","i_feather":"느린 낙하!","i_magnet":"자석!","i_mult":"점수 ×{n}!","i_freeze":"시간 정지!","i_extender":"발판 확장!","i_lucky":"행운의 코인!","u_bounce":"강력 스프링","u_bounce_d":"모든 점프 높이가 20% 증가해요","u_coin":"코인 비","u_coin_d":"모든 코인을 2배로 획득해요","skin_classic":"클래식","skin_mint":"민트","skin_rose":"로즈","skin_nebula":"성운","skin_gold":"골드","title1":"옥상 탐험가","title2":"구름 사냥꾼","title3":"궤도 여행자","title4":"별가루","title5":"행성 점퍼","pt_n":"돌","pt_b":"부스터","pt_c":"부서지는 발판","pt_m":"이동 발판","pt_p":"스프링","pt_i":"얼음","pt_a":"자석","ptc_x":"선인장","ptc_d":"신기루","ptc_q":"오아시스","ptc_i":"소금","ptc_j":"대추야자 시럽","ptc_u":"모래구름","ptc_v":"모래 미끄럼틀","ptc_a":"풍뎅이","ptc_b":"북","ptc_m":"마법 양탄자","ptd_x":"성게","ptd_j":"해파리","ptd_i":"미끄러운 이끼","ptd_u":"거품","ptd_q":"스펀지","ptd_d":"바다 거품","ptd_v":"해류","ptd_a":"말미잘","ptd_m":"바다거북","ptd_c":"부서지는 산호","ptd_b":"조개껍데기","ptd_p":"복어","pt_x":"가시","pt_d":"사라지는 발판","pt_v":"컨베이어","pt_s":"상점","pt_g":"바닥","pt_j":"꿀","pt_u":"구름","pt_q":"물웅덩이"},
+  fr: {"start":"JOUER","bestHeight":"Hauteur record","st_bestScore":"Meilleur score","race1000":"Course 1000 m","race2000":"2000 m","endless":"Ascension infinie","daily":"Défi du jour · {d}","records":"Records","stats":"Stats","settings":"Paramètres","testBuild":"","endlessShort":"Infini","dailyShort":"Défi du jour","otherGames":"Autres jeux","navGames":"Jeux","rateUs":"Note-nous","privacy":"Confidentialité","sureQ":"Tu es sûr ?","play":"Jouer","bestAt":"Record {v}","firstRun":"Ta première ascension","shopHint":"Touche pour acheter. Tu disposes de <b>3 emplacements</b> pour tes pouvoirs.","cantAfford":"Il manque {n} pièces","slotFull":"3 pouvoirs équipés","tagPassive":"PASSIF","tagItem":"OBJET","ss_dj":"+3 sauts en l'air","ss_shield":"4 s sans dégâts","ss_charge":"Maintiens, puis décolle","ss_dash":"Ruée latérale","ss_pound":"Écrase les pics","ss_flick":"Boost aérien","ss_cling":"Colle aux murs","ss_echo":"Onde de choc","ss_heal":"+300 HP","ss_pshield":"Pour la prochaine partie","store":"Boutique","ch_top":"Hoptop","ch_damla":"Goutti","ch_jole":"Gelée","ch_yildiz":"Étoiline","ch_bulut":"Nuagou","ch_cilek":"Fraisette","ch_ahtapot":"Octo","ch_buz":"Glaçon","ch_kaktus":"Cactou","choose":"Choisir","chosen":"Choisi","needCoins":"Manque {n}","tapStart":"Touche pour jouer","adPrivacy":"Confidentialité des pubs","wNeed":"Il manque {n} pièces","wOpen":"{w} débloqué !","rvTitle":"Encore une chance !","rvSub":"Regarde une courte pub et reprends à <b>{m} m</b>.","rvWatch":"Voir la pub et continuer","rvWatchS":"GRATUIT · UNE FOIS PAR PARTIE","rvNo":"Non merci","rvFail":"Aucune pub disponible pour le moment. Réessaie dans un instant.","rvBack":"C'est reparti !","tabPlay":"Jouer","navDuel":"Duel","dSend":"Inviter","dOnline":"En ligne (10 derniers)","dPh":"Entre un pseudo…","dIn":"en ligne","dRace":"Course","recent":"10 dernières ascensions","recentNone":"Ton graphique apparaîtra ici après quelques ascensions.","slingHint":"Tire, relâche et saute !","holdHint":"Maintiens, relâche et saute !","popped":"Paf !","u_magnet":"Grande portée","u_magnet_d":"Les pièces proches sont toujours attirées vers toi","u_cdr":"Pouvoirs durables","u_cdr_d":"Les pouvoirs durent 50% plus longtemps, même ceux déjà actifs","u_wide":"Appuis larges","u_wide_d":"Atterris plus facilement sur les bords des plateformes","saved":"Sauvé !","glued":"Collé !","mileCoin":"{m} m ! +{n} pièces","rocketReady":"{m} m ! Fusée prête","rocketGo":"Décollage !","paused":"En pause","resume":"Reprendre","restart":"Recommencer","retire":"Terminer","toMenu":"Menu principal","quitQ":"Quitter cette partie ?","quitNote":"Cette partie ne comptera pas comme record, mais tu gardes tes pièces.","no":"Annuler","yesQuit":"Quitter","shop":"Boutique","leaveShop":"Continuer","coins":"● {n} pièces","buy":"Acheter","owned":"Équipé","full":"Complet","bought":"Acheté","pocketQ":"Garder pour la prochaine partie ?","pocketNote2":"Emporte jusqu'à 3 pouvoirs de ton choix pour ta prochaine ascension.","retireOk":"Terminer et garder","never":"Annuler","upgTitle":"Récompense des {m} m","upgNote":"Choisis un bonus qui durera toute cette ascension.","again":"Rejouer","share":"Partager","saveImg":"Enregistrer l'image","ovSave":"Enregistrer","copied":"Copié","back":"Retour","noRec":"Pas encore de record","today":"Aujourd'hui","sound":"Son","volume":"Effets","musicVol":"Musique","vibration":"Vibrations","sensitivity":"Sensibilité","language":"Langue","bigUi":"Grande interface","reduced":"Animations réduites","skin":"Thème","on":"Oui","off":"Non","resetRec":"Effacer les records","deleted":"Effacé","record":"Record {v}","noRecord":"Record —","hudScore":"Score","hudBest":"Record","hint":"Glisse à gauche ou à droite · touche juste avant d'atterrir : rebond parfait · balaie vers le bas : plongeon","fell":"Tu es tombé !","dead":"Plus de HP !","summit":"Au sommet ! 🎉","retired":"Partie terminée","newRec":"Nouveau record !","rankN":"Tu es #{n}","left":"Encore {m} m","ovCombo":"Combo","ovPerfect":"Parfaits","ovRec":"Record {v}","ovGoal":"Objectif {m} m","stHeight":"Hauteur","stBest":"Record","stScore":"Score","stTime":"Temps","stCombo":"Meilleur combo","stPerfect":"Rebonds parfaits","combo":"Combo ×{n}","mult":" · score ×{m}","milestone":"{m} m !","comboMs":"Combo {n} !","hurt":"-{n}","perfect":"Parfait !","perfectN":"Parfait ×{n}","near":"De justesse ! +15","blocked":"Bloqué","aliens":"Zone extraterrestre ! Attention","zapped":"Électrocuté !","grabbed":"Attrapé ! Bouge de gauche à droite","freed":"Libéré !","pocketMenu":"Dans ta poche : {s}","pocketShieldMenu":"Tu commences avec un bouclier","shareText":"J'ai atteint {v} dans Hoptop ! À toi de jouer :","nick":"Pseudo","duelVs":"Course","duelWait":"En attente…","duelAsk":"{n} te défie à la course !","duelAskSub":"Au meilleur des 3 manches · le premier à 1000 m remporte la manche","duelYes":"Accepter","duelNo":"Refuser","duelDeclined":"{n} ne souhaite pas jouer pour le moment","duelBusy":"{n} est occupé pour le moment","duelUnreach":"Impossible de joindre l'autre joueur","duelVsT":"Course contre {n}","duelStarting":"Prépare-toi !","duelRound":"Manche {n}","duelYouWon":"Tu as gagné !","duelWonBy":"{n} a gagné !","duelDraw":"Égalité","duelNext":"Prochaine manche dans {s} s","duelOppPlaying":"{n} joue encore · {m} m","duelChamp":"Course terminée","duelLost":"Connexion perdue","duelLock":"{n} a choisi un monde que tu n'as pas encore débloqué","duelLeft":"{n} a quitté la course","rematch":"Revanche","you":"Toi","ghost":"fantôme","newPlat":"Nouveau : {s}","w_sehir":"Ville","w_orman":"Forêt","w_col":"Désert","w_deniz":"Mer","newSkin":"Nouveau thème : {s}","newTitle":"Titre : {s}","st_time":"Temps de jeu","gTitle":"Nos autres jeux","statsShare":"Mes stats Hoptop : {t} de jeu, {m} m gravis !","st_dist":"Ascension totale","st_bounces":"Total des rebonds","st_maxCombo":"Meilleur combo","st_runs":"Parties jouées","st_coins":"Pièces récoltées","st_pickups":"Objets ramassés","st_perfects":"Rebonds parfaits","st_fav":"Plateforme préférée","st_titles":"Titres","sk_dj":"Double saut","sk_dj_d":"Touche l'écran en plein vol pour sauter à nouveau (3 utilisations)","sk_shield":"Bouclier","sk_shield_d":"Aucun dégât pendant 4 s (recharge de 20 s)","sk_charge":"Saut chargé","sk_charge_d":"Maintiens pour charger, puis relâche pour un grand saut (12 s)","sk_dash":"Ruée","sk_dash_d":"Propulse-toi sur le côté dans la direction où tu regardes (4 s)","sk_pound":"Frappe au sol","sk_pound_d":"Fonce vers le sol, détruis les pics et rebondis très haut (10 s)","sk_flick":"Boost aérien","sk_flick_d":"Propulse-toi vers le haut en plein vol (8 s)","sk_cling":"Accroche murale","sk_cling_d":"Passif : colle brièvement aux murs, puis rebondis","sk_echo":"Rebond écho","sk_echo_d":"Passif : tous les 5 rebonds, une onde de choc détruit les pics et attire les pièces","pw_ring":"Bouée","pw_ring_s":"1 sauvetage","pw_ring_d":"Te propulse une fois vers le haut si tu tombes hors de l'écran.","pw_glue":"Colle","pw_glue_s":"5 rattrapages","pw_glue_d":"Si tu rates une plateforme de peu, tu restes collé à son bord.","pw_shield":"Bouclier","pw_shield_s":"2 impacts","pw_shield_d":"Absorbe deux impacts de pics, piqûres ou collisions avec des poissons.","pw_spring":"Super ressort","pw_spring_s":"8 sauts ×1.5","pw_spring_d":"Multiplie ta hauteur de saut par 1,5 pendant 8 sauts.","pw_magnet":"Aimant","pw_magnet_s":"250 m d'attraction","pw_magnet_d":"Les pièces éloignées volent vers toi sur une distance de 250 m.","pw_feather":"Plume","pw_feather_s":"8 s de plané","pw_feather_d":"Descends doucement. Ne se consomme que pendant les chutes.","pw_echo":"Écho","pw_echo_s":"6 ondes","pw_echo_d":"Tous les 3 atterrissages à une nouvelle hauteur, une onde de choc détruit les pics, récolte les pièces et amplifie le saut.","pw_frost":"Chrono givré","pw_frost_s":"10 s de ralenti","pw_frost_d":"Les plateformes mobiles et les poissons ralentissent pendant 10 s. Tu gardes toute ta vitesse.","pw_luck":"Centre chanceux","pw_luck_s":"5 coups parfaits","pw_luck_d":"Atterris pile au centre d'une plateforme à une nouvelle hauteur pour gagner +3 pièces.","pw_crys":"Cristal","pw_crys_s":"4 sauvetages","pw_crys_d":"Les planches fragiles, le verre et les bulles deviennent du cristal solide lorsque tu atterris.","bullseye":"Dans le mille ! +{n}","crysOn":"Cristal !","tele":"Téléportation !","whoosh":"Fwoosh !","pw_heal":"Potion de soin","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"Super ressort !","i_ring":"Bouée !","i_glue":"Colle !","g_heal":"Potion de soin","g_heal_d":"+300 HP","g_pshield":"Bouclier de poche","g_pshield_d":"Commence ta prochaine ascension avec un bouclier","passive":"PASSIF","i_heart":"+{n} HP","i_shield":"Bouclier !","i_crystal":"+1 double saut","i_feather":"Chute ralentie !","i_magnet":"Aimant !","i_mult":"Score ×{n} !","i_freeze":"Temps figé !","i_extender":"Plateformes élargies !","i_lucky":"Pièce porte-bonheur !","u_bounce":"Ressorts puissants","u_bounce_d":"Tous les sauts sont 20% plus hauts","u_coin":"Pluie de pièces","u_coin_d":"Chaque pièce compte double","skin_classic":"Classique","skin_mint":"Menthe","skin_rose":"Rose","skin_nebula":"Nébuleuse","skin_gold":"Or","title1":"Explorateur des toits","title2":"Chasseur de nuages","title3":"Voyageur orbital","title4":"Poussière d'étoiles","title5":"Sauteur de planètes","pt_n":"Pierre","pt_b":"Propulseur","pt_c":"Fragile","pt_m":"Mobile","pt_p":"Ressort","pt_i":"Glace","pt_a":"Aimant","ptc_x":"Cactus","ptc_d":"Mirage","ptc_q":"Oasis","ptc_i":"Sel","ptc_j":"Sirop de dattes","ptc_u":"Nuage de sable","ptc_v":"Toboggan de sable","ptc_a":"Scarabée","ptc_b":"Tambour","ptc_m":"Tapis volant","ptd_x":"Oursin","ptd_j":"Méduse","ptd_i":"Mousse glissante","ptd_u":"Bulles","ptd_q":"Éponge","ptd_d":"Écume","ptd_v":"Courant","ptd_a":"Anémone","ptd_m":"Tortue marine","ptd_c":"Corail fragile","ptd_b":"Coquillage","ptd_p":"Poisson-globe","pt_x":"Pics","pt_d":"Éphémère","pt_v":"Tapis roulant","pt_s":"Boutique","pt_g":"Sol","pt_j":"Miel","pt_u":"Nuage","pt_q":"Flaque"},
+  zh: {"start":"開始遊戲","bestHeight":"最高高度","st_bestScore":"最高分","race1000":"1000 m 競速","race2000":"2000 m","endless":"無盡跳躍","daily":"每日挑戰 · {d}","records":"紀錄","stats":"統計","settings":"設定","testBuild":"","endlessShort":"無盡","dailyShort":"每日挑戰","otherGames":"更多遊戲","navGames":"遊戲","rateUs":"給予評價","privacy":"隱私權","sureQ":"確定嗎？","play":"遊玩","bestAt":"最佳 {v}","firstRun":"你的首次挑戰","shopHint":"點擊購買，技能最多可裝備在<b>3個欄位</b>中。","cantAfford":"還差 {n} 枚金幣","slotFull":"3個技能欄已滿","tagPassive":"被動","tagItem":"道具","ss_dj":"+3 次空中跳躍","ss_shield":"4 s 無敵","ss_charge":"長按蓄力起跳","ss_dash":"側向衝刺","ss_pound":"粉碎尖刺","ss_flick":"空中加速","ss_cling":"吸附牆面","ss_echo":"衝擊波","ss_heal":"+300 HP","ss_pshield":"下局使用","store":"商店","ch_top":"Hoptop","ch_damla":"小水滴","ch_jole":"QQ果凍","ch_yildiz":"小星星","ch_bulut":"棉花雲","ch_cilek":"莓莓","ch_ahtapot":"章魚丸","ch_buz":"冰冰","ch_kaktus":"仙人球","choose":"選擇","chosen":"已選擇","needCoins":"還差 {n}","tapStart":"點擊開始","adPrivacy":"廣告隱私設定","wNeed":"還需要 {n} 枚金幣","wOpen":"{w} 已解鎖！","rvTitle":"再給你一次機會！","rvSub":"觀看一段短廣告，即可從 <b>{m} m</b> 繼續挑戰。","rvWatch":"看廣告繼續","rvWatchS":"免費 · 每局限一次","rvNo":"不用了","rvFail":"目前沒有可觀看的廣告，請稍後再試。","rvBack":"滿血歸來！","tabPlay":"遊玩","navDuel":"對決","dSend":"邀請","dOnline":"線上（最新10位）","dPh":"輸入暱稱…","dIn":"在線","dRace":"競速","recent":"最近10次挑戰","recentNone":"多玩幾局後，這裡就會顯示你的成績圖表。","slingHint":"向後拉，再放開就能跳躍！","holdHint":"長按再放開，就能跳躍！","popped":"爆掉啦！","u_magnet":"超廣吸力","u_magnet_d":"附近的金幣會自動飛向你","u_cdr":"持久強化","u_cdr_d":"強化道具的持續時間增加50%，包含目前生效的道具","u_wide":"穩穩落地","u_wide_d":"更容易落在平台邊緣","saved":"得救了！","glued":"黏住啦！","mileCoin":"{m} m！ +{n} 枚金幣","rocketReady":"{m} m！ 火箭就緒","rocketGo":"火箭發射！","paused":"暫停中","resume":"繼續","restart":"重新開始","retire":"結束挑戰","toMenu":"主選單","quitQ":"要結束這局嗎？","quitNote":"這局不會計入紀錄，但獲得的金幣會保留。","no":"取消","yesQuit":"離開","shop":"商店","leaveShop":"繼續前進","coins":"● {n} 金幣","buy":"購買","owned":"已裝備","full":"欄位已滿","bought":"已購買","pocketQ":"保留到下一局嗎？","pocketNote2":"最多可選擇3個技能，帶到下一次挑戰。","retireOk":"結束並保留","never":"取消","upgTitle":"{m} m 獎勵","upgNote":"選擇一項強化效果，持續到本局結束。","again":"再玩一次","share":"分享","saveImg":"儲存圖片","ovSave":"儲存","copied":"已複製","back":"返回","noRec":"尚無紀錄","today":"今天","sound":"聲音","volume":"音效","musicVol":"音樂","vibration":"震動","sensitivity":"靈敏度","language":"語言","bigUi":"放大介面","reduced":"減少動態效果","skin":"外觀","on":"開啟","off":"關閉","resetRec":"清除紀錄","deleted":"已刪除","record":"最佳 {v}","noRecord":"最佳 —","hudScore":"分數","hudBest":"最高分","hint":"左右滑動 · 落地前一刻點擊：完美彈跳 · 快速向下滑：俯衝","fell":"掉下去啦！","dead":"HP 耗盡！","summit":"登頂成功！ 🎉","retired":"挑戰結束","newRec":"新紀錄！","rankN":"你排名第 #{n} 名","left":"還差 {m} m","ovCombo":"連擊","ovPerfect":"完美彈跳","ovRec":"最佳 {v}","ovGoal":"目標 {m} m","stHeight":"高度","stBest":"最佳","stScore":"分數","stTime":"時間","stCombo":"最高連擊","stPerfect":"完美彈跳","combo":"連擊 ×{n}","mult":" · 分數 ×{m}","milestone":"{m} m！","comboMs":"{n} 連擊！","hurt":"-{n}","perfect":"完美！","perfectN":"完美 ×{n}","near":"好險！ +15","blocked":"成功抵擋","aliens":"外星人區域！小心","zapped":"被電到啦！","grabbed":"被抓住了！快左右滑動","freed":"成功脫困！","pocketMenu":"口袋道具：{s}","pocketShieldMenu":"開局自帶護盾","shareText":"我在 Hoptop 達成了 {v}！快來挑戰：","nick":"暱稱","duelVs":"競速","duelWait":"等待中…","duelAsk":"{n} 想和你比一場！","duelAskSub":"三戰兩勝 · 先到達 1000 m 的玩家贏得該回合","duelYes":"接受","duelNo":"拒絕","duelDeclined":"{n} 目前不想遊玩","duelBusy":"{n} 目前忙碌中","duelUnreach":"無法聯繫對方玩家","duelVsT":"與 {n} 競速","duelStarting":"準備好了嗎？","duelRound":"第 {n} 回合","duelYouWon":"你贏了！","duelWonBy":"{n} 獲勝！","duelDraw":"平手","duelNext":"{s} s 後開始下一回合","duelOppPlaying":"{n} 仍在挑戰中 · {m} m","duelChamp":"競速結束","duelLost":"連線中斷","duelLock":"{n} 選擇了你尚未解鎖的世界","duelLeft":"{n} 已離開競速","rematch":"再戰一場","you":"你","ghost":"幻影","newPlat":"新登場：{s}","w_sehir":"城市","w_orman":"森林","w_col":"沙漠","w_deniz":"海洋","newSkin":"新外觀：{s}","newTitle":"稱號：{s}","st_time":"遊玩時間","gTitle":"我們的其他遊戲","statsShare":"我的 Hoptop 成績：遊玩了 {t}，累計攀升 {m} m！","st_dist":"累計攀升高度","st_bounces":"總彈跳次數","st_maxCombo":"最高連擊","st_runs":"遊玩次數","st_coins":"累計獲得金幣","st_pickups":"累計獲得道具","st_perfects":"完美彈跳","st_fav":"最愛的平台","st_titles":"稱號","sk_dj":"二段跳","sk_dj_d":"在空中點擊即可再次跳躍（可使用3次）","sk_shield":"護盾","sk_shield_d":"4 s 內免疫傷害（冷卻時間 20 s）","sk_charge":"蓄力跳躍","sk_charge_d":"長按蓄力，放開即可大幅跳躍（12 s）","sk_dash":"衝刺","sk_dash_d":"朝面向的方向快速向側邊衝刺（4 s）","sk_pound":"重力猛擊","sk_pound_d":"向下猛擊，粉碎尖刺並高高彈起（10 s）","sk_flick":"空中推進","sk_flick_d":"在半空中再次向上加速（8 s）","sk_cling":"牆面吸附","sk_cling_d":"被動：短暫吸附在牆面上，接著彈跳出去","sk_echo":"迴聲彈跳","sk_echo_d":"被動：每5次彈跳釋放一道衝擊波，清除尖刺並吸引金幣","pw_ring":"救生圈","pw_ring_s":"1次救援","pw_ring_d":"掉出畫面時，能將你向上彈回一次。","pw_glue":"黏膠","pw_glue_s":"5次吸附","pw_glue_d":"差一點錯過平台時，會自動黏住平台邊緣。","pw_shield":"護盾","pw_shield_s":"抵擋2次","pw_shield_d":"抵擋兩次尖刺、螫傷或魚類撞擊。","pw_spring":"超級彈簧","pw_spring_s":"8次跳躍 ×1.5","pw_spring_d":"接下來8次跳躍的高度提升至平常的1.5倍。","pw_magnet":"磁鐵","pw_magnet_s":"250 m 吸引","pw_magnet_d":"在攀升250 m 的過程中，遠處的金幣也會自動飛向你。","pw_feather":"羽毛","pw_feather_s":"8 s 緩降","pw_feather_d":"讓你緩慢下降，只有在下落時才會消耗持續時間。","pw_echo":"迴聲","pw_echo_s":"6道衝擊波","pw_echo_d":"每3次在新高度落地，就會釋放一道衝擊波，清除尖刺、收集金幣並強化該次跳躍。","pw_frost":"冰霜時鐘","pw_frost_s":"10 s 緩速","pw_frost_d":"移動平台和魚類在 10 s 內變慢，而你的速度保持不變。","pw_luck":"幸運落點","pw_luck_s":"5次精準落地","pw_luck_d":"精準落在新高度的平台正中央，即可獲得 +3 枚金幣。","pw_crys":"水晶","pw_crys_s":"4次救援","pw_crys_d":"落地時，脆弱的木板、玻璃和泡泡會變成堅固的水晶。","bullseye":"正中紅心！ +{n}","crysOn":"水晶化！","tele":"瞬間傳送！","whoosh":"咻！","pw_heal":"生命藥水","pw_heal_s":"+300 HP","pw_heal_d":"+300 HP.","i_spring":"超級彈簧！","i_ring":"救生圈！","i_glue":"黏膠！","g_heal":"生命藥水","g_heal_d":"+300 HP","g_pshield":"口袋護盾","g_pshield_d":"下一次挑戰開始時自帶護盾","passive":"被動","i_heart":"+{n} HP","i_shield":"護盾！","i_crystal":"+1 次二段跳","i_feather":"緩慢下降！","i_magnet":"磁鐵！","i_mult":"分數 ×{n}！","i_freeze":"時間暫停！","i_extender":"平台加寬！","i_lucky":"幸運金幣！","u_bounce":"強力彈簧","u_bounce_d":"所有跳躍高度增加20%","u_coin":"金幣雨","u_coin_d":"每枚金幣都算雙倍","skin_classic":"經典","skin_mint":"薄荷綠","skin_rose":"玫瑰粉","skin_nebula":"星雲","skin_gold":"金色","title1":"屋頂探險家","title2":"追雲獵人","title3":"軌道漫遊者","title4":"星塵","title5":"星球跳躍者","pt_n":"石板","pt_b":"推進器","pt_c":"易碎平台","pt_m":"移動平台","pt_p":"彈簧","pt_i":"冰面","pt_a":"磁鐵","ptc_x":"仙人掌","ptc_d":"海市蜃樓","ptc_q":"綠洲","ptc_i":"鹽地","ptc_j":"椰棗糖漿","ptc_u":"沙雲","ptc_v":"滑沙道","ptc_a":"聖甲蟲","ptc_b":"鼓","ptc_m":"魔法飛毯","ptd_x":"海膽","ptd_j":"水母","ptd_i":"滑溜苔蘚","ptd_u":"泡泡","ptd_q":"海綿","ptd_d":"海浪泡沫","ptd_v":"洋流","ptd_a":"海葵","ptd_m":"海龜","ptd_c":"易碎珊瑚","ptd_b":"貝殼","ptd_p":"河豚","pt_x":"尖刺平台","pt_d":"消失平台","pt_v":"輸送帶","pt_s":"商店","pt_g":"地面","pt_j":"蜂蜜","pt_u":"雲朵","pt_q":"小水窪"}
 };
-const t = (k, v = {}) => (TX[S.lang][k] || TX.tr[k] || k).replace(/\{(\w+)\}/g, (_, n) => v[n]);
+// 8 Ara: düello devamı, davet cevabı, rütbeler, üç sekmeli grafik
+const TX_ADD = {
+  tr: {"dCont": "Devam et", "dContC": "{n} altın", "dBusyS": "Müsait değil", "dNoS": "Reddetti", "g1": "Yeni", "g2": "Amatör", "g3": "Çırak", "g4": "Kalfa", "g5": "Usta", "g6": "Büyükusta", "g7": "Ordinaryüs", "g8": "Efsane", "g9": "Ölümsüz", "gUp": "Yeni rütbe!", "gOk": "Harika!", "gRank": "Rütben", "gNext": "Sonraki: {g} · %{p}", "recTop": "En yüksek 10 tırmanışın", "recRank": "Sıralamadaki yerin", "rkYou": "Sen {v} · ilk %{p}", "rkTop": "Zirve {v}", "dFee": "Katılım {f} altın · Kazanan {p} altın alır", "dPoor": "Düello için {n} altın gerekir", "dPrize": "+{n} altın ödül!", "dRefund": "Katılım ücreti iade: {n} altın"},
+  en: {"dCont": "Continue", "dContC": "{n} coins", "dBusyS": "Not available", "dNoS": "Declined", "g1": "Rookie", "g2": "Amateur", "g3": "Apprentice", "g4": "Journeyman", "g5": "Master", "g6": "Grandmaster", "g7": "Virtuoso", "g8": "Legend", "g9": "Immortal", "gUp": "New rank!", "gOk": "Awesome!", "gRank": "Your rank", "gNext": "Next: {g} · {p}%", "recTop": "Your top 10 climbs", "recRank": "Your place in the rankings", "rkYou": "You {v} · top {p}%", "rkTop": "Peak {v}", "dFee": "Entry {f} coins · Winner gets {p}", "dPoor": "You need {n} coins to duel", "dPrize": "+{n} coins prize!", "dRefund": "Entry fee refunded: {n} coins"},
+  pt: {"dCont": "Continuar", "dContC": "{n} moedas", "dBusyS": "Ocupado", "dNoS": "Recusado", "g1": "Novato", "g2": "Amador", "g3": "Aprendiz", "g4": "Veterano", "g5": "Mestre", "g6": "Grão-Mestre", "g7": "Virtuose", "g8": "Lenda", "g9": "Imortal", "gUp": "Novo título!", "gOk": "Demais!", "gRank": "Seu título", "gNext": "Próximo: {g} · {p}%", "recTop": "Suas 10 melhores subidas", "recRank": "Sua posição no ranking", "rkYou": "Você {v} · top {p}%", "rkTop": "Topo {v}", "dFee": "Entrada {f} moedas · Quem vencer leva {p}", "dPoor": "Você precisa de {n} moedas para duelar", "dPrize": "+{n} moedas de prêmio!", "dRefund": "Entrada devolvida: {n} moedas"},
+  es: {"dCont": "Continuar", "dContC": "{n} monedas", "dBusyS": "Ocupado", "dNoS": "Rechazado", "g1": "Novato", "g2": "Aficionado", "g3": "Aprendiz", "g4": "Veterano", "g5": "Maestro", "g6": "Gran Maestro", "g7": "Virtuoso", "g8": "Leyenda", "g9": "Inmortal", "gUp": "¡Nuevo rango!", "gOk": "¡Genial!", "gRank": "Tu rango", "gNext": "Siguiente: {g} · {p}%", "recTop": "Tus 10 mejores ascensos", "recRank": "Tu posición en el ranking", "rkYou": "Tú {v} · top {p}%", "rkTop": "Cima {v}", "dFee": "Entrada {f} monedas · El ganador se lleva {p}", "dPoor": "Necesitas {n} monedas para el duelo", "dPrize": "¡+{n} monedas de premio!", "dRefund": "Entrada devuelta: {n} monedas"},
+  ja: {"dCont": "続ける", "dContC": "{n}コイン", "dBusyS": "取込中", "dNoS": "辞退", "g1": "初心者", "g2": "初級者", "g3": "見習い", "g4": "熟練者", "g5": "達人", "g6": "名人", "g7": "超人", "g8": "伝説", "g9": "不滅", "gUp": "ランクアップ！", "gOk": "やった！", "gRank": "現在のランク", "gNext": "次：{g} · {p}%", "recTop": "自己ベスト10", "recRank": "ランキングでの順位", "rkYou": "あなた {v} · 上位{p}%", "rkTop": "最高 {v}", "dFee": "参加費 {f}コイン · 勝者は {p}コイン", "dPoor": "対決には {n}コインが必要です", "dPrize": "賞金 +{n}コイン！", "dRefund": "参加費を返却：{n}コイン"},
+  id: {"dCont": "Lanjut", "dContC": "{n} koin", "dBusyS": "Sibuk", "dNoS": "Ditolak", "g1": "Pemula", "g2": "Amatir", "g3": "Murid", "g4": "Veteran", "g5": "Master", "g6": "Grandmaster", "g7": "Maestro", "g8": "Legenda", "g9": "Abadi", "gUp": "Rank baru!", "gOk": "Keren!", "gRank": "Rank kamu", "gNext": "Berikutnya: {g} · {p}%", "recTop": "10 pendakian terbaikmu", "recRank": "Posisimu di papan peringkat", "rkYou": "Kamu {v} · top {p}%", "rkTop": "Puncak {v}", "dFee": "Biaya {f} koin · Pemenang dapat {p}", "dPoor": "Butuh {n} koin untuk duel", "dPrize": "Hadiah +{n} koin!", "dRefund": "Biaya dikembalikan: {n} koin"},
+  de: {"dCont": "Weiter", "dContC": "{n} Münzen", "dBusyS": "Beschäftigt", "dNoS": "Abgelehnt", "g1": "Neuling", "g2": "Amateur", "g3": "Lehrling", "g4": "Geselle", "g5": "Meister", "g6": "Großmeister", "g7": "Virtuose", "g8": "Legende", "g9": "Unsterblich", "gUp": "Neuer Rang!", "gOk": "Klasse!", "gRank": "Dein Rang", "gNext": "Nächster: {g} · {p}%", "recTop": "Deine 10 besten Aufstiege", "recRank": "Dein Platz in der Rangliste", "rkYou": "Du {v} · Top {p}%", "rkTop": "Gipfel {v}", "dFee": "Einsatz {f} Münzen · Sieger bekommt {p}", "dPoor": "Du brauchst {n} Münzen für ein Duell", "dPrize": "+{n} Münzen Preisgeld!", "dRefund": "Einsatz zurück: {n} Münzen"},
+  ko: {"dCont": "계속하기", "dContC": "코인 {n}개", "dBusyS": "참여 불가", "dNoS": "거절됨", "g1": "새내기", "g2": "아마추어", "g3": "수련생", "g4": "숙련자", "g5": "달인", "g6": "대가", "g7": "초월자", "g8": "전설", "g9": "불멸", "gUp": "등급 상승!", "gOk": "최고예요!", "gRank": "내 등급", "gNext": "다음: {g} · {p}%", "recTop": "나의 최고 기록 10개", "recRank": "랭킹 내 순위", "rkYou": "나 {v} · 상위 {p}%", "rkTop": "최고 {v}", "dFee": "참가비 코인 {f}개 · 승자는 {p}개", "dPoor": "대결하려면 코인 {n}개가 필요해요", "dPrize": "상금 +{n} 코인!", "dRefund": "참가비 환불: 코인 {n}개"},
+  fr: {"dCont": "Continuer", "dContC": "{n} pièces", "dBusyS": "Occupé", "dNoS": "Refusé", "g1": "Novice", "g2": "Amateur", "g3": "Apprenti", "g4": "Confirmé", "g5": "Maître", "g6": "Grand maître", "g7": "Virtuose", "g8": "Légende", "g9": "Immortel", "gUp": "Nouveau rang !", "gOk": "Génial !", "gRank": "Ton rang", "gNext": "Suivant : {g} · {p} %", "recTop": "Tes 10 meilleures ascensions", "recRank": "Ta place au classement", "rkYou": "Toi {v} · top {p} %", "rkTop": "Sommet {v}", "dFee": "Mise {f} pièces · Le gagnant remporte {p}", "dPoor": "Il te faut {n} pièces pour un duel", "dPrize": "+{n} pièces de prime !", "dRefund": "Mise remboursée : {n} pièces"},
+  zh: {"dCont": "繼續", "dContC": "{n} 枚金幣", "dBusyS": "忙碌中", "dNoS": "已拒絕", "g1": "新手", "g2": "業餘", "g3": "學徒", "g4": "熟手", "g5": "大師", "g6": "宗師", "g7": "超凡", "g8": "傳奇", "g9": "不朽", "gUp": "段位提升！", "gOk": "太棒了！", "gRank": "你的段位", "gNext": "下一階：{g} · {p}%", "recTop": "你的前10名紀錄", "recRank": "你的排行榜名次", "rkYou": "你 {v} · 前 {p}%", "rkTop": "最高 {v}", "dFee": "報名費 {f} 金幣 · 勝者得 {p}", "dPoor": "對決需要 {n} 枚金幣", "dPrize": "獎金 +{n} 金幣！", "dRefund": "已退還報名費：{n} 枚金幣"}
+};
+for (const k in TX_ADD) Object.assign(TX[k], TX_ADD[k]);
+const t = (k, v = {}) => ((TX[S.lang] || TX.en)[k] ?? (S.lang === 'tr' ? TX.tr[k] : TX.en[k]) ?? TX.tr[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n]);
 function applyLang() {
   document.documentElement.lang = S.lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
@@ -1144,12 +1246,13 @@ GOAL_ART.src = 'art/goal.jpg';
 /* =====================================================================
    5. SES — yordamsal. Varsayılan kapalı.
    ===================================================================== */
-let ac = null, master = null, wind = null;
+let ac = null, master = null, musBus = null, wind = null;   // master: efektler (S.vol), musBus: müzik (S.mvol)
 function audio() {
   if (!S.sound) return null;
   try {
-    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); sampLoad(); }
-    master.gain.value = S.vol;
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination);
+      musBus = ac.createGain(); musBus.connect(ac.destination); sampLoad(); }
+    master.gain.value = S.vol; musBus.gain.value = S.mvol;
     if (ac.state !== 'running') ac.resume().catch(() => {});   // iOS: 'interrupted' de olabilir
     return ac;
   } catch { return null; }
@@ -1188,16 +1291,19 @@ const jit = (d = 0.04) => 1 + (Math.random() * 2 - 1) * d;      // aynı ses art
 const MUS = { el: {}, cur: null, want: null, alt: 0, V: 0.5 };
 function musEl(k) {
   let e = MUS.el[k]; if (e) return e;
-  e = new Audio('music/' + k + '.mp3'); e.preload = 'auto'; e.loop = k === 'menu' || k === 'sehir';
-  try { const g = ac.createGain(); g.gain.value = 0; ac.createMediaElementSource(e).connect(g).connect(master); e._g = g; } catch { e._g = null; }
-  if (!e.loop) e.onended = () => {
+  e = new Audio('music/' + k + '.mp3'); e.preload = 'auto';
+  const rep = k === 'menu' || k === 'sehir';   // döngü elle: iOS WebKit, Web Audio'ya bağlı <audio>'da loop'u yok sayıp bitirebiliyor
+  e.loop = rep;
+  try { const g = ac.createGain(); g.gain.value = 0; ac.createMediaElementSource(e).connect(g).connect(musBus); e._g = g; } catch { e._g = null; }
+  e.onended = () => {
     e.currentTime = 0;
     if (MUS.cur !== e) return;
+    if (rep) { e.play().catch(() => {}); return; }
     MUS.alt ^= 1; musicSet(MUS.want);
   };
   MUS.el[k] = e; return e;
 }
-function musGain(e, v, tc) { if (e._g) e._g.gain.setTargetAtTime(v, ac.currentTime, tc); else e.volume = v * S.vol; }
+function musGain(e, v, tc) { if (e._g) e._g.gain.setTargetAtTime(v, ac.currentTime, tc); else e.volume = v * S.mvol; }
 function musicSet(k) {
   MUS.want = k;
   if (!S.sound) {                         // ses kapalı: audio() null döner; çalanı da hemen sustur (Codex P2)
@@ -1212,11 +1318,11 @@ function musicSet(k) {
   if (e) { musGain(e, MUS.V, 0.45); const p = e.play(); if (p) p.catch(() => {}); }
 }
 // İlk dokunuştan önce tarayıcı/WebView çalmaya izin vermeyebilir: her dokunuşta beklenen parça duruyorsa yeniden dene.
-addEventListener('pointerdown', () => { if (MUS.cur && MUS.cur.paused && !document.hidden && audio()) MUS.cur.play().catch(() => {}); }, true);
+addEventListener('pointerdown', () => { if (MUS.cur && MUS.cur.paused && !document.hidden && !appBg && audio()) MUS.cur.play().catch(() => {}); }, true);
 const musicOn = on => musicSet(on ? (WORLD.id === 'sehir' ? 'sehir' : 'world') : state === 'menu' ? 'menu' : null);
 // rüzgâr: süzgeçten geçen gürültü, yükseldikçe artar
-function windOn(on) {
-  musicOn(on);
+function windOn(on, keepMus) {
+  if (!keepMus) musicOn(on);   // keepMus: dükkân/yükseltme ekranında müzik sürer (8 Ara, istek)
   const a = on ? audio() : ac;
   if (!a) return;
   if (!wind && on) {
@@ -1695,9 +1801,9 @@ function diffAt(h) {
 let mode = 'endless', GOALM = 1000, state = 'menu';
 let P, plats, items, parts, popups, waves, trail, camY, maxY, topGen, elapsed, gt, countT, playT = 0;
 function flushTime() { if (playT > 0) { S.st.time = (S.st.time || 0) + playT; playT = 0; save(); } }   // toplam oyun süresi (sn)
-let popT = 0, camIntro = 0, combo, comboT, bestCombo, score, coins, pows, iframes, hurtT, lastLandY, coinsBanked = true;
+let coinBase = 0, popT = 0, camIntro = 0, combo, comboT, bestCombo, score, coins, pows, iframes, hurtT, lastLandY, coinsBanked = true;
 // Turdaki altın kasaya TEK SEFER geçer: bitiş, düello sonu, bağlantı kopması, menüye çıkış ya da yeni tur (reset) — hangisi önce gelirse (Codex)
-function bankRun() { if (!coinsBanked && coins > 0) { S.bank = (S.bank || 0) + coins; save(); } coinsBanked = true; }
+function bankRun() { const d = coins - coinBase; if (!coinsBanked && d > 0) { S.bank = (S.bank || 0) + d; save(); } coinsBanked = true; coinBase = coins; }   // coinBase: düelloda 'Devam et' sonrası önceki altın ikinci kez yatmasın
 let nextMilestone, nextShopM, nextUpgM, nextCosM, chain, perfects, bounces, tapBuf, lastLandT, lastLandV, landedPerfect;
 let echoNext = false, rocketQ = 0, echoTop = 0, luckTop = 0, pgt = 0;   // pgt: hareketli platform saati (Buz saati yavaşlatır)   // 7 Ara: bekleyen yankı/roket kalkışı; echoTop: yankının saydığı en yüksek iniş
 let upg, shakeA, freezeT, ghostRec, ghostPlay, runTypes, scoreF = 0, perfTop = 0, landPY = 0, edgeTop = 0;
@@ -1716,7 +1822,7 @@ function reset() {
   camY = -H * 0.7; maxY = 0; topGen = -40; elapsed = 0; gt = 0;
   upg = { h: 1, coin: 1, reach: 0, pow: 1, pull: 0, wide: 0, got: {} };   // h: zıplama yüksekliği çarpanı
   echoNext = false; rocketQ = 0; echoTop = 0; luckTop = 0; pgt = 0; P.boostT = 0; P.ringT = 0;
-  bankRun(); combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0; coinsBanked = false; ADS.used = false;
+  bankRun(); combo = 0; comboT = 0; bestCombo = 0; score = 0; coins = 0; coinBase = 0; coinsBanked = false; ADS.used = false;
   pows = []; iframes = 0; hurtT = 0; lastLandY = 0; chain = 0; perfects = 0; bounces = 0;
   tapBuf = -9; lastLandT = -9; lastLandV = JUMP; landedPerfect = true; scoreF = 0; perfTop = 0; landPY = 0; edgeTop = 0;
   nextMilestone = 100; nextShopM = SHOP_FIRST; nextUpgM = UPG_EVERY; nextCosM = 1000;
@@ -2493,7 +2599,7 @@ game.addEventListener('pointerup', e => {
 });
 // Menü ekranlarında yatay kaydırma: Oyna / Mağaza / Rekorlar / Düello / Ayarlar arası (düğmenin üstünden başlasa da)
 let swipe = null;
-game.addEventListener('pointerdown', e => { swipe = state === 'menu' && !e.target.closest('input,#tabbar,.dFind') ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() } : null; }, true);
+game.addEventListener('pointerdown', e => { swipe = state === 'menu' && !e.target.closest('input,#tabbar,.dFind,.chSl') ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() } : null; }, true);
 game.addEventListener('pointerup', e => {
   const s = swipe; swipe = null; if (!s || s.id !== e.pointerId || state !== 'menu') return;
   const dx = e.clientX - s.x, dy = e.clientY - s.y;
@@ -4398,7 +4504,7 @@ function powLeft(q, slot) {                           // kalan: kalkan nokta, z�
   if (u === 'hit') return slot ? '×' + Math.ceil(q.left) : `<span class="dots">${'<i></i>'.repeat(Math.ceil(q.left))}</span>`;
   if (u === 'jump') return Math.ceil(q.left) + '↟';
   if (u === 'm') return Math.ceil(q.left) + ' m';
-  return Math.ceil(q.left) + (S.lang === 'tr' ? ' sn' : ' s');
+  return unitFmt(Math.ceil(q.left), 'second');
 }
 const COUNT_IMG = {}; for (const k of ['c3', 'c2', 'c1', 'go']) { COUNT_IMG[k] = new Image(); COUNT_IMG[k].src = `count/${k}.png`; }
 let countShown = 0, countTO = 0;
@@ -4545,7 +4651,7 @@ function buyWorld() {
   }, S.reduced ? 300 : 1500);
 }
 function renderWorldSel() {
-  $('wName').textContent = t('w_' + WORLD.id).toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en');
+  $('wName').textContent = t('w_' + WORLD.id).toLocaleUpperCase(LOC());
   renderLock();
   $('wDots').innerHTML = WORLDS.map(w => `<i class="${w === WORLD ? 'on' : ''}"></i>`).join('');
 }
@@ -4556,7 +4662,7 @@ function togglePause() {
 }
 
 /* ---- dükkân ---- */
-function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = ''; show('shop'); buzz(20); windOn(false); }
+function openShop() { state = 'shop'; renderShop(); $('shopNote').innerHTML = ''; show('shop'); buzz(20); windOn(false, true); }
 const GOODS = Object.keys(POW).map(id => ({ id, price: POW[id].price }));
 const goodName = id => t('pw_' + id);
 const goodDesc = id => t('pw_' + id + '_d');
@@ -4737,10 +4843,10 @@ function endRun(reason, noOffer) {
     if (sub) SFX.record(); else if (reason !== 'retire') setTimeout(() => { if (state === 'over') SFX.over(); }, 350);
   }
   if (mode === 'endless' && score > S.bestScore) S.bestScore = score;
-  if (mode === 'endless') { S.hist.push(m); if (S.hist.length > 10) S.hist.splice(0, S.hist.length - 10); }
+  if (mode === 'endless') { S.hist.push(m); if (S.hist.length > 10) S.hist.splice(0, S.hist.length - 10); if (m > 0) { S.top.push(m); S.top.sort((a, b) => b - a); S.top.splice(10); } }
   flushTime(); S.st.bounces += bounces; S.st.perfects += perfects; S.st.maxCombo = Math.max(S.st.maxCombo, bestCombo);
   for (const k in runTypes) S.st.types[k] = (S.st.types[k] || 0) + runTypes[k];
-  save();
+  save(); gradeCheck(1400);
   lastResult = { mode, m, time: elapsed, score, big, win: reason === 'goal' };
   const win = reason === 'goal';
   $('over').classList.toggle('win', win); const dead = reason !== 'goal' && reason !== 'retire';
@@ -4794,13 +4900,18 @@ function renderList(el, list, me) {
   el.innerHTML = list.length ? list.map((v, i) => `<div class="${v === me ? 'me' : ''}"><span>${i + 1}.</span><span>${fmt(v)}</span></div>`).join('')
     : `<div><span>${t('noRec')}</span><span></span></div>`;
 }
-function fmtDur(sec) {
-  sec = Math.floor(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), tr = S.lang === 'tr';
-  if (h) return h + (tr ? ' sa ' : ' h ') + m + (tr ? ' dk' : ' min');
-  if (m) return m + (tr ? ' dk' : ' min');
-  return sec + (tr ? ' sn' : ' s');
+// sn/dk/sa: her dilde doğru kısaltma (Intl; eski WebView'da düz İngilizce kısaltma)
+function unitFmt(n, unit) {
+  try { return new Intl.NumberFormat(LOC(), { style: 'unit', unit, unitDisplay: 'short' }).format(n); }
+  catch { return n + ' ' + ({ second: 's', minute: 'min', hour: 'h' })[unit]; }
 }
-const nfmt = n => (+n || 0).toLocaleString(S.lang === 'tr' ? 'tr-TR' : 'en-US');
+function fmtDur(sec) {
+  sec = Math.floor(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);
+  if (h) return unitFmt(h, 'hour') + ' ' + unitFmt(m, 'minute');
+  if (m) return unitFmt(m, 'minute');
+  return unitFmt(sec, 'second');
+}
+const nfmt = n => (+n || 0).toLocaleString(LOC());
 function statTiles() {   // 1.3.0: sade — 4 kutu
   const st = S.st;
   return [
@@ -4836,15 +4947,15 @@ function pickChar(ch, el) {
 function renderRecords() {
   flushTime();
   $('recBest').textContent = nfmt(S.best) + ' m';
+  renderGradeCard();
   renderChart();
   $('recGrid').innerHTML = statTiles().map(r => `<div><img src="${r[0]}" alt=""><span><b>${r[1]}</b><small>${r[2]}</small></span></div>`).join('');
   $('shareStatsBtn').querySelector('span').textContent = t('share');
 }
 
 // Son 10 tırmanış: tepeler yumuşak eğriyle birleşir, çizgi ve noktalar yüksekliğe göre renklenir (alçak mavi → turuncu → yüksek altın)
-function renderChart() {
-  const el = $('recChart'), h = (S.hist || []).filter(v => v >= 0).slice(-10);
-  if (h.length < 2) { el.innerHTML = `<h3>${t('recent')}</h3><div class="ce">${t('recentNone')}</div>`; return; }
+function lineChart(h, title, gid) {
+  if (h.length < 2) return `<h3>${title}</h3><div class="ce">${t('recentNone')}</div>`;
   const VW = 300, VH = 132, L = 8, Rr = 8, T = 22, B = 18, top = Math.max(10, ...h) * 1.08;
   const X = i => L + (VW - L - Rr) * i / (h.length - 1), Y = v => T + (VH - T - B) * (1 - v / top);
   const pts = h.map((v, i) => [X(i), Y(v)]);
@@ -4856,16 +4967,49 @@ function renderChart() {
   }
   const col = v => { const u = Math.max(0, Math.min(1, v / top)); return u > 0.66 ? '#ffd34d' : u > 0.33 ? '#ff9a5c' : '#7fd0ff'; };
   const mx = h.indexOf(Math.max(...h)), grid = [0.25, 0.5, 0.75].map(f => `<line x1="${L}" x2="${VW - Rr}" y1="${(T + (VH - T - B) * f).toFixed(1)}" y2="${(T + (VH - T - B) * f).toFixed(1)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/>`).join('');
-  el.innerHTML = `<h3>${t('recent')}</h3><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${t('recent')}">
-    <defs><linearGradient id="cgL" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${VH - B}"><stop offset="0" stop-color="#ffd34d"/><stop offset=".5" stop-color="#ff9a5c"/><stop offset="1" stop-color="#7fd0ff"/></linearGradient>
-    <linearGradient id="cgF" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${VH - B}"><stop offset="0" stop-color="#ffd34d" stop-opacity=".38"/><stop offset=".6" stop-color="#ff9a5c" stop-opacity=".14"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></linearGradient></defs>
+  return `<h3>${title}</h3><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${title}">
+    <defs><linearGradient id="cgL${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${VH - B}"><stop offset="0" stop-color="#ffd34d"/><stop offset=".5" stop-color="#ff9a5c"/><stop offset="1" stop-color="#7fd0ff"/></linearGradient>
+    <linearGradient id="cgF${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${VH - B}"><stop offset="0" stop-color="#ffd34d" stop-opacity=".38"/><stop offset=".6" stop-color="#ff9a5c" stop-opacity=".14"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></linearGradient></defs>
     ${grid}<line x1="${L}" x2="${VW - Rr}" y1="${VH - B}" y2="${VH - B}" stroke="rgba(255,255,255,.18)"/>
-    <path d="${d} L${X(h.length - 1).toFixed(1)},${VH - B} L${L},${VH - B} Z" fill="url(#cgF)"/>
-    <path d="${d}" fill="none" stroke="url(#cgL)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d} L${X(h.length - 1).toFixed(1)},${VH - B} L${L},${VH - B} Z" fill="url(#cgF${gid})"/>
+    <path d="${d}" fill="none" stroke="url(#cgL${gid})" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     ${pts.map((q, i) => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === mx ? 5.5 : 3.8}" fill="${col(h[i])}" stroke="#1b1433" stroke-width="1.6"/>`).join('')}
     <text x="${pts[mx][0].toFixed(1)}" y="${(pts[mx][1] - 10).toFixed(1)}" text-anchor="${mx === 0 ? 'start' : mx === h.length - 1 ? 'end' : 'middle'}" fill="#ffd34d" font-size="12" font-weight="900">${nfmt(h[mx])} m</text>
     <text x="${X(h.length - 1).toFixed(1)}" y="${VH - 3}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="10" font-weight="700">${nfmt(h[h.length - 1])} m</text>
   </svg>`;
+}
+
+// 8 Ara (istek): Rekorlar grafiği üç sekme (yatay kaydırma + noktalar): son 10 · en yüksek 10 · sıralamadaki yerin
+function rankChart() {
+  const top = S.wTop, me = S.best || 0, VW = 300, VH = 132, L = 8, Rr = 8, T = 24, B = 18;
+  // oyuncu dağılımı: yükseğe çıkanlar üstel azalır; "ilk %p" = senden yükseğe çıkanların oranı
+  const pct = Math.max(0.01, 100 * Math.exp(-me / 1100)), pTxt = pct < 1 ? pct.toFixed(2) : pct < 10 ? pct.toFixed(1) : Math.round(pct);
+  const X = v => L + (VW - L - Rr) * Math.pow(Math.min(1, v / top), 0.42), dens = v => Math.exp(-v / 1100);   // logaritmik eksen benzeri: alttaki kalabalık görünür
+  const pts = []; for (let i = 0; i <= 60; i++) { const v = top * Math.pow(i / 60, 1 / 0.42); pts.push([X(v), T + (VH - T - B) * (1 - Math.max(0.02, dens(v)))]); }
+  const d = 'M' + pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' L');
+  const mx = X(me), my = T + (VH - T - B) * (1 - Math.max(0.02, dens(me)));
+  return `<h3>${t('recRank')}</h3><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${t('recRank')}">
+    <defs><linearGradient id="rkF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd0ff" stop-opacity=".45"/><stop offset=".6" stop-color="#ff9a5c" stop-opacity=".25"/><stop offset="1" stop-color="#ffd34d" stop-opacity=".35"/></linearGradient></defs>
+    <line x1="${L}" x2="${VW - Rr}" y1="${VH - B}" y2="${VH - B}" stroke="rgba(255,255,255,.18)"/>
+    <path d="${d} L${VW - Rr},${VH - B} L${L},${VH - B} Z" fill="url(#rkF)"/>
+    <path d="${d}" fill="none" stroke="#ffd34d" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T - 4}" y2="${VH - B}" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.5" fill="#fff" stroke="#1b1433" stroke-width="1.8"/>
+    <text x="${Math.min(VW - 70, Math.max(L, mx - 30)).toFixed(1)}" y="${T - 8}" fill="#fff" font-size="11.5" font-weight="900">${t('rkYou', { v: nfmt(me) + ' m', p: pTxt })}</text>
+    <circle cx="${VW - Rr}" cy="${(T + (VH - T - B) * 0.98).toFixed(1)}" r="4.5" fill="#ffd34d"/>
+    <text x="${VW - Rr}" y="${VH - 3}" text-anchor="end" fill="#ffd34d" font-size="10.5" font-weight="900">${t('rkTop', { v: nfmt(top) + ' m' })}</text>
+    <text x="${L}" y="${VH - 3}" fill="rgba(255,255,255,.55)" font-size="10" font-weight="700">0 m</text>
+  </svg>`;
+}
+function renderChart() {
+  const el = $('recChart'), hist = (S.hist || []).filter(v => v >= 0).slice(-10), top = (S.top || []).slice(0, 10);
+  const prev = el.querySelector('.chSl'), at = prev ? prev.scrollLeft : 0;
+  el.innerHTML = `<div class="chSl"><section>${lineChart(hist, t('recent'), 'a')}</section><section>${lineChart(top, t('recTop'), 'b')}</section><section>${rankChart()}</section></div><div class="chDots"><i class="on"></i><i></i><i></i></div>`;
+  const sl = el.querySelector('.chSl'), dots = [...el.querySelectorAll('.chDots i')];
+  const upd = () => { const k = Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth)); dots.forEach((d, i) => d.classList.toggle('on', i === k)); };
+  sl.addEventListener('scroll', upd, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', () => sl.scrollTo({ left: i * sl.clientWidth, behavior: S.reduced ? 'auto' : 'smooth' })));
+  sl.scrollLeft = at; upd();
 }
 
 /* ---- paylaş / resim ---- */
@@ -4904,7 +5048,7 @@ async function statsCard() {
   x.fillStyle = bg; x.fillRect(0, 0, 1080, 1080); x.textAlign = 'center';
   const g = x.createLinearGradient(0, 90, 0, 210); g.addColorStop(0, '#ffe27a'); g.addColorStop(1, '#ff8a5c');
   x.fillStyle = g; x.font = '900 120px system-ui'; x.fillText('HOPTOP', 540, 200);
-  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 40px system-ui'; x.fillText(t('bestHeight').toLocaleUpperCase(S.lang === 'tr' ? 'tr' : 'en'), 540, 300);
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 40px system-ui'; x.fillText(t('bestHeight').toLocaleUpperCase(LOC()), 540, 300);
   x.fillStyle = '#ffd34d'; x.font = '900 130px system-ui'; x.fillText(nfmt(S.best) + ' m', 540, 430);
   const tiles = statTiles();
   for (let k = 0; k < tiles.length; k++) {
@@ -4947,10 +5091,10 @@ function syncSettings() {
   oo('tSound', S.sound); oo('tVib', S.vib);
   $('ver').textContent = 'Hoptop v' + VERSION + ' · Futurastic';
   $('resetBtn').textContent = t('resetRec'); resetArm = false;
-  $('tLang').textContent = S.lang === 'tr' ? 'Türkçe' : 'English';
+  $('tLang').textContent = LANGS[S.lang][0];
   $('nick').value = S.nick;
   $('tSkin').textContent = t('skin_' + S.skin);
-  $('sens').value = S.sens; $('vol').value = S.vol;
+  $('sens').value = S.sens; $('vol').value = S.vol; $('mvol').value = S.mvol;
 }
 
 /* ---- düğmeler ---- */
@@ -4971,10 +5115,10 @@ let duel = { on: false, opp: null, inv: null, ask: null, round: 0, wins: [0, 0],
 const advertise = () => state === 'menu' || state === 'duelover';
 function netSync() {
   const adv = advertise() && !duel.on;
-  if (NATIVE) { try { window.HoptopApp.postMessage(JSON.stringify({ net: 'on', adv, id: S.nid, nick: S.nick, ch: S.char })); } catch (_) {} }
+  if (NATIVE) { try { window.HoptopApp.postMessage(JSON.stringify({ net: 'on', adv, id: S.nid, nick: S.nick, ch: S.char, gr: S.grade | 0 })); } catch (_) {} }
   else if ('BroadcastChannel' in window) {
     if (!NET.bc) { NET.bc = new BroadcastChannel('hoptop-net'); NET.bc.onmessage = e => netIn(e.data); }
-    if (adv) NET.bc.postMessage({ t: 'hello', id: S.nid, nick: S.nick, ch: S.char });
+    if (adv) NET.bc.postMessage({ t: 'hello', id: S.nid, nick: S.nick, ch: S.char, gr: S.grade | 0 });
     const now = performance.now(); let ch = false;
     for (const [id, p] of NET.peers) if (now - p.seen > 6000) { NET.peers.delete(id); ch = true; }
     if (ch) renderPeers();
@@ -4990,7 +5134,7 @@ function netSync() {
 }
 function duelSend(m, to) {
   const id = to || (duel.opp && duel.opp.id); if (!id) return;
-  m.from = S.nid; m.nick = S.nick; m.ch = S.char; m.wun = S.wun; duel.sentT = performance.now();   // wun: açık dünyalar (8 Ara, Codex P1)
+  m.from = S.nid; m.nick = S.nick; m.ch = S.char; m.wun = S.wun; m.gr = S.grade | 0; duel.sentT = performance.now();   // wun: açık dünyalar (8 Ara, Codex P1)
   if (BOTS.has(id)) return botRecv(id, m);
   if (NATIVE) { try { window.HoptopApp.postMessage(JSON.stringify({ net: 'send', to: id, m })); } catch (_) {} }
   else if (NET.bc) NET.bc.postMessage({ t: 'msg', to: id, m });
@@ -5000,12 +5144,12 @@ function netIn(o) {
   if (!o || typeof o !== 'object') return;
   if (o.t === 'peers' && Array.isArray(o.list)) {                 // uygulama: Bonjour'da görünen güncel liste
     NET.peers.clear();
-    for (const p of o.list.slice(0, 8)) if (p && p.id && p.id !== S.nid && !BOTS.has(String(p.id))) NET.peers.set(String(p.id), { id: String(p.id), nick: cleanNick(p.nick) || '?', ch: String(p.ch || 'top') });
+    for (const p of o.list.slice(0, 8)) if (p && p.id && p.id !== S.nid && !BOTS.has(String(p.id))) NET.peers.set(String(p.id), { id: String(p.id), nick: cleanNick(p.nick) || '?', ch: String(p.ch || 'top'), gr: grOk(p.gr) });
     renderPeers();
   } else if (o.t === 'hello') {                                    // tarayıcı: komşu sekme
     if (!o.id || o.id === S.nid) return;
     const had = NET.peers.has(o.id);
-    NET.peers.set(String(o.id), { id: String(o.id), nick: cleanNick(o.nick) || '?', ch: String(o.ch || 'top'), seen: performance.now() });
+    NET.peers.set(String(o.id), { id: String(o.id), nick: cleanNick(o.nick) || '?', ch: String(o.ch || 'top'), gr: grOk(o.gr), seen: performance.now() });
     if (!had) renderPeers();
   } else if (o.t === 'msg') {
     if (o.to && o.to !== S.nid) return;
@@ -5029,47 +5173,94 @@ function renderPeers() {
 }
 function duelInvite(id) {
   const p = NET.peers.get(id) || BOTS.get(id); if (!p || duel.on || duel.inv || state !== 'menu' && state !== 'duelover') return;   // aynı anda tek davet (Codex)
+  if (duel.rej && duel.rej.id === id) return;
+  if (duelPoor()) { banner(t('dPoor', { n: nfmt(duelFee()) })); SFX.hurt && SFX.hurt(); return; }   // katılım ücreti yetmiyor                    // "Müsait değil/Reddetti" yazısı 2 sn sürer
   duel.inv = { id, nick: p.nick, t: performance.now() }; renderPeers(); duelSend({ t: 'inv' }, id);
 }
 /* ---- 6 Ara (istek): Düello sekmesi. Liste: aynı ağdaki gerçek oyuncular önce, 10'a kadar dile özel adlı rakiplerle dolar.
    Rakip yoksa yerel rakip aynı mesaj akışını (kabul, tur, konum, sonuç) taklit eder; oyun akışı gerçek düelloyla birebir aynı. */
+// 8 Ara (istek): adlar "biraz nick, biraz gerçek" (ayaz_tuna, mert3b, zeki05, ada_oyku97, bahattin_ak, drokyanus,
+// celestian27, miyase_yil). Her dilin kendi ad/soyad havuzu; dörtte biri başka ülkelerden (oyun her yerde oynanıyor).
 const BOTN = {
-  tr: { a: ['emir', 'cesur', 'hiz', 'can', 'ruzgar', 'yildiz', 'kaplan', 'efe', 'ada', 'ela', 'mert', 'kartal', 'simsek', 'bulut', 'atlas', 'duman', 'kuzey', 'baris', 'ege', 'umut', 'ayaz', 'tuna', 'pars', 'yigit', 'mira', 'defne', 'arda', 'alp', 'kaan', 'sila', 'nehir', 'toprak', 'bora', 'asya', 'eylul', 'poyraz', 'firtina', 'zipzip', 'cimcim', 'pofuduk', 'ceylan', 'sahin', 'gokce', 'azra', 'berk', 'oyku', 'tospik', 'kivilcim'],
-        b: ['', '', '', '', 'can', 'han', 'yus', 'cik', 'can', 'oglu'] },
-  en: { a: ['swift', 'jumpy', 'sky', 'nova', 'blaze', 'pixel', 'echo', 'luna', 'max', 'leo', 'zoe', 'ace', 'frost', 'storm', 'milo', 'ruby', 'zed', 'kira', 'neo', 'finn', 'jade', 'rex', 'ivy', 'bolt', 'hopper', 'cosmo', 'dash', 'zippy', 'nora', 'theo', 'bean', 'mochi', 'sunny', 'spark', 'otto', 'pip'],
-        b: ['', '', '', '', 'y', 'er', 'z', 'o', 'ster', 'kid'] }
+  tr: { f: ['ayaz', 'mert', 'zeki', 'ada', 'oyku', 'bahattin', 'miyase', 'emir', 'elif', 'kaan', 'defne', 'yigit', 'zeynep', 'arda', 'ecrin', 'burak', 'sila', 'tuna', 'ebru', 'kerem', 'nehir', 'onur', 'irem', 'serkan', 'damla', 'hakan', 'esra', 'batu', 'melis', 'cem'],
+        l: ['tuna', 'ak', 'yilmaz', 'kaya', 'demir', 'sahin', 'celik', 'yildiz', 'aydin', 'ozturk', 'arslan', 'dogan', 'kilic', 'yil', 'koc', 'kurt', 'polat', 'erdem'],
+        w: ['drokyanus', 'sergerdee', 'zipzip', 'pofuduk', 'tospik', 'kivilcim', 'firtina', 'cimcim', 'gokkusak', 'sihirbaz', 'bulutcuk', 'kartal'] },
+  en: { f: ['liam', 'noah', 'emma', 'olivia', 'jack', 'ava', 'ethan', 'mia', 'leo', 'zoe', 'mason', 'chloe', 'ryan', 'lily', 'owen', 'grace'],
+        l: ['smith', 'brown', 'miller', 'davis', 'wilson', 'taylor', 'clark', 'hall', 'young', 'king', 'reed', 'cole'],
+        w: ['celestian', 'skyhopper', 'pixelfox', 'frostbyte', 'neonowl', 'starhop', 'zephyrix', 'quarkle', 'bouncer', 'cloudkid'] },
+  pt: { f: ['lucas', 'gabriel', 'julia', 'ana', 'pedro', 'matheus', 'bia', 'larissa', 'rafa', 'bruna', 'davi', 'lara', 'caio', 'yasmin'],
+        l: ['silva', 'santos', 'oliveira', 'souza', 'lima', 'costa', 'pereira', 'almeida', 'rocha', 'gomes'],
+        w: ['pulinho', 'saltador', 'foguetinho', 'brisa', 'trovao', 'estrelado', 'gatuno', 'zoeira'] },
+  es: { f: ['mateo', 'santi', 'valentina', 'sofia', 'diego', 'camila', 'emiliano', 'ximena', 'juan', 'lucia', 'nico', 'renata', 'leo', 'regina'],
+        l: ['garcia', 'lopez', 'martinez', 'hdez', 'gonzalez', 'rdz', 'ramirez', 'torres', 'flores', 'cruz'],
+        w: ['saltarin', 'cohetito', 'trueno', 'estrellita', 'lunatico', 'chispa', 'rebote', 'gatito'] },
+  ja: { f: ['haruto', 'yui', 'sora', 'ren', 'kaito', 'aoi', 'hina', 'yuto', 'mei', 'riku', 'sakura', 'takumi', 'rin', 'hiro'],
+        l: ['sato', 'suzuki', 'tanaka', 'ito', 'watanabe', 'yamamoto', 'nakamura', 'kato', 'mori', 'abe'],
+        w: ['pyonpyon', 'hoshizora', 'kumo', 'mochimochi', 'neko', 'usagi', 'tobu', 'kirakira'] },
+  id: { f: ['budi', 'putri', 'rizky', 'ayu', 'dimas', 'sari', 'fajar', 'dewi', 'bayu', 'nadia', 'adit', 'intan', 'raka', 'salsa'],
+        l: ['pratama', 'santoso', 'wijaya', 'saputra', 'hidayat', 'kusuma', 'setiawan', 'nugroho', 'putra', 'lestari'],
+        w: ['loncat', 'bintang', 'kilat', 'awan', 'roket', 'gesit', 'meong', 'hoki'] },
+  de: { f: ['lukas', 'leon', 'mia', 'emma', 'finn', 'lena', 'jonas', 'hannah', 'paul', 'lara', 'ben', 'marie', 'noah', 'lina'],
+        l: ['mueller', 'schmidt', 'schneider', 'fischer', 'weber', 'meyer', 'wagner', 'becker', 'hoffmann', 'koch'],
+        w: ['huepfer', 'sternchen', 'blitz', 'wolke', 'rakete', 'flummi', 'kobold', 'sprung'] },
+  ko: { f: ['minjun', 'seoyeon', 'jiho', 'haeun', 'doyoon', 'jiwoo', 'seojun', 'yuna', 'hajun', 'subin', 'eunwoo', 'chaewon'],
+        l: ['kim', 'lee', 'park', 'choi', 'jung', 'kang', 'cho', 'yoon', 'jang', 'lim'],
+        w: ['tokki', 'byeol', 'gureum', 'jjang', 'bbang', 'nabi', 'hoppang', 'dalbit'] },
+  fr: { f: ['lucas', 'hugo', 'lea', 'chloe', 'louis', 'manon', 'jules', 'ines', 'gabin', 'camille', 'tom', 'louise', 'nolan', 'jade'],
+        l: ['martin', 'bernard', 'dubois', 'thomas', 'robert', 'petit', 'durand', 'leroy', 'moreau', 'simon'],
+        w: ['sautille', 'etoile', 'fusee', 'nuage', 'eclair', 'zebulon', 'chaton', 'rebond'] },
+  zh: { f: ['weiting', 'yuhan', 'chenghan', 'yuxuan', 'jiahui', 'zihan', 'pinyu', 'shihan', 'boyu', 'yating', 'kaiwen', 'xinyi'],
+        l: ['chen', 'lin', 'huang', 'chang', 'lee', 'wang', 'wu', 'liu', 'tsai', 'yang'],
+        w: ['tiaotiao', 'xingxing', 'xiaoyun', 'paopao', 'maomao', 'feifei', 'didi', 'qiqi'] }
 };
 function botNick() {
-  const L = BOTN[S.lang === 'tr' ? 'tr' : 'en'], r = Math.random, a = L.a[r() * L.a.length | 0];
-  let n = a + L.b[r() * L.b.length | 0];
-  const k = r();
-  // gerçek oyuncu adı gibi: çoğu küçük harf + sayı (emiryus, cesur04, hizcan22)
-  if (k < 0.55) n += (r() < 0.3 ? '0' + (1 + (r() * 9 | 0)) : String(1 + (r() * 98 | 0)));
-  else if (k < 0.68) n += '_' + L.a[r() * L.a.length | 0];
-  else if (k < 0.78) n += String((r() < 0.5 ? 2000 : 1990) + (r() * 20 | 0));
-  else if (k < 0.84) n = n[0].toUpperCase() + n.slice(1);
+  const r = Math.random, pk = a => a[r() * a.length | 0], d2 = () => String(r() * 100 | 0).padStart(2, '0');
+  const keys = Object.keys(BOTN), L = r() < 0.75 ? (BOTN[S.lang] || BOTN.en) : BOTN[pk(keys)];
+  const f = pk(L.f), l = pk(L.l), w = pk(L.w), k = r();
+  let n;
+  if (k < 0.16) n = f + '_' + l;                                            // ayaz_tuna
+  else if (k < 0.28) n = f + (1 + (r() * 9 | 0)) + 'abcdefkmrsxz'[r() * 12 | 0];   // mert3b
+  else if (k < 0.44) n = f + d2();                                         // zeki05
+  else if (k < 0.54) n = f + '_' + pk(L.f) + d2();                         // ada_oyku97
+  else if (k < 0.64) n = f + '_' + l.slice(0, 2 + (r() * 2 | 0));          // bahattin_ak, miyase_yil
+  else if (k < 0.76) n = w;                                                // drokyanus
+  else if (k < 0.88) n = w + d2();                                         // celestian27
+  else if (k < 0.94) n = f + l;
+  else n = f[0].toUpperCase() + f.slice(1) + (r() < 0.5 ? '' : d2());
   return cleanNick(n);
 }
+// 8 Ara (istek): "Çevrimiçi (Son 10)" başlığının sağında 1.000-100.000 arası sayı. Aynı gün içinde uygulama yeniden
+// açılınca önceki sayının dörtte birinin altına düşmez; gün değişince serbest.
+function onlineCount() {
+  const day = todayStr(), o = S.onl;
+  if (o && o.boot === BOOT_ID) { if (o.d !== day) { o.d = day; save(); } return o.n; }   // bu açılışta sabit; gece yarısını geçerse gösterilen sayı yeni günün tabanı olur (Codex)
+  let n = 1000 + Math.floor(Math.random() * 99001);
+  if (o && o.d === day && o.n > 0) n = Math.min(100000, Math.max(n, Math.ceil(o.n / 4), 1000));
+  S.onl = { d: day, n, boot: BOOT_ID }; save();
+  return n;
+}
+const BOOT_ID = Math.random().toString(36).slice(2, 8);
 const BOTS = new Map();                                  // id → { id, nick, ch, sk }
 function botFill() {
   for (const [id] of BOTS) if (Math.random() < 0.3 && !(duel.opp && duel.opp.id === id) && !(duel.inv && duel.inv.id === id)) BOTS.delete(id);   // biri çıkar, biri gelir
   const need = Math.max(0, 10 - NET.peers.size), ids = [...BOTS.keys()];
   while (ids.length > need) { const id = ids.pop(); if (!(duel.inv && duel.inv.id === id)) BOTS.delete(id); }
-  while (BOTS.size < need) { const id = 'r' + Math.random().toString(36).slice(2, 10); BOTS.set(id, { id, nick: botNick(), ch: CHARS[Math.random() * CHARS.length | 0].id, sk: 0.3 + Math.random() * 0.5 }); }
+  while (BOTS.size < need) { const id = 'r' + Math.random().toString(36).slice(2, 10); BOTS.set(id, { id, nick: botNick(), ch: CHARS[Math.random() * CHARS.length | 0].id, sk: 0.3 + Math.random() * 0.5, gr: botGrade() }); }
 }
 function openDuel() { botFill(); renderDuel(); $('dNick').placeholder = t('dPh'); show('duelScr'); $('duelScr').scrollTop = 0; }
 function renderDuel() {
   const el = $('dList'); if (!el) return;
   const list = [...NET.peers.values(), ...BOTS.values()].slice(0, 10);
-  $('dCount').textContent = list.length;
+  $('dCount').textContent = nfmt(onlineCount());
+  const fe = $('dFee'), poor = duelPoor(); fe.textContent = t('dFee', { f: nfmt(duelFee()), p: nfmt(duelPrize()) }); fe.classList.toggle('poor', poor);
   el.textContent = '';
   for (const p of list) {
-    const b = document.createElement('button'), wait = duel.inv && duel.inv.id === p.id;
-    b.className = 'dRowP' + (wait ? ' wait' : ''); b.dataset.go = 'invite'; b.dataset.id = p.id;
+    const b = document.createElement('button'), wait = duel.inv && duel.inv.id === p.id, rj = duel.rej && duel.rej.id === p.id ? duel.rej.k : '';
+    b.className = 'dRowP' + (wait ? ' wait' : '') + (rj ? ' rej' + (rj === 'busy' ? ' busy' : '') : '') + (poor && !wait && !rj ? ' poor' : ''); b.dataset.go = 'invite'; b.dataset.id = p.id;
     const nm = document.createElement('span'); nm.className = 'pn'; nm.textContent = p.nick;
     const sm = document.createElement('small'); sm.textContent = '● ' + t('dIn'); nm.appendChild(sm);
-    const em = document.createElement('em'); em.textContent = wait ? t('duelWait') : t('dRace');
-    b.append(nm, em); el.appendChild(b);
+    const em = document.createElement('em'); em.textContent = wait ? t('duelWait') : rj ? t(rj === 'busy' ? 'dBusyS' : 'dNoS') : t('dRace');
+    b.append(p.gr ? gradeImg(p.gr) : '', nm, em); el.appendChild(b);
   }
 }
 // adla davet: aynı ağda o ad varsa ona, yoksa o adla bir rakibe
@@ -5077,7 +5268,7 @@ $('dFind').addEventListener('submit', e => {
   e.preventDefault(); const inp = $('dNick'), n = cleanNick(inp.value); inp.blur(); if (!n || duel.on || duel.inv) return;
   const lo = n.toLocaleLowerCase('tr');
   let p = [...NET.peers.values(), ...BOTS.values()].find(q => q.nick.toLocaleLowerCase('tr') === lo);
-  if (!p) { const id = 'r' + Math.random().toString(36).slice(2, 10); p = { id, nick: n, ch: CHARS[Math.random() * CHARS.length | 0].id, sk: 0.3 + Math.random() * 0.5 }; BOTS.set(id, p); }
+  if (!p) { const id = 'r' + Math.random().toString(36).slice(2, 10); p = { id, nick: n, ch: CHARS[Math.random() * CHARS.length | 0].id, sk: 0.3 + Math.random() * 0.5, gr: botGrade() }; BOTS.set(id, p); }
   inp.value = ''; SFX.click(); duelInvite(p.id); renderDuel();
 });
 // Yerel rakip: gerçek eşin gönderdiği mesajların aynısını, insan gibi gecikmelerle üretir
@@ -5086,22 +5277,30 @@ function botSay(id, o, ms) { setTimeout(() => { const b = BOTS.get(id); if (b) d
 function botRecv(id, m) {
   const b = BOTS.get(id); if (!b) return;
   if (m.t === 'inv') {
-    if (Math.random() < 0.08) return botSay(id, { t: 'busy' }, 1500 + Math.random() * 2000);
-    botSay(id, { t: 'acc' }, 1100 + Math.random() * 2400);
+    // 8 Ara (istek): "Bekleniyor" 2-5 sn; sonra %50 kabul, %30 müsait değil, %20 reddetti
+    const wait = 2000 + Math.random() * 3000, r = Math.random();
+    if (r >= 0.5) return botSay(id, { t: r < 0.8 ? 'busy' : 'no' }, wait);
+    botSay(id, { t: 'acc' }, wait);
     clearInterval(BOTRUN.hb); BOTRUN.id = id;
     BOTRUN.hb = setInterval(() => { if (!duel.on && !(duel.inv && duel.inv.id === id)) { if (performance.now() - (BOTRUN.idleT || 0) > 20000) clearInterval(BOTRUN.hb); return; }
       BOTRUN.idleT = performance.now(); if (duel.on && duel.opp && duel.opp.id === id) botSay(id, { t: 'hb' }, 0); }, 1000);
   } else if (m.t === 'round') {
     botSay(id, { t: 'go', n: m.n }, 250 + Math.random() * 250);
     BOTRUN.id = id; botRound(id, b, +m.n);
-  } else if (m.t === 'bye') { if (BOTRUN.id === id) clearInterval(BOTRUN.run); }
+  } else if (m.t === 'contq') botSay(id, { t: 'contok', n: m.n }, 150 + Math.random() * 200);   // yerel rakip devamı hep kabul eder
+  else if (m.t === 'bye') { if (BOTRUN.id === id) clearInterval(BOTRUN.run); }
 }
 function botRound(id, b, n) {
   clearInterval(BOTRUN.run);
   // beceri: rakibin önceki turu kazanması zorlaştırır, kaybetmesi kolaylaştırır (çekişmeli dursun)
-  const lead = duel.wins[1] - duel.wins[0], sk = Math.max(0.12, Math.min(0.9, b.sk - lead * 0.12));
-  const goal = Math.random() < 0.25 + sk * 0.5, v = 5.6 + sk * 4 + Math.random() * 1.2;   // m/sn
-  const mEnd = goal ? DUEL_GOAL : Math.round(120 + Math.random() * (DUEL_GOAL - 200)), tEnd = mEnd / v * (0.92 + Math.random() * 0.16);
+  // 8 Ara (istek): zorluk rakibin rütbesine göre. Süre, oyuncunun kendi 1000 m hızına (TREF) oranla: 7-8 neredeyse yenilmez,
+  // 9 ancak kusursuz bir koşuyla (oyuncunun en iyisinin %12 altı) yenilir. Alt rütbelerde eski "çekişmeli dursun" esnekliği kalır.
+  const g = b.gr || 4, lead = duel.wins[1] - duel.wins[0];
+  const MUL = [1.4, 1.9, 1.6, 1.4, 1.25, 1.12, 1.04, 0.97, 0.93, 0.88][g], GP = [0.6, 0.45, 0.55, 0.65, 0.75, 0.85, 0.92, 0.97, 0.99, 1][g];
+  const rub = g <= 6 ? 1 + lead * 0.07 : 1, jit = g >= 7 ? 0.03 : 0.08;
+  const goal = Math.random() < GP - (g <= 6 ? lead * 0.08 : 0);
+  const tGoal = duelRef() * MUL * rub * (1 + (Math.random() * 2 - 1) * jit), v = DUEL_GOAL / tGoal;   // m/sn
+  const mEnd = goal ? DUEL_GOAL : Math.round(120 + Math.random() * (DUEL_GOAL - 200)), tEnd = goal ? tGoal : mEnd / v;
   let tt = -1, lastGt = 0, lastNow = 0, sent = false;
   // 6 Ara (istek: "AI karakteri zıplamıyor"): bot artık düz kaymıyor; platformdan platforma gerçek zıplama yaylarıyla çıkar.
   // Her sıçrayış: kalkış → hedef (mümkünse oyuncunun da gördüğü gerçek bir platform), yükselip inen yay, inişte kısa duruş.
@@ -5135,24 +5334,28 @@ function botRound(id, b, n) {
     botSay(id, { t: 'pos', n, x: Math.round(x), y: Math.round(-Math.max(0, mm) * PX_PER_M - R - arc), m: Math.max(0, Math.floor(mm)) }, 0);
   }, 40);
 }
+const grOk = v => { v = v | 0; return v >= 1 && v <= 9 ? v : 0; };   // ağdan gelen rütbe (Codex P3)
 function duelMsg(m) {
-  const from = String(m.from), nick = cleanNick(m.nick) || '?', ch = String(m.ch || 'top');
+  const from = String(m.from), nick = cleanNick(m.nick) || '?', ch = String(m.ch || 'top'), gr = grOk(m.gr);
   // Rakibin açık dünyaları; alan yoksa (kilitsiz eski sürüm ya da yerel rakip) hepsi açık sayılır
   const wun = Array.isArray(m.wun) ? m.wun.filter(x => typeof x === 'string').slice(0, 8) : null;
-  if (duel.on && duel.opp && from === duel.opp.id) { duel.lastRx = performance.now(); duel.opp.nick = nick; duel.opp.ch = ch; duel.opp.wun = wun; }
+  if (duel.on && duel.opp && from === duel.opp.id) { duel.lastRx = performance.now(); duel.opp.nick = nick; duel.opp.ch = ch; duel.opp.wun = wun; if (gr) duel.opp.gr = gr; }
   switch (m.t) {
     case 'inv':
-      if (duel.on || !advertise() || duel.ask) return duelSend({ t: 'busy' }, from);
+      if (duel.on || !advertise() || duel.ask || duelPoor()) return duelSend({ t: 'busy' }, from);
       if (duel.inv && duel.inv.id === from) {                    // ikisi aynı anda davet etti: küçük kimlik ev sahibi
-        duel.inv = null; duelBegin({ id: from, nick, ch, wun }, S.nid < from); return; }
-      duel.ask = { id: from, nick, ch, wun, t: performance.now() }; $('dAskT').textContent = t('duelAsk', { n: nick }); show('duelAsk'); SFX.combo(); haptic('medium');
+        duel.inv = null; duelBegin({ id: from, nick, ch, wun, gr }, S.nid < from); return; }
+      duel.ask = { id: from, nick, ch, wun, gr, t: performance.now() }; $('dAskT').textContent = t('duelAsk', { n: nick }); show('duelAsk'); SFX.combo(); haptic('medium');
       return;
     case 'acc':
-      if (duel.inv && duel.inv.id === from && !duel.on && advertise()) { duel.inv = null; duelBegin({ id: from, nick, ch, wun }, true); }
+      if (duel.inv && duel.inv.id === from && !duel.on && advertise()) { duel.inv = null; duelBegin({ id: from, nick, ch, wun, gr }, true); }
       else duelSend({ t: 'bye' }, from);                           // süresi dolmuş/oyundayken gelen kabul: karşı taraf beklemesin (Codex)
       return;
     case 'no': case 'busy':
-      if (duel.inv && duel.inv.id === from) { duel.inv = null; renderPeers(); banner(t(m.t === 'no' ? 'duelDeclined' : 'duelBusy', { n: nick })); } return;
+      if (duel.inv && duel.inv.id === from) {                    // 8 Ara: cevap 2 sn düğmede yazar, sonra "Yarış" geri gelir
+        duel.inv = null; const rj = duel.rej = { id: from, k: m.t };
+        if (!$('duelScr').classList.contains('on')) banner(t(m.t === 'no' ? 'duelDeclined' : 'duelBusy', { n: nick }));
+        renderPeers(); setTimeout(() => { if (duel.rej === rj) { duel.rej = null; renderPeers(); } }, 2000); } return;
   }
   if (!duel.on || !duel.opp || from !== duel.opp.id) return;     // aşağısı yalnız eşleşmiş rakipten
   switch (m.t) {
@@ -5172,12 +5375,26 @@ function duelMsg(m) {
       duel.op = { m: Math.max(0, m.m | 0), time: +m.time || 0, goal: !!m.goal };
       if (duel.op.goal && !duel.me && ['play', 'count', 'paused', 'pop', 'shop', 'upgrade'].includes(state)) duelDone('beaten');   // rakip zirvede: oyun bitti
       duelCheck(); break;
+    case 'contq': {                                                // 8 Ara: rakip 100 altınla devam etmek istiyor
+      const ok = +m.n === duel.round && duel.res.length < duel.round && (duel.op ? !duel.op.goal : duel.contAcc === +m.n);   // tekrar sorulursa yine kabul (Codex P2)
+      if (ok) { duel.op = null; duel.contAcc = +m.n; }                                      // bitişi geçersiz: rakip sürüyor
+      duelSend({ t: ok ? 'contok' : 'contno', n: +m.n }); break; }
+    case 'contok': duelContOk(+m.n); break;
+    case 'contno': if (duel.contQ && duel.contQ.n === +m.n) { duel.contQ = null; contBtn(); } break;
     case 'bye': duelBroken('duelLeft'); break;
   }
 }
+/* 8 Ara (istek): düello katılım ücreti rütbeye göre 50, 100, 150…; 3 oyunluk düelloyu kazanan 300, 600, 900… alır.
+   Ücret düello başlarken düşer; berabere biterse ya da rakip ayrılırsa/bağlantı koparsa geri verilir. */
+const duelFee = () => 50 * Math.max(1, S.grade || rankOf()), duelPrize = () => 300 * Math.max(1, S.grade || rankOf());
+const duelPoor = () => (S.bank || 0) < duelFee();
+function duelRefund() { if (duel.fee) { S.bank = (S.bank || 0) + duel.fee; duel.fee = 0; } S.dFee = 0; save(); }
 function duelBegin(opp, host) {
+  if (duelPoor()) { duelSend({ t: 'bye' }, opp.id); duel.inv = null; banner(t('dPoor', { n: nfmt(duelFee()) })); renderPeers(); return; }   // davetten sonra altın harcandı (Codex P2)
+  if (!opp.gr && BOTS.has(opp.id)) opp.gr = BOTS.get(opp.id).gr;   // rakibin rozeti sonuç tablosunda da görünsün
   clearTimeout(duel.nextTO);
   duel = { on: true, host, opp, inv: null, ask: null, round: 0, wins: [0, 0], res: [], me: null, op: null, seed: 1, lastRx: performance.now(), nextTO: 0, sentT: 0, pending: null, waitGo: null, waitT: 0 };
+  duel.fee = duelFee(); duel.prize = duelPrize(); S.bank = (S.bank || 0) - duel.fee; S.dFee = duel.fee; save();
   netSync(); renderPeers();
   dResShow({ title: t('duelVsT', { n: opp.nick }), big: t('duelStarting'), note: '', final: false });
   if (host) duel.nextTO = setTimeout(duelHostNext, 1600);
@@ -5192,6 +5409,7 @@ function duelHostNext() {
 }
 function duelRound(r) {
   clearTimeout(duel.nextTO); clearTimeout(goPlay.to);
+  const gp = $('gradePop'); if (gp.classList.contains('on')) { gp.classList.remove('on'); const g = +gp.dataset.g; if (g) setTimeout(() => gradeShow(g), 1000); }   // Codex P2
   duel.round = r.n; duel.seed = r.seed || 1; duel.me = duel.op = null; duel.waitT = 0; duel.opp.pos = duel.opp.d = null; duel.posT = 0;
   $('menu').classList.remove('go'); $('hud').classList.remove('enter'); $('pauseBtn').classList.remove('enter');
   mode = 'duel'; GOALM = DUEL_GOAL; setWorld(r.world); bgLoDrop(); reset();
@@ -5203,7 +5421,10 @@ function duelDone(reason) {
   if (duel.me || !duel.on) return;
   state = 'duelwait'; windOn(false); bankRun(); flushTime(); save();
   duel.me = { m: Math.min(DUEL_GOAL, Math.floor(-maxY / PX_PER_M)), time: +elapsed.toFixed(2), goal: reason === 'goal' };
+  duel.why = reason;
+  if (reason === 'goal' && (!S.dBest || elapsed < S.dBest)) { S.dBest = +elapsed.toFixed(2); save(); }   // bot zorluğunun ölçüsü
   duelSend({ t: 'done', n: duel.round, ...duel.me });
+  gradeCheck(1600);
   if (reason === 'goal') { SFX.goal(); buzz([30, 40, 30]); }
   setTimeout(duelCheck, reason === 'goal' ? 700 : 350);
 }
@@ -5215,7 +5436,7 @@ function duelCheck() {
     const o = duel.opp.pos;
     if (!duel.waitT) duel.waitT = performance.now();
     if (performance.now() - duel.waitT > 150000) return duelBroken('duelLost');   // 2,5 dk sonuç gelmedi (Codex)
-    dResShow({ title: t('duelRound', { n: duel.round }), big: rv(duel.me), note: t('duelOppPlaying', { n: duel.opp.nick, m: o ? Math.max(0, Math.floor(-(o.y + R) / PX_PER_M)) : 0 }), final: false });
+    dResShow({ title: t('duelRound', { n: duel.round }), big: "", note: t('duelOppPlaying', { n: duel.opp.nick, m: o ? Math.max(0, Math.floor(-(o.y + R) / PX_PER_M)) : 0 }), final: false });
     clearTimeout(duel.nextTO); duel.nextTO = setTimeout(duelCheck, 400); return;
   }
   if (duel.res.length >= duel.round) return;
@@ -5242,33 +5463,41 @@ function duelFinal() {
   const [a, b] = duel.wins, sm = duel.res.reduce((s, r) => s + r.me.m, 0), so = duel.res.reduce((s, r) => s + r.op.m, 0);
   const w = a > b ? 0 : a < b ? 1 : sm > so ? 0 : sm < so ? 1 : -1;
   state = 'duelover'; duel.on = false; clearTimeout(duel.nextTO); netSync();
-  dResShow({ title: t('duelChamp'), big: w < 0 ? t('duelDraw') : w === 0 ? t('duelYouWon') : t('duelWonBy', { n: duel.opp.nick }), note: '', final: true, win: w });
+  let note = ''; S.dFee = 0; save();   // ücret sonuçlandı (kalıcı kayıt temizlenir)
+  if (w === 0 && duel.prize) { S.bank = (S.bank || 0) + duel.prize; note = t('dPrize', { n: nfmt(duel.prize) }); duel.fee = 0; save(); }
+  else if (w < 0 && duel.fee) { note = t('dRefund', { n: nfmt(duel.fee) }); duelRefund(); }
+  dResShow({ title: t('duelChamp'), big: w < 0 ? t('duelDraw') : w === 0 ? t('duelYouWon') : t('duelWonBy', { n: duel.opp.nick }), note, final: true, win: w });
   if (w === 0) { SFX.goal(); buzz([30, 40, 30]); confetti(); } else if (w === 1) SFX.hurt();
 }
 function duelBroken(key) {
   if (!duel.on) return;
   const nick = duel.opp ? duel.opp.nick : '';
+  const fee = duel.fee; duelRefund();
   duel.on = false; clearTimeout(duel.nextTO); bankRun();   // bağlantı koptu: turdaki altın kaybolmasın (Codex)
   if (['play', 'count', 'paused', 'pop', 'duelwait'].includes(state) || $('duelRes').classList.contains('on')) { state = 'duelover'; windOn(false); }
   else if (state !== 'duelover') { netSync(); return; }
-  dResShow({ title: t('duelChamp'), big: t(key, { n: nick }), note: '', final: true, win: -2 });
+  dResShow({ title: t('duelChamp'), big: t(key, { n: nick }), note: fee ? t('dRefund', { n: nfmt(fee) }) : '', final: true, win: -2 });
   netSync();
 }
 function duelLeave() {
-  if (duel.on) duelSend({ t: 'bye' });
+  if (duel.on) { duelSend({ t: 'bye' }); duel.fee = 0; S.dFee = 0; save(); }   // kendi isteğiyle ayrılan ücreti bırakır
   clearTimeout(duel.nextTO); duel.on = false; duel.ask = null;
 }
 // ara puanlama ve kazanan ekranı (aynı ekran): skor tahtası 3 oyunluk noktalarla
 function dResShow(o) {
   $('dResT').textContent = o.title; $('dResBig').textContent = o.big; $('dResNote').textContent = o.note || '';
   const sc = $('duelRes'); sc.classList.toggle('final', !!o.final); sc.classList.toggle('won', o.win === 0); sc.classList.toggle('lost', o.win === 1);
-  $('dResAct').hidden = false; $('dResAct').classList.toggle('one', !o.final); $('dResAct').querySelector('[data-go=rematch]').hidden = !o.final;
+  $('dResAct').hidden = false; $('dResAct').querySelector('[data-go=rematch]').disabled = !o.final;
+  $('dResM').textContent = duel.me ? rv(duel.me) : ''; $('dResC').textContent = '● ' + nfmt(S.bank || 0);
+  contBtn();
+  $('dContC').textContent = t('dContC', { n: CONT_COST });
   const board = $('dBoard'); board.textContent = '';
   const opp = duel.opp || { nick: '?', ch: 'top' };
   [[S.nick || t('you'), S.char, 0], [opp.nick, opp.ch, 1]].forEach(([nick, ch, k]) => {
     const row = document.createElement('div'); row.className = 'dRow' + (o.final && o.win === k ? ' champ' : '');
     const cv = document.createElement('canvas'); cv.width = cv.height = 96; cv.className = 'dFace'; drawMini(cv, ch, o.final ? (o.win === k ? 'joy' : o.win === 1 - k ? 'sad' : 'happy') : 'happy');
     const nm = document.createElement('span'); nm.className = 'dNick'; nm.textContent = nick;
+    const gr = k ? opp.gr : S.grade; if (gr) nm.prepend(gradeImg(gr));
     const dots = document.createElement('span'); dots.className = 'dDots';
     for (let i = 0; i < 3; i++) { const r = duel.res[i], d = document.createElement('i');
       d.className = !r ? '' : r.w === k ? 'w' : r.w < 0 ? 'd' : 'l'; if (r) d.textContent = rv(k ? r.op : r.me); dots.appendChild(d); }
@@ -5276,6 +5505,84 @@ function dResShow(o) {
     row.append(cv, nm, dots, n); board.appendChild(row);
   });
   if (!$('duelRes').classList.contains('on')) show('duelRes');
+}
+/* ---- 8 Ara (istek): düelloda düşünce 100 altınla kaldığın yerden devam ---- */
+const CONT_COST = 100;
+const canCont = () => duel.on && state === 'duelwait' && !!duel.me && !duel.me.goal && (duel.why === 'fall' || duel.why === 'pop') && !duel.op && duel.res.length < duel.round;
+// Codex P1: devam rakibin onayıyla başlar. Önce "contq" sorulur; rakip bitişimi henüz sonuçlandırmadıysa geçersiz sayıp
+// "contok" der, sonuçlandırdıysa "contno". Altın ancak onay gelince düşer, koşu ancak o zaman sürer.
+function contBtn() { const cb = $('dResAct').querySelector('[data-go=duelcont]'); if (cb) cb.disabled = !canCont() || (S.bank || 0) < CONT_COST || !!duel.contQ; }
+function duelCont() {
+  if (!canCont() || (S.bank || 0) < CONT_COST || duel.contQ) return;
+  const q = duel.contQ = { n: duel.round }; contBtn();
+  duelSend({ t: 'contq', n: duel.round });
+  setTimeout(() => { if (duel.contQ === q) { duel.contQ = null; contBtn(); } }, 6000);   // cevap gelmezse düğme geri açılır
+}
+function duelContOk(n) {
+  const q = duel.contQ;
+  if (!q || q.n !== n) { if (duel.on && duel.me && n === duel.round) duelSend({ t: 'done', n, ...duel.me }); return; }   // geç onay: rakip bitişimi geri yüklesin (Codex P2)
+  duel.contQ = null;
+  if (!canCont() || (S.bank || 0) < CONT_COST) {                 // bu arada tur sonuçlandı: rakip bitişimi geri alsın
+    if (duel.me && n === duel.round) duelSend({ t: 'done', n, ...duel.me }); contBtn(); return; }
+  S.bank -= CONT_COST; save();
+  clearTimeout(duel.nextTO); duel.me = null; duel.waitT = 0; coinsBanked = false;
+  ADS.reason = duel.why; reviveRun(); SFX.coin();
+}
+// 1000 m düello hızı ölçüsü (sn): oyuncunun en iyi düello süresi; yoksa ortalama tırmanış hızından tahmin
+function duelRef() {
+  if (S.dBest > 0) return Math.max(55, Math.min(240, S.dBest));
+  const sp = (S.st.dist || 0) / Math.max(120, S.st.time || 0);    // m/sn (düşüşler dahil ortalama)
+  return Math.max(70, Math.min(200, DUEL_GOAL / Math.max(5, Math.min(13, sp * 1.5 || 7))));
+}
+
+/* ---- 8 Ara (istek): 9 kademeli rütbe. Beş ölçü birlikte: en yüksek tırmanış, en iyi skor, toplam tırmanış, oyun süresi,
+   oynanan tur. Bir kademe için HEPSİ yetmeli (tek bir şeyi kasarak atlanmaz). Eşikler yaklaşık 2-2,5 kat büyür; son iki kademe
+   aylarca oynayan ve gerçekten yükseğe çıkabilen oyuncu için. ---- */
+const GRADES = [   // [en yüksek m, en iyi skor, toplam m, süre sn, tur]
+  null,
+  [0, 0, 0, 0, 0],                          // 1 Yeni
+  [150, 250, 1000, 600, 5],                 // 2 Amatör
+  [400, 800, 5000, 1800, 20],               // 3 Çırak
+  [800, 1700, 15000, 5400, 50],             // 4 Kalfa
+  [1500, 3200, 40000, 14400, 120],          // 5 Usta
+  [2500, 5500, 90000, 28800, 250],          // 6 Büyükusta
+  [4000, 9000, 180000, 54000, 450],         // 7 Ordinaryüs
+  [6000, 14000, 350000, 108000, 800],       // 8 Efsane
+  [8000, 20000, 700000, 216000, 1500]       // 9 Ölümsüz
+];
+const gradeVals = () => [S.best || 0, S.bestScore || 0, S.st.dist || 0, S.st.time || 0, S.st.runs || 0];
+function rankOf() { const v = gradeVals(); let g = 1; for (let i = 2; i <= 9; i++) { if (GRADES[i].every((r, k) => v[k] >= r)) g = i; else break; } return g; }
+function gradeImg(g) { const im = document.createElement('img'); im.className = 'gb'; im.src = 'badges/g' + g + '.png'; im.alt = t('g' + g); im.title = t('g' + g); return im; }
+// 8 Ara (istek): çevrimiçi rakipler oyuncunun rütbesi çevresinde yoğun (±2-3 kademe); uzaklaştıkça seyrekleşir.
+// Rütbe 1 iken 10 kişiden ~4-5'i 1-2, 9'luk biri ancak yüzde 1 olasılıkla çıkar.
+const BOTGW = [6, 6, 5, 4, 2.5, 1.4, 0.7, 0.35, 0.15];   // kademe farkına göre ağırlık
+function botGrade() {
+  const me = Math.max(1, S.grade || rankOf()), w = [0];
+  for (let g = 1; g <= 9; g++) w.push(BOTGW[Math.abs(g - me)]);
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let g = 1; g <= 9; g++) { if ((r -= w[g]) < 0) return g; } return me;
+}
+function gradeCheck(delay) {
+  const g = rankOf();
+  if (g <= (S.grade || 0)) return;
+  S.grade = g; save();
+  setTimeout(() => gradeShow(g), delay || 0);
+}
+const RKQ = { q: [] };
+function gradeShow(g) {
+  const el = $('gradePop'); if (el.classList.contains('on')) { RKQ.q.push(g); return; }
+  if (!['over', 'menu', 'duelover'].includes(state)) { setTimeout(() => gradeShow(g), 1000); return; }   // düello turları arasında da açılmaz (Codex P2)   // oyun sürerken açılmaz (Codex P2)
+  el.dataset.g = g; $('gpImg').src = 'badges/g' + g + '.png'; $('gpName').textContent = t('g' + g);
+  el.classList.add('on'); SFX.record(); haptic('heavy'); confetti(); buzz([30, 40, 30]);
+}
+function gradeClose() { $('gradePop').classList.remove('on'); const n = RKQ.q.shift(); if (n) setTimeout(() => gradeShow(n), 250); }
+function renderGradeCard() {
+  const g = Math.max(1, S.grade || rankOf()), el = $('gCard');
+  const nx = g < 9 ? GRADES[g + 1] : null, v = gradeVals();
+  const f = nx ? nx.reduce((a, r, k) => a + Math.min(1, r ? v[k] / r : 1), 0) / nx.length : 1;
+  el.innerHTML = `<img src="badges/g${g}.png" alt=""><div><small>${t('gRank')}</small><b></b>${nx ? `<div class="gBar"><i style="width:${(f * 100).toFixed(0)}%"></i></div><em></em>` : ''}</div>`;
+  el.querySelector('b').textContent = t('g' + g);
+  if (nx) el.querySelector('em').textContent = t('gNext', { g: t('g' + (g + 1)), p: Math.floor(f * 100) });
 }
 function drawMini(cv, chId, md) {
   const c = cv.getContext('2d'), ch = CHARS.find(x => x.id === chId) || CHARS[0];
@@ -5324,8 +5631,10 @@ document.addEventListener('click', e => {
     menu();
   }
   else if (go === 'invite') duelInvite(b.dataset.id);
-  else if (go === 'duelyes') { const a = duel.ask; duel.ask = null; if (a) { duelSend({ t: 'acc' }, a.id); duelBegin(a, false); } else show('menu'); }
+  else if (go === 'duelyes') { const a = duel.ask; duel.ask = null; if (a && duelPoor()) { duelSend({ t: 'busy' }, a.id); banner(t('dPoor', { n: nfmt(duelFee()) })); show('menu'); } else if (a) { duelSend({ t: 'acc' }, a.id); duelBegin(a, false); } else show('menu'); }
   else if (go === 'duelno') { const a = duel.ask; duel.ask = null; if (a) duelSend({ t: 'no' }, a.id); if (state === 'duelover') show('duelRes'); else show('menu'); }
+  else if (go === 'duelcont') duelCont();
+  else if (go === 'gradeok') gradeClose();
   else if (go === 'rematch') { if (duel.opp) { duelInvite(duel.opp.id); $('dResNote').textContent = t('duelWait'); } }
   else if (go === 'leaveshop') { show(null); state = 'play'; windOn(true); }   // 1.2.1: sayaçsız, hemen devam
   else if (go === 'share') share();
@@ -5336,7 +5645,7 @@ document.addEventListener('click', e => {
   else if (go === 'settings') { syncSettings(); show('settings'); }
   else if (go === 'resetrec') {
     if (!resetArm) { resetArm = true; b.textContent = t('sureQ'); return; }
-    S.race1000 = []; S.race2000 = []; S.daily = { d: '', list: [] }; S.hist = []; S.best = 0; S.bestScore = 0; S.ghosts = {}; save(); b.textContent = t('deleted'); resetArm = false;
+    S.race1000 = []; S.race2000 = []; S.daily = { d: '', list: [] }; S.hist = []; S.top = []; S.best = 0; S.bestScore = 0; S.ghosts = {}; save(); b.textContent = t('deleted'); resetArm = false;
   }
   else if (go === 'games') openGames('settings');
   else if (go === 'gamesback') { if (gamesFrom === 'settings') { syncSettings(); show('settings'); } else show('menu'); }
@@ -5350,13 +5659,34 @@ $('nick').onchange = $('nick').onblur = e => { const v = cleanNick(e.target.valu
 $('nick').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 $('tSound').onclick = () => { S.sound = !S.sound; save(); syncSettings(); if (!S.sound) windOn(false); else if (state === 'menu') musicSet('menu'); SFX.pickup(); };
 $('tVib').onclick = () => { S.vib = !S.vib; save(); syncSettings(); haptic('heavy'); };
-$('tLang').onclick = () => { S.lang = S.lang === 'tr' ? 'en' : 'tr'; save(); applyLang(); syncSettings(); };
+// 8 Ara: 10 dilde döngüyle seçmek zahmetli: listeden seç
+$('tLang').onclick = () => {
+  const box = $('langBox');
+  box.innerHTML = Object.entries(LANGS).map(([k, [n]]) => `<button data-lang="${k}" lang="${k}"${k === S.lang ? ' class="sel"' : ''}>${n}</button>`).join('');
+  $('langSheet').classList.add('on'); SFX.pickup();
+};
+$('langSheet').onclick = e => {
+  const b = e.target.closest('[data-lang]');
+  if (b) { S.lang = b.dataset.lang; save(); applyLang(); syncSettings(); renderWorldSel && renderWorldSel(); }
+  $('langSheet').classList.remove('on');
+};
 $('tSkin').onclick = () => { const i = S.skins.indexOf(S.skin); S.skin = S.skins[(i + 1) % S.skins.length]; save(); syncSettings(); };
 $('sens').oninput = e => { S.sens = +e.target.value; save(); };
 $('vol').oninput = e => { S.vol = +e.target.value; save(); if (master) master.gain.value = S.vol; };
+$('mvol').oninput = e => { S.mvol = +e.target.value; save(); if (musBus) musBus.gain.value = S.mvol; };
 $('vol').onchange = () => SFX.coin();
-document.addEventListener('visibilitychange', () => { if (ac) { try { document.hidden ? ac.suspend() : S.sound && ac.resume().catch(() => {}); } catch {} }
-  if (MUS.cur) { if (document.hidden) MUS.cur.pause(); else if (S.sound) MUS.cur.play().catch(() => {}); } if (!document.hidden) return; if (state === 'play' || state === 'count') togglePause(); flushTime(); });
+// Arka plan/ön plan. Uygulamada Flutter yaşam döngüsü __appBg(true/false) çağırır: WebView'in document.hidden'ı
+// her zaman güncellenmiyor, müzik arka planda çalıp iOS uygulamayı askıya alırken sorun çıkarabiliyordu (8 Ara).
+let appBg = false;
+function bgSet(hid) {
+  if (hid === appBg) return; appBg = hid;
+  if (ac) { try { hid ? ac.suspend() : S.sound && ac.resume().catch(() => {}); } catch {} }
+  if (MUS.cur) { if (hid) MUS.cur.pause(); else if (S.sound) MUS.cur.play().catch(() => {}); }
+  if (!hid) return;
+  if (state === 'play' || state === 'count') togglePause(); flushTime();
+}
+window.__appBg = hid => bgSet(!!hid);
+document.addEventListener('visibilitychange', () => bgSet(document.hidden));
 addEventListener('pagehide', flushTime);
 
 /* =====================================================================
@@ -5436,7 +5766,7 @@ const LOGO = (() => {
   requestAnimationFrame(frame);
   return { L, step };
 })();
-window.__zz = { TAB, MUS, get aliens() { return aliens; }, get orbs() { return orbs; }, ALN, alienSpawn, ALN_IM, drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
+window.__zz = { TAB, MUS, gradeShow, rankOf, renderGradeCard, botGrade, duelRef, BOTS, canCont, get aliens() { return aliens; }, get orbs() { return orbs; }, ALN, alienSpawn, ALN_IM, drawPlat, LOGO, BG, FG, FG_N, get HD() { return HD; }, get duel() { return duel; }, dResShow, t, get fishes() { return fishes; }, stepFish, fishLane, get P() { return P; }, get plats() { return plats; }, get state() { return state; }, spikeHit, popBall, land, foeLand, genUpTo, goPlay, switchWorld, get WT() { return WT; },
   get meters() { return Math.floor(-maxY / PX_PER_M); }, get coins() { return coins; }, set coins(v) { coins = v; },
   get chain() { return chain; }, get perfects() { return perfects; }, get items() { return items; },
   bgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); }, fgAt(m) { camY = -(m * PX_PER_M + 0.42 * H); drawBackdrop(); const st = state; state = 'play'; drawFG(FGC.last); state = st; }, setWorld, get WORLD() { return WORLD; }, prismTurn, tick(n) { for (let i = 0; i < n; i++) step(1 / 120); draw(); }, sim(n) { for (let i = 0; i < n; i++) step(1 / 120); }, get parts() { return parts; }, start, openShop, openUpgrade, onTap, collect, applyUpgrade, get pows() { return pows; }, addPow, PRISM, BODY, mood, impact, get camY() { return camY; }, warp(m) { const y = -m * PX_PER_M; P.y = y - R; P.vy = -JUMP; P.stand = null; maxY = y; camY = P.y - H * 0.42; topGen = y - 20; plats = [{ x: W / 2 - 50, y, w: 100, type: 'n' }]; items = []; aliens = []; orbs = []; ALN.hold = null; alnT = 4; alnSeen = false; P.mx = P.vax = 0; P.stick = 0; P.tele = null; nextMilestone = Math.ceil(m / 100) * 100 + 100; nextUpgM = nextCosM = nextShopM = Infinity; genUpTo(camY - 60); }, endRun, cfg(md, g, my) { if (md) { mode = md; GOALM = g; } if (my != null) maxY = my; }, get S() { return S; }, get hurtT() { return hurtT; }, set hurtT(v) { hurtT = v; }, get dropSt() { return dropSt; }, get CA() { return CA; }, drawBody, CHARS, get R() { return R; } };

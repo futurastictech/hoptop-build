@@ -232,8 +232,9 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     // Arka plana geçince oyunun kendi duraklatması çalışsın (visibilitychange).
     if (s == AppLifecycleState.paused) {
       if (_lanOk) _net.handle({'net': 'off'});   // arka planda ağda görünme; oyun öne gelince yeniden açar
-      _web?.runJavaScript("try{document.dispatchEvent(new Event('visibilitychange'))}catch(e){}");
+      _web?.runJavaScript("try{window.__appBg?window.__appBg(true):document.dispatchEvent(new Event('visibilitychange'))}catch(e){}");
     }
+    if (s == AppLifecycleState.resumed) _web?.runJavaScript('try{window.__appBg&&window.__appBg(false)}catch(e){}');
     // iOS askıdaki uygulamanın dinleme soketini geri alabilir (Apple TN2277): dönüşte sunucu ölü kalır,
     // oyunun o andan sonra istediği her görsel "?" olur. Öne gelince sunucuyu aynı portta yeniden kur.
     if (s == AppLifecycleState.resumed) _revive();

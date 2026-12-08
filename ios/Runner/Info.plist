@@ -6,6 +6,19 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>tr</string>
+		<string>pt-BR</string>
+		<string>es-419</string>
+		<string>ja</string>
+		<string>id</string>
+		<string>de</string>
+		<string>ko</string>
+		<string>fr</string>
+		<string>zh-Hant</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Hoptop</string>
 	<key>CFBundleExecutable</key>

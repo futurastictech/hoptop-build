@@ -22,7 +22,7 @@ class LanNet {
   static const _type = '_hoptop._tcp';
   static const _maxLine = 4096;
 
-  String _id = '', _nick = '', _ch = '';
+  String _id = '', _nick = '', _ch = '', _gr = '';
   bool _adv = false;
   ServerSocket? _srv;
   nsd.Registration? _reg;
@@ -41,7 +41,7 @@ class LanNet {
   Future<void> _handle(Map<String, dynamic> j) async {
     switch (j['net']) {
       case 'on':
-        await _on(_str(j['id'], 16), _str(j['nick'], 14), _str(j['ch'], 16), j['adv'] == true);
+        await _on(_str(j['id'], 16), _str(j['nick'], 14), _str(j['ch'], 16), j['adv'] == true, '${j['gr'] is int ? j['gr'] : ''}');
       case 'send':
         final m = j['m'];
         if (m is Map) await _send(_str(j['to'], 16), jsonEncode(m));
@@ -50,9 +50,10 @@ class LanNet {
     }
   }
 
-  Future<void> _on(String id, String nick, String ch, bool adv) async {
+  Future<void> _on(String id, String nick, String ch, bool adv, [String gr = '']) async {
     if (id.isEmpty) return;
-    final changed = id != _id || nick != _nick || ch != _ch;
+    final changed = id != _id || nick != _nick || ch != _ch || gr != _gr;
+    _gr = gr.length > 1 ? '' : gr; // rütbe 1-9 (tek hane)
     _id = id;
     _nick = nick;
     _ch = ch;
@@ -67,7 +68,7 @@ class LanNet {
           name: 'hoptop-$id',
           type: _type,
           port: _srv!.port,
-          txt: {'id': _b(id), 'nick': _b(nick), 'ch': _b(ch)},
+          txt: {'id': _b(id), 'nick': _b(nick), 'ch': _b(ch), 'gr': _b(_gr)},
         ));
       } catch (e) {
         debugPrint('net register: $e');
@@ -100,14 +101,14 @@ class LanNet {
       final ip = s.addresses?.where((a) => a.type == InternetAddressType.IPv4).firstOrNull;
       final host = ip?.address ?? s.host;
       if (host == null || s.port == null) return;
-      _peers[id] = _Peer(id, _txt(s, 'nick', 14), _txt(s, 'ch', 16), host, s.port!);
+      _peers[id] = _Peer(id, _txt(s, 'nick', 14), _txt(s, 'ch', 16), host, s.port!, _txt(s, 'gr', 1));
     }
     _pushPeers();
   }
 
   Future<void> _pushPeers() => _emit({
         't': 'peers',
-        'list': _adv ? _peers.values.map((p) => {'id': p.id, 'nick': p.nick, 'ch': p.ch}).toList() : <Object>[],
+        'list': _adv ? _peers.values.map((p) => {'id': p.id, 'nick': p.nick, 'ch': p.ch, 'gr': int.tryParse(p.gr) ?? 0}).toList() : <Object>[],
       });
 
   Future<void> _send(String to, String line) async {
@@ -263,7 +264,7 @@ class LanNet {
 }
 
 class _Peer {
-  _Peer(this.id, this.nick, this.ch, this.host, this.port);
-  final String id, nick, ch, host;
+  _Peer(this.id, this.nick, this.ch, this.host, this.port, [this.gr = '']);
+  final String id, nick, ch, host, gr;
   final int port;
 }
